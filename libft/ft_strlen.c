@@ -1,20 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   libft.h                                           :+:      :+:    :+:    */
+/*   ft_strlen.c                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 13:01:41 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/02 13:01:41 by gcerto-m        ###   ########.fr        */
+/*   Created: 2026/11/03 13:45:23 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/11/10 11:19:21 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-/// @brief Writes a string to standard output.
-/// @param *s Source string
-void	ft_putstr(char *s);
+#include <stddef.h>
 
-/// @brief Writes a string to a specified file descriptor.
-/// @param *s Source string
-/// @param fd Destination file descriptor
-void	ft_putstr_fd(char *s, int fd);
+size_t	ft_strlen(const char *s)
+{
+	size_t	len;
+
+	len = 0;
+	while (*s != '\0')
+	{
+		len++;
+		s++;
+	}
+	return (len);
+}

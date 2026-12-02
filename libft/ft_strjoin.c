@@ -1,31 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   ft_putstr_fd.c                                    :+:      :+:    :+:    */
+/*   ft_strjoin.c                                      :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/04 13:00:04 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/11/09 14:44:23 by gcerto-m        ###   ########.fr        */
+/*   Created: 2026/11/04 15:05:57 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/11/13 14:17:18 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#include "libft.h"
+#include <stdlib.h>
 
-void	ft_putstr(char *s)
+char	*ft_strjoin(char const *s1, char const *s2)
 {
-	while (*s != '\0')
-	{
-		write(1, *s, 1);
-		s++;
-	}
-}
+	size_t	s1_len;
+	size_t	s2_len;
+	char	*ptr;
 
-void	ft_putstr_fd(char *s, int fd)
-{
-	while (*s != '\0')
+	s1_len = ft_strlen(s1);
+	s2_len = ft_strlen(s2);
+	ptr = malloc(s1_len + s2_len + 1);
+	if (ptr != 0)
 	{
-		write(1, *s, fd);
-		s++;
+		ft_strlcpy(ptr, s1, s1_len + 1);
+		ft_strlcat(ptr, s2, s1_len + s2_len + 1);
 	}
+	return (ptr);
 }
