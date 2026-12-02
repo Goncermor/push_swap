@@ -71,4 +71,17 @@ void	pa(t_stack *stack_b, t_stack *stack_a);
 /// @note Does nothing if Stack A is empty.
 void	pb(t_stack *stack_a, t_stack *stack_b);
 
+/// @brief Appends a node to a stack
+/// @param *stack PTR to a stack
+/// @return FALSE on error and TRUE otherwise
+bool	append_node(int num, t_stack *stack);
+
+/// @brief Allocates and returns a t_stack struct
+/// @return PTR to a stack
+t_stack	*create_stack(void);
+
+/// @brief Frees a stack and all of its nodes.
+/// @param stack Stack to be freed
+void	free_stack(t_stack *stack);
+
 #endif
