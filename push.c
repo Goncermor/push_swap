@@ -13,12 +13,16 @@
 #include "stack.h"
 #include "libft/libft.h"
 
-void	pa(t_stack *stackB, t_stack *stackA)
+void	pa(t_stack *stack_b, t_stack *stack_a)
 {
-	ft_putstr("pa\n");
+	(void)stack_a;
+	(void)stack_b;
+	ft_putstr_fd("pa\n", 1);
 }
 
-void	pb(t_stack *stackA, t_stack *stackB)
+void	pb(t_stack *stack_a, t_stack *stack_b)
 {
-	ft_putstr("pb\n");
+	(void)stack_a;
+	(void)stack_b;
+	ft_putstr_fd("pb\n", 1);
 }

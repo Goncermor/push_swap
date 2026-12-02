@@ -37,38 +37,38 @@ typedef struct s_stack
 }	t_stack;
 
 /// @brief Swap the first two elements at the top of Stack A.
-/// @param *stackA PTR to Stack A
+/// @param *stack_a PTR to Stack A
 /// @return Nothing
 /// @note Does nothing if there is only one or no elements.
-void	sa(t_stack *stackA);
+void	sa(t_stack *stack_a);
 
 /// @brief Swap the first two elements at the top of Stack B.
-/// @param *stackB PTR to Stack B
+/// @param *stack_b PTR to Stack B
 /// @return Nothing
 /// @note Does nothing if there is only one or no elements.
-void	sb(t_stack *stackB);
+void	sb(t_stack *stack_b);
 
 /// @brief Swap the first two elements at the top
 /// of Stack A and Stack B (sa + sb).
-/// @param *stackA PTR to Stack A
-/// @param *stackB PTR to Stack B
+/// @param *stack_a PTR to Stack A
+/// @param *stack_b PTR to Stack B
 /// @return Nothing
 /// @note Does nothing if there is only one or no elements.
-void	ss(t_stack *stackA, t_stack *stackB);
+void	ss(t_stack *stack_a, t_stack *stack_b);
 
 /// @brief Takes the first element at the top of Stack B
 /// and puts it at the top of Stack A.
-/// @param *stackA PTR to Stack A
+/// @param *stack_a PTR to Stack A
 /// @return Nothing
 /// @note Does nothing if Stack B is empty.
-void	pa(t_stack *stackB, t_stack *stackA);
+void	pa(t_stack *stack_b, t_stack *stack_a);
 
 /// @brief Takes the first element at the top of Stack A
 /// and puts it at the top of Stack B.
-/// @param *stackA PTR to Stack A
-/// @param *stackB PTR to Stack B
+/// @param *stack_a PTR to Stack A
+/// @param *stack_b PTR to Stack B
 /// @return Nothing
 /// @note Does nothing if Stack A is empty.
-void	pb(t_stack *stackA, t_stack *stackB);
+void	pb(t_stack *stack_a, t_stack *stack_b);
 
 #endif
