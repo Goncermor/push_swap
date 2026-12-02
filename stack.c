@@ -17,6 +17,8 @@ bool	append_node(int num, t_stack *stack)
 {
 	t_node	*node;
 
+	if (stack == NULL)
+		return ;
 	node = malloc(sizeof(t_node));
 	if (node == NULL)
 		return (false);
@@ -49,4 +51,19 @@ t_stack	*create_stack(void)
 	stack->last = NULL;
 	stack->size = 0;
 	return (stack);
+}
+
+void	free_stack(t_stack *stack)
+{
+	t_node	*node;
+
+	if (stack == NULL)
+		return ;
+	while (stack->first != NULL)
+	{
+		node = stack->first;
+		stack->first = stack->first->next;
+		free(node);
+	}
+	free(stack);
 }
