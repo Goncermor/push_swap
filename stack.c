@@ -13,9 +13,10 @@
 #include "stack.h"
 #include <stdlib.h>
 
-bool append_node(int num, t_stack *stack)
+bool	append_node(int num, t_stack *stack)
 {
 	t_node	*node;
+
 	node = malloc(sizeof(t_node));
 	if (node == NULL)
 		return (false);
@@ -27,7 +28,9 @@ bool append_node(int num, t_stack *stack)
 		node->prev = NULL;
 		stack->first = node;
 		stack->last = node;
-	} else {
+	}
+	else
+	{
 		node->prev = stack->last;
 		stack->last->next = node;
 		stack->last = node;
@@ -35,7 +38,8 @@ bool append_node(int num, t_stack *stack)
 	return (true);
 }
 
-t_stack	*create_stack(void) {
+t_stack	*create_stack(void)
+{
 	t_stack	*stack;
 
 	stack = malloc(sizeof(t_stack));

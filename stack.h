@@ -36,33 +36,34 @@ typedef struct s_stack
 	unsigned long	size;
 }	t_stack;
 
-/// Swap the first two elements at the top of Stack A.
+/// @brief Swap the first two elements at the top of Stack A.
 /// @param *stackA PTR to Stack A
 /// @return Nothing
 /// @note Does nothing if there is only one or no elements.
 void	sa(t_stack *stackA);
 
-/// Swap the first two elements at the top of Stack B.
+/// @brief Swap the first two elements at the top of Stack B.
 /// @param *stackB PTR to Stack B
 /// @return Nothing
 /// @note Does nothing if there is only one or no elements.
 void	sb(t_stack *stackB);
 
-/// Swap the first two elements at the top of Stack A and Stack B (sa + sb).
+/// @brief Swap the first two elements at the top
+/// of Stack A and Stack B (sa + sb).
 /// @param *stackA PTR to Stack A
 /// @param *stackB PTR to Stack B
 /// @return Nothing
 /// @note Does nothing if there is only one or no elements.
 void	ss(t_stack *stackA, t_stack *stackB);
 
-/// Takes the first element at the top of Stack B
+/// @brief Takes the first element at the top of Stack B
 /// and puts it at the top of Stack A.
 /// @param *stackA PTR to Stack A
 /// @return Nothing
 /// @note Does nothing if Stack B is empty.
 void	pa(t_stack *stackB, t_stack *stackA);
 
-/// Takes the first element at the top of Stack A
+/// @brief Takes the first element at the top of Stack A
 /// and puts it at the top of Stack B.
 /// @param *stackA PTR to Stack A
 /// @param *stackB PTR to Stack B

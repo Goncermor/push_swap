@@ -10,9 +10,14 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
+
 // Where it all starts ¯\_(ツ)_/¯ - gcerto-m
 int	main(int argc, char *argv[])
 {
-	
+	if (argc < 2)
+	{
+		ft_pro
+	}
 	return (0);
 }

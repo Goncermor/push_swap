@@ -11,18 +11,19 @@
 /* ************************************************************************** */
 
 #include "stack.h"
+#include "libft/libft.h"
 
 void	sa(t_stack *stackA)
 {
-	write(1, "sa", 2);
+	ft_putstr_fd("sa\n", 1);
 }
 
 void	sb(t_stack *stackB)
 {
-	write(1, "sb", 2);
+	ft_putstr_fd("sb\n", 1);
 }
 
 void	ss(t_stack *stackA, t_stack *stackB)
 {
-	write(1, "ss", 2);
+	ft_putstr_fd("ss\n", 1);
 }
