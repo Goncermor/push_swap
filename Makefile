@@ -4,7 +4,8 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 RM = rm -f
 MAKE = make
-SRCS = ${wildcard .c}
+SRCS = ${wildcard *.c}
+LDLIBS = libft/libft.a
 
 libft/libft.a:
 	$(MAKE) -C libft/ all
@@ -12,7 +13,7 @@ libft/libft.a:
 all: ${NAME}
 
 ${NAME}: libft/libft.a
-	${CC} ${CFLAGS} ${SRCS} -o ${NAME}
+	${CC} ${CFLAGS} ${SRCS} ${LDLIBS} -o ${NAME}
 
 clean:
 	${RM} *.o 
