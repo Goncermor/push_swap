@@ -13,11 +13,13 @@
 #ifndef STACK_H
 # define STACK_H
 
+# include <stdbool.h>
+
 /// @brief Represents a node
 typedef struct s_node
 {
 	/// @brief Number witch the node saves.
-	int				number;
+	int				num;
 	/// @brief PTR to the previous node.
 	struct s_node	*prev;
 	/// @brief PTR to the next node.
