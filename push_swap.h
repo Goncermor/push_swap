@@ -15,4 +15,11 @@ typedef struct s_stack
     int number;
     struct s_stack *next;
 
-} t_stack
+} t_stack;
+
+typedef struct s_node
+{
+    int number;
+    struct s_node *next;
+    struct s_node *prev;
+} t_node;
