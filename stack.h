@@ -1,0 +1,71 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   stack.h                                           :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/02 11:15:44 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/02 11:15:44 by gcerto-m        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef STACK_H
+# define STACK_H
+
+/// @brief Represents a node
+typedef struct s_node
+{
+	/// @brief Number witch the node saves.
+	int				number;
+	/// @brief PTR to the previous node.
+	struct s_node	*prev;
+	/// @brief PTR to the next node.
+	struct s_node	*next;
+}	t_node;
+
+/// @brief , first and last elements of a stack
+typedef struct s_stack
+{
+	/// @brief PTR to the first node
+	t_node			*first;
+	/// @brief PTR to the last node
+	t_node			*last;
+	unsigned long	size;
+}	t_stack;
+
+/// Swap the first two elements at the top of Stack A.
+/// @param *stackA PTR to Stack A
+/// @return Nothing
+/// @note Does nothing if there is only one or no elements.
+void	sa(t_stack *stackA);
+
+/// Swap the first two elements at the top of Stack B.
+/// @param *stackB PTR to Stack B
+/// @return Nothing
+/// @note Does nothing if there is only one or no elements.
+void	sb(t_stack *stackB);
+
+/// Swap the first two elements at the top of Stack A and Stack B (sa + sb).
+/// @param *stackA PTR to Stack A
+/// @param *stackB PTR to Stack B
+/// @return Nothing
+/// @note Does nothing if there is only one or no elements.
+void	ss(t_stack *stackA, t_stack *stackB);
+
+/// Takes the first element at the top of Stack B
+/// and puts it at the top of Stack A.
+/// @param *stackA PTR to Stack A
+/// @return Nothing
+/// @note Does nothing if Stack B is empty.
+void	pa(t_stack *stackB, t_stack *stackA);
+
+/// Takes the first element at the top of Stack A
+/// and puts it at the top of Stack B.
+/// @param *stackA PTR to Stack A
+/// @param *stackB PTR to Stack B
+/// @return Nothing
+/// @note Does nothing if Stack A is empty.
+void	pb(t_stack *stackA, t_stack *stackB);
+
+#endif
