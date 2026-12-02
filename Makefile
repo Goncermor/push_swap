@@ -7,13 +7,13 @@ MAKE = make
 SRCS = ${wildcard *.c}
 LDLIBS = libft/libft.a
 
-libft/libft.a:
-	$(MAKE) -C libft/ all
-
 all: ${NAME}
 
 ${NAME}: libft/libft.a
 	${CC} ${CFLAGS} ${SRCS} ${LDLIBS} -o ${NAME}
+
+libft/libft.a:
+	$(MAKE) -C libft/ all
 
 clean:
 	${RM} *.o 
