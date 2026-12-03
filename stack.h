@@ -36,6 +36,14 @@ typedef struct s_stack
 	unsigned long	size;
 }	t_stack;
 
+typedef enum e_mode
+{
+	MODE_SIMPLE = 0,
+	MODE_MEDIUM = 1,
+	MODE_COMPLEX = 2,
+	MODE_ADAPTIVE = 3
+}	t_mode;
+
 /// @brief Swap the first two elements at the top of Stack A.
 /// @param *stack_a PTR to Stack A
 /// @return Nothing
@@ -78,10 +86,16 @@ bool	append_node(int num, t_stack *stack);
 
 /// @brief Allocates and returns a t_stack struct
 /// @return PTR to a stack
-t_stack	*create_stack(void);
+t_stack	*stack_init(void);
 
 /// @brief Frees a stack and all of its nodes.
 /// @param stack Stack to be freed
-void	free_stack(t_stack *stack);
+void	stack_free(t_stack *stack);
+
+/// @brief Checks if a stack contains a specific number.
+/// @param stack Stack to be checked
+/// @param num Number to be searched for
+/// @return TRUE if the number is found, FALSE otherwise
+bool	contains(t_stack *stack, int num);
 
 #endif

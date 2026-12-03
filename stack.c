@@ -40,7 +40,7 @@
 //	return (true);
 //}
 
-t_stack	*create_stack(void)
+t_stack	*stack_init(void)
 {
 	t_stack	*stack;
 
@@ -53,7 +53,7 @@ t_stack	*create_stack(void)
 	return (stack);
 }
 
-void	free_stack(t_stack *stack)
+void	stack_free(t_stack *stack)
 {
 	t_node	*node;
 
