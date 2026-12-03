@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Norminette
+        uses: 42School/norminette@v1.0.0
+        with:
+          args: '-RCheckForbiddenSourceHeader'
+
+      - name: make
+        run: make all
