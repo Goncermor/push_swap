@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   stack.c                                           :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 12:26:09 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/02 12:26:09 by gcerto-m        ###   ########.fr        */
+/*   Created: 2026/12/02 12:26:09 by username         #+#    #+#              */
+/*   Updated: 2026/12/03 15:55:52 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,4 +66,20 @@ void	free_stack(t_stack *stack)
 		free(node);
 	}
 	free(stack);
+}
+
+bool	contains(t_stack *stack, int num)
+{
+	t_node	*node;
+
+	if (stack == NULL)
+		return (false);
+	node = stack->first;
+	while (node != NULL)
+	{
+		if (node->num == num)
+			return (true);
+		node = node->next;
+	}
+	return (false);
 }
