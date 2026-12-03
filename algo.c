@@ -12,7 +12,14 @@
 
 #include "stack.h"
 
-void	algo_1_example(t_stack stack_a, t_stack stack_b)
+void	simple(t_stack stack_a, t_stack stack_b)
 {
+}
 
+void	medium(t_stack stack_a, t_stack stack_b)
+{
+}
+
+void	advanced(t_stack stack_a, t_stack stack_b)
+{
 }
