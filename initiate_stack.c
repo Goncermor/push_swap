@@ -55,14 +55,14 @@ t_stack *initiate_stack(char **argv, int argc, int start_index)
     a->end_node = iterating;
     return (a);
 }
-/* int main(int argc, char **argv)
+int main(int argc, char **argv)
 {
     t_stack *a;
     a = malloc(sizeof(t_stack));
-    a = initiate_stack(argv, argc);
+    a = initiate_stack(argv, argc, 1);
     while (a->start_node)
     {
         printf("%d\n", a->start_node->number);
         a->start_node = a->start_node->next;
     }    
-} */
+}
