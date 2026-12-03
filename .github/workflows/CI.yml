@@ -11,11 +11,9 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-
       - name: Norminette
         uses: 42School/norminette@3.3.60
         with:
           args: '-RCheckForbiddenSourceHeader'
-
-      - name: make
+      - name: Build
         run: make all
