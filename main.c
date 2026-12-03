@@ -12,48 +12,81 @@
 
 #include "stack.h"
 #include "libft/libft.h"
+#include <stdlib.h>
 
-void	push_swap(t_stack *stack_a, t_stack *stack_b);
+void	push_swap(t_stack *stack_a, t_stack *stack_b,
+	t_mode mode, bool benchmark);
+bool	create_stacks(t_stack *stack_a, t_stack *stack_b);
 
 // Where it all starts ¯\_(ツ)_/¯
 int	main(int argc, char *argv[])
 {
 	t_stack			*stack_a;
 	t_stack			*stack_b;
-	unsigned int	index;
+	bool			benchmark;
+	t_mode			mode;
 
 	if (argc < 2)
 	{
 		ft_putstr_fd("Error\n", 2);
 		return (1);
 	}
-	index = 0;
-	stack_a = create_stack();
-	if (stack_a == NULL)
+	benchmark = false;
+	mode = MODE_ADAPTIVE;
+	if (create_stacks(&stack_a, &stack_b) == false)
 	{
 		ft_putstr_fd("Error\n", 2);
-		return (1);
+		return (EXIT_FAILURE);
 	}
-	stack_b = create_stack();
-	if (stack_b == NULL)
-	{
-		free_stack(stack_a);
-		ft_putstr_fd("Error\n", 2);
-		return (1);
-	}
-	// TODO: Add arguments to stack_a
-	push_swap(stack_a, stack_b);
+	mode = process_args(argc, argv, stack_a);
+	push_swap(stack_a, stack_b, mode, benchmark);
 	return (0);
 }
 
-void	check_params(t_stack *stack_a, t_stack *stack_b)
+/// @brief Adds The values into a stack from the arguments and selects 
+/// @param argc Program argument count
+/// @param argv Program arguments
+/// @param stack_a Stack to be populated
+/// @return The selected mode
+static t_mode	process_args(int argc, char *argv[], t_stack *stack_a)
 {
-	(void)stack_a;
-	(void)stack_b;
+	unsigned int	index;
+
+	index = 1;
+	while (index != argc)
+	{
+		index++;
+	}
+	return (MODE_ADAPTIVE);
 }
 
-void	push_swap(t_stack *stack_a, t_stack *stack_b)
+static void	push_swap(t_stack *stack_a, t_stack *stack_b,
+		t_mode mode, bool benchmark)
 {
 	(void)stack_a;
 	(void)stack_b;
+	(void)mode;
+	(void)benchmark;
+}
+
+/// @brief Creates two stacks and initializes them.
+/// @param stack_a PTR to Stack A
+/// @param stack_b PTR to Stack B
+/// @return TRUE if both stacks were created successfully, FALSE otherwise
+static bool	create_stacks(t_stack **stack_a, t_stack **stack_b)
+{
+	*stack_a = stack_init();
+	if (*stack_a == NULL)
+	{
+		ft_putstr_fd("Error\n", 2);
+		return (false);
+	}
+	*stack_b = stack_init();
+	if (*stack_b == NULL)
+	{
+		stack_free(stack_a);
+		ft_putstr_fd("Error\n", 2);
+		return (false);
+	}
+	return (true);
 }
