@@ -46,6 +46,14 @@ int	main(int argc, char *argv[])
 	return (0);
 }
 
+void	check_params(t_stack *stack_a, t_stack *stack_b)
+{
+	(void)stack_a;
+	(void)stack_b;
+}
+
 void	push_swap(t_stack *stack_a, t_stack *stack_b)
 {
+	(void)stack_a;
+	(void)stack_b;
 }

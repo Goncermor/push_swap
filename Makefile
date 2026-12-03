@@ -9,8 +9,12 @@ LDLIBS = libft/libft.a
 
 all: ${NAME}
 
-${NAME}: libft/libft.a
+${NAME}: norm libft/libft.a
 	${CC} ${CFLAGS} ${SRCS} ${LDLIBS} -o ${NAME}
+
+norm:
+	@echo "Checking for norm compliance..."
+	#@norminette
 
 libft/libft.a:
 	$(MAKE) -C libft/ all

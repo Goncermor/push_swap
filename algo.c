@@ -17,20 +17,35 @@
 void	simple(t_stack stack_a, t_stack stack_b)
 {
 	// TODO: Implement the simple sorting algorithm
+<<<<<<< HEAD
 	(void) stack_a;
 	(void) stack_b;
+=======
+	(void)stack_a;
+	(void)stack_b;
+>>>>>>> 10e5c036cf1c5da8e8e284cafc37f9c30a0500fc
 }
 
 void	medium(t_stack stack_a, t_stack stack_b)
 {
 	// TODO: Implement the medium sorting algorithm
+<<<<<<< HEAD
 	(void) stack_a;
 	(void) stack_b;
+=======
+	(void)stack_a;
+	(void)stack_b;
+>>>>>>> 10e5c036cf1c5da8e8e284cafc37f9c30a0500fc
 }
 
 void	advanced(t_stack stack_a, t_stack stack_b)
 {
 	// TODO: Implement the advanced sorting algorithm
+<<<<<<< HEAD
 	(void) stack_a;
 	(void) stack_b;
+=======
+	(void)stack_a;
+	(void)stack_b;
+>>>>>>> 10e5c036cf1c5da8e8e284cafc37f9c30a0500fc
 }
