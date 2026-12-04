@@ -1,6 +1,7 @@
 #include "stack.h"
-
-/* void	*clean_stack(t_stack *a)
+#include "libft/libft.h"
+/* 
+void	*clean_stack(t_stack *a)
 {
 	t_node	*current;
 	t_node	*next;
@@ -76,22 +77,37 @@ t_stack *rotate(t_stack *a)
     start->next = NULL;
     return (a);
 }
-void rotate_all(t_stack **a, t_stack **b)
+
+t_stack *print_ra(t_stack *a)
+{
+    a = rotate(a);
+    ft_putstr_fd("ra\n", 1);
+    return (a);
+}
+
+t_stack *print_rrb(t_stack *b)
+{
+    b = rotate(b);
+    ft_putstr_fd("rb\n", 1);
+    return (b);
+}
+
+void rotate_all_print_rr(t_stack **a, t_stack **b)
 {
     rotate(*a);
     rotate(*b);
+    ft_putstr_fd("rr\n", 1);
 }
-
-/* int main(int argc, char **argv)
+/* 
+int main(int argc, char **argv)
 {
     t_stack *a;
     a = malloc(sizeof(t_stack));
     a = initiate_stack(argv, argc, 1);
-    a = rotate(a);
+    a = print_ra(a);
     while (a->first)
     {
         printf("%d\n", a->first->num);
         a->first = a->first->next;
     }    
-}
- */
+} */

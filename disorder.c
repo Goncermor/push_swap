@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   disorder.c                                        :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/03 12:19:06 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/03 12:19:06 by gcerto-m        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   disorder.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 12:19:06 by gcerto-m          #+#    #+#             */
+/*   Updated: 2026/12/04 10:30:56 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,13 +39,13 @@ float	get_disorder(t_stack *a)
 	}
 	return ((float) mistakes / total_pairs);
 }
-
+/* 
 int main(int argc, char **argv)
 {
     t_stack *a;
 	float disorder_rate;
     a = malloc(sizeof(t_stack));
-    a = initiate_stack(argv, argc, 2);
+    a = initiate_stack(argv, argc, 1);
 	disorder_rate = get_disorder(a);
 	printf("%f", disorder_rate);
-}
+} */

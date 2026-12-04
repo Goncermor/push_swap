@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   initiate_stack.c                                  :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/03 11:54:30 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/03 11:54:30 by gcerto-m        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   initiate_stack.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 11:54:30 by gcerto-m          #+#    #+#             */
+/*   Updated: 2026/12/04 10:31:53 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,15 +69,15 @@ t_stack	*initiate_stack(char **argv, int argc, int start_index)
 	return (a);
 }
 
-//int	main(int argc, char **argv)
-//{
-//	t_stack	*a;
-//
-//	a = malloc(sizeof(t_stack));
-//	a = initiate_stack(argv, argc, 1);
-//	while (a->first)
-//	{
-//		printf("%d\n", a->first->num);
-//		a->first = a->first->next;
-//	}
-//}
+/* int	main(int argc, char **argv)
+{
+	t_stack	*a;
+
+	a = malloc(sizeof(t_stack));
+	a = initiate_stack(argv, argc, 1);
+	while (a->first)
+	{
+		printf("%d\n", a->first->num);
+		a->first = a->first->next;
+	}
+} */
