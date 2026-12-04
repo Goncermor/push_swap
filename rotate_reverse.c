@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "stack.h"
 
 /* void *clean_stack(t_stack *a)
 {
@@ -7,7 +7,7 @@
 
     if (!a)
         return (NULL);
-    current = a->start_node;
+    current = a->first;
     while (current)
     {
         next = current->next;
@@ -32,8 +32,8 @@ t_stack *initiate_stack(char **argv, int argc, int start_index)
         return (free(a), NULL);
     //the first two arguments are ./a.out and difficulty flag --simple, 
     // but since the flag is optional, we need to state it in main//
-    a->start_node = iterating;
-    a->end_node = NULL;
+    a->first = iterating;
+    a->last = NULL;
     i = start_index;
     iterating->prev = NULL;
     iterating->next = NULL;
@@ -53,7 +53,7 @@ t_stack *initiate_stack(char **argv, int argc, int start_index)
         iterating = iterating->next;
         i++;
     }
-    a->end_node = iterating;
+    a->last = iterating;
     return (a);
 } */
 
@@ -63,10 +63,10 @@ t_stack *rotate_reverse(t_stack *a)
     t_node *end;
 
     //safty check of the stack//
-    if (!a || !a->start_node || !a->start_node->next)
+    if (!a || !a->first || !a->first->next)
         return (a);
-    end = a->end_node;
-    start = a->start_node; 
+    end = a->last;
+    start = a->first; 
     //deal wit the head link//
     start->prev = end;
     start->prev->next = start;
@@ -74,8 +74,8 @@ t_stack *rotate_reverse(t_stack *a)
     //deal with the end link//
     end = end->prev;
     //reset the stack//
-    a->start_node = start;
-    a->end_node = end;
+    a->first = start;
+    a->last = end;
     //set the null//
     start->prev = NULL;
     end->next = NULL;
@@ -84,8 +84,8 @@ t_stack *rotate_reverse(t_stack *a)
 
 void rotate_reverse_all(t_stack **a, t_stack **b)
 {
-    rotate_reverse(&a);
-    rotate_reverse(&b);
+    rotate_reverse(*a);
+    rotate_reverse(*b);
 }
 
 /* int main(int argc, char **argv)
@@ -94,10 +94,10 @@ void rotate_reverse_all(t_stack **a, t_stack **b)
     a = malloc(sizeof(t_stack));
     a = initiate_stack(argv, argc, 1);
     a = rotate_reverse(a);
-    while (a->start_node)
+    while (a->first)
     {
-        printf("%d\n", a->start_node->number);
-        a->start_node = a->start_node->next;
+        printf("%d\n", a->first->number);
+        a->first = a->first->next;
     }    
 } */
 

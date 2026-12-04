@@ -14,6 +14,8 @@
 # define STACK_H
 
 # include <stdbool.h>
+# include <stdio.h>
+# include <stdlib.h>
 
 /// @brief Represents a node
 typedef struct s_node
@@ -84,4 +86,11 @@ t_stack	*create_stack(void);
 /// @param stack Stack to be freed
 void	free_stack(t_stack *stack);
 
+/// @brief to take the argument passed from command line and initiate the stack
+/// @param start_index the first argument that will pass into the stack
+/// @return stack a
+t_stack	*initiate_stack(char **argv, int argc, int start_index);
+
+/// @brief to count the disorder
+float	get_disorder(t_stack *a);
 #endif
