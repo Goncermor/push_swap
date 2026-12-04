@@ -11,20 +11,20 @@
 /* ************************************************************************** */
 
 #include "stack.h"
+#include "args.h"
 #include "libft/libft.h"
 #include <stdlib.h>
 // WARN: Temporary
 #include <stdio.h>
 
-static bool	process_args(int argc, char *argv[], t_stack *stack_a, t_mode *mode);
-static void	push_swap(t_stack *stack_a, t_stack *stack_b, t_mode mode, bool benchmark);
+static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench);
 
 // Where it all starts ¯\_(ツ)_/¯
 int	main(int argc, char *argv[])
 {
 	t_stack			stack_a;
 	t_stack			stack_b;
-	bool			benchmark;
+	bool			bench;
 	t_mode			mode;
 
 	if (argc < 2)
@@ -32,65 +32,14 @@ int	main(int argc, char *argv[])
 		ft_putendl_fd("Error", 2);
 		return (1);
 	}
-	stack_a.first = NULL;
-	stack_a.last = NULL;
-	stack_a.size = 0;
-	stack_b.first = NULL;
-	stack_b.last = NULL;
-	stack_b.size = 0;
-	benchmark = false;
-	mode = MODE_ADAPTIVE;
-	benchmark = process_args(argc, argv, &stack_a, &mode);
-	push_swap(&stack_a, &stack_b, mode, benchmark);
+	stack_a = (struct s_stack){0};
+	stack_b = (struct s_stack){0};
+	bench = false;
+	mode = MODE_NONE;
+	process_flags(argc, argv, &mode, &bench);
+	process_values(argc, argv, &stack_a);
+	push_swap(&stack_a, &stack_b, mode, bench);
 	return (0);
-}
-
-/// @brief 
-/// @param argc 
-/// @param argv 
-/// @param stack_a 
-/// @param mode 
-/// @return 
-static bool	process_args(int argc, char *argv[], t_stack *stack_a, t_mode *mode)
-{
-	bool	benchmark;
-	int		index;
-
-	index = 1;
-	benchmark = false;
-	if (ft_strcmp(argv[index], "--bench") == 0)
-	{
-		benchmark = true;
-		index++;
-	}
-	if (ft_strcmp(argv[index], "--simple") == 0)
-	{
-		*mode = MODE_SIMPLE;
-		index++;
-	}
-	else if (ft_strcmp(argv[index], "--medium") == 0)
-	{
-		*mode = MODE_MEDIUM;
-		index++;
-	}
-	else if (ft_strcmp(argv[index], "--complex") == 0)
-	{
-		*mode = MODE_COMPLEX;
-		index++;
-	}
-	else if (ft_strcmp(argv[index], "--adaptive") == 0)
-		index++;
-	while (index != argc)
-	{
-		if (ft_isstrnumber(argv[index]) == false)
-		{
-			ft_putendl_fd("Error", 2);
-			exit(1);
-		}
-		append_node(ft_atoi(argv[index]), stack_a);
-		index++;
-	}
-	return (benchmark);
 }
 
 /// @brief 
@@ -98,18 +47,18 @@ static bool	process_args(int argc, char *argv[], t_stack *stack_a, t_mode *mode)
 /// @param stack_b 
 /// @param mode 
 /// @param benchmark 
-static void	push_swap(t_stack *stack_a, t_stack *stack_b, t_mode mode, bool benchmark)
+static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
 {
 	t_node			*current;
 	unsigned int	index;
 
-	(void)stack_b;
+	(void)s_b;
 	index = 0;
 	printf("Mode: %d\n", mode);
-	printf("Benchmark: %d\n", benchmark);
-	printf("Stack A size: %lu\n", stack_a->size);
+	printf("Benchmark: %d\n", bench);
+	printf("Stack A size: %lu\n", s_a->size);
 	printf("Stack A Contents:\n");
-	current = stack_a->first;
+	current = s_a->first;
 	while (current != NULL)
 	{
 		printf("Node %d: %d\n", index, current->num);
