@@ -1,0 +1,6 @@
+{
+    "explorer.fileNesting.patterns": {
+        "stack.h": "swap.c, push.c"
+    },
+    "explorer.fileNesting.enabled": true
+}
