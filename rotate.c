@@ -61,8 +61,11 @@ t_stack	*initiate_stack(char **argv, int argc, int start_index)
 	return (a);
 } */
 // both ra and rb willl use this function//
-t_stack	*rotate(t_stack *a)
+void	*rotate(t_stack *a)
 {
+	t_node *end;
+	t_node *start;
+	
 	if (!a || !a->first || !a->first->next)
 		return (a);
 	end = a->last;
@@ -75,27 +78,24 @@ t_stack	*rotate(t_stack *a)
 	a->last = start;
 	start->prev = end;
 	start->next = NULL;
-	return (a);
 }
 
-t_stack	*print_ra(t_stack *a)
+void	*print_ra(t_stack *a)
 {
 	a = rotate(a);
 	ft_putstr_fd("ra\n", 1);
-	return (a);
 }
 
-t_stack	*print_rrb(t_stack *b)
+void	*print_rrb(t_stack *b)
 {
 	b = rotate(b);
 	ft_putstr_fd("rb\n", 1);
-	return (b);
 }
 
-void	rotate_all_print_rr(t_stack **a, t_stack **b)
+void	rotate_all_print_rr(t_stack *a, t_stack *b)
 {
-	rotate(*a);
-	rotate(*b);
+	rotate(a);
+	rotate(b);
 	ft_putstr_fd("rr\n", 1);
 }
 /*
