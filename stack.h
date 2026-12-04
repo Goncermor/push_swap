@@ -26,7 +26,7 @@ typedef struct s_node
 	struct s_node	*next;
 }	t_node;
 
-/// @brief , first and last elements of a stack
+/// @brief Stores the first and last nodes of a stack
 typedef struct s_stack
 {
 	/// @brief PTR to the first node
@@ -36,12 +36,15 @@ typedef struct s_stack
 	unsigned long	size;
 }	t_stack;
 
+/// @brief Enum representing the operating mode.
 typedef enum e_mode
 {
-	MODE_SIMPLE = 0,
-	MODE_MEDIUM = 1,
-	MODE_COMPLEX = 2,
-	MODE_ADAPTIVE = 3
+	MODE_NONE,
+	MODE_SIMPLE,
+	MODE_MEDIUM,
+	MODE_COMPLEX,
+	MODE_ADAPTIVE,
+	MODE_BENCH
 }	t_mode;
 
 /// @brief Swap the first two elements at the top of Stack A.
