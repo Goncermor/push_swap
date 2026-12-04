@@ -13,80 +13,107 @@
 #include "stack.h"
 #include "libft/libft.h"
 #include <stdlib.h>
+// WARN: Temporary
+#include <stdio.h>
 
-void	push_swap(t_stack *stack_a, t_stack *stack_b,
-	t_mode mode, bool benchmark);
-bool	create_stacks(t_stack *stack_a, t_stack *stack_b);
+static bool	process_args(int argc, char *argv[], t_stack *stack_a, t_mode *mode);
+static void	push_swap(t_stack *stack_a, t_stack *stack_b, t_mode mode, bool benchmark);
 
 // Where it all starts ¯\_(ツ)_/¯
 int	main(int argc, char *argv[])
 {
-	t_stack			*stack_a;
-	t_stack			*stack_b;
+	t_stack			stack_a;
+	t_stack			stack_b;
 	bool			benchmark;
 	t_mode			mode;
 
 	if (argc < 2)
 	{
-		ft_putstr_fd("Error\n", 2);
+		ft_putendl_fd("Error", 2);
 		return (1);
 	}
+	stack_a.first = NULL;
+	stack_a.last = NULL;
+	stack_a.size = 0;
+	stack_b.first = NULL;
+	stack_b.last = NULL;
+	stack_b.size = 0;
 	benchmark = false;
 	mode = MODE_ADAPTIVE;
-	if (create_stacks(&stack_a, &stack_b) == false)
-	{
-		ft_putstr_fd("Error\n", 2);
-		return (EXIT_FAILURE);
-	}
-	mode = process_args(argc, argv, stack_a);
-	push_swap(stack_a, stack_b, mode, benchmark);
+	benchmark = process_args(argc, argv, &stack_a, &mode);
+	push_swap(&stack_a, &stack_b, mode, benchmark);
 	return (0);
 }
 
-/// @brief Adds The values into a stack from the arguments and selects 
-/// @param argc Program argument count
-/// @param argv Program arguments
-/// @param stack_a Stack to be populated
-/// @return The selected mode
-static t_mode	process_args(int argc, char *argv[], t_stack *stack_a)
+/// @brief 
+/// @param argc 
+/// @param argv 
+/// @param stack_a 
+/// @param mode 
+/// @return 
+static bool	process_args(int argc, char *argv[], t_stack *stack_a, t_mode *mode)
 {
-	unsigned int	index;
+	bool	benchmark;
+	int		index;
 
 	index = 1;
-	while (index != argc)
+	benchmark = false;
+	if (ft_strcmp(argv[index], "--bench") == 0)
 	{
+		benchmark = true;
 		index++;
 	}
-	return (MODE_ADAPTIVE);
+	if (ft_strcmp(argv[index], "--simple") == 0)
+	{
+		*mode = MODE_SIMPLE;
+		index++;
+	}
+	else if (ft_strcmp(argv[index], "--medium") == 0)
+	{
+		*mode = MODE_MEDIUM;
+		index++;
+	}
+	else if (ft_strcmp(argv[index], "--complex") == 0)
+	{
+		*mode = MODE_COMPLEX;
+		index++;
+	}
+	else if (ft_strcmp(argv[index], "--adaptive") == 0)
+		index++;
+	while (index != argc)
+	{
+		if (ft_isstrnumber(argv[index]) == false)
+		{
+			ft_putendl_fd("Error", 2);
+			exit(1);
+		}
+		append_node(ft_atoi(argv[index]), stack_a);
+		index++;
+	}
+	return (benchmark);
 }
 
-static void	push_swap(t_stack *stack_a, t_stack *stack_b,
-		t_mode mode, bool benchmark)
+/// @brief 
+/// @param stack_a 
+/// @param stack_b 
+/// @param mode 
+/// @param benchmark 
+static void	push_swap(t_stack *stack_a, t_stack *stack_b, t_mode mode, bool benchmark)
 {
-	(void)stack_a;
+	t_node			*current;
+	unsigned int	index;
+
 	(void)stack_b;
-	(void)mode;
-	(void)benchmark;
-}
-
-/// @brief Creates two stacks and initializes them.
-/// @param stack_a PTR to Stack A
-/// @param stack_b PTR to Stack B
-/// @return TRUE if both stacks were created successfully, FALSE otherwise
-static bool	create_stacks(t_stack **stack_a, t_stack **stack_b)
-{
-	*stack_a = stack_init();
-	if (*stack_a == NULL)
+	index = 0;
+	printf("Mode: %d\n", mode);
+	printf("Benchmark: %d\n", benchmark);
+	printf("Stack A size: %lu\n", stack_a->size);
+	printf("Stack A Contents:\n");
+	current = stack_a->first;
+	while (current != NULL)
 	{
-		ft_putstr_fd("Error\n", 2);
-		return (false);
+		printf("Node %d: %d\n", index, current->num);
+		current = current->next;
+		index++;
 	}
-	*stack_b = stack_init();
-	if (*stack_b == NULL)
-	{
-		stack_free(stack_a);
-		ft_putstr_fd("Error\n", 2);
-		return (false);
-	}
-	return (true);
 }
