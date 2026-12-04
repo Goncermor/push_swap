@@ -1,6 +1,7 @@
-#include "stack.h"
 #include "libft/libft.h"
-/* 
+#include "stack.h"
+
+/*
 void	*clean_stack(t_stack *a)
 {
 	t_node	*current;
@@ -24,6 +25,8 @@ t_stack	*initiate_stack(char **argv, int argc, int start_index)
 	t_stack	*a;
 	t_node	*iterating;
 	int		i;
+	t_node	*start;
+	t_node	*end;
 
 	a = malloc(sizeof(t_stack));
 	if (!a)
@@ -57,57 +60,54 @@ t_stack	*initiate_stack(char **argv, int argc, int start_index)
 	a->last = iterating;
 	return (a);
 } */
-
-//both ra and rb willl use this function//
-t_stack *rotate(t_stack *a)
+// both ra and rb willl use this function//
+t_stack	*rotate(t_stack *a)
 {
-    t_node *start;
-    t_node *end;
-
-    if (!a || !a->first || !a->first->next)
-        return (a);
-    end = a->last;
-    start = a->first;
-    //end is the pre-rotate ending node, and start is the pre_rotate starting node//
-    a->first = start->next;
-    a->first->prev = NULL;
-    end->next = start;
-    a->last = start;
-    start->prev = end;
-    start->next = NULL;
-    return (a);
+	if (!a || !a->first || !a->first->next)
+		return (a);
+	end = a->last;
+	start = a->first;
+	// end is the pre-rotate ending node,
+		and start is the pre_rotate starting node//
+	a->first = start->next;
+	a->first->prev = NULL;
+	end->next = start;
+	a->last = start;
+	start->prev = end;
+	start->next = NULL;
+	return (a);
 }
 
-t_stack *print_ra(t_stack *a)
+t_stack	*print_ra(t_stack *a)
 {
-    a = rotate(a);
-    ft_putstr_fd("ra\n", 1);
-    return (a);
+	a = rotate(a);
+	ft_putstr_fd("ra\n", 1);
+	return (a);
 }
 
-t_stack *print_rrb(t_stack *b)
+t_stack	*print_rrb(t_stack *b)
 {
-    b = rotate(b);
-    ft_putstr_fd("rb\n", 1);
-    return (b);
+	b = rotate(b);
+	ft_putstr_fd("rb\n", 1);
+	return (b);
 }
 
-void rotate_all_print_rr(t_stack **a, t_stack **b)
+void	rotate_all_print_rr(t_stack **a, t_stack **b)
 {
-    rotate(*a);
-    rotate(*b);
-    ft_putstr_fd("rr\n", 1);
+	rotate(*a);
+	rotate(*b);
+	ft_putstr_fd("rr\n", 1);
 }
-/* 
-int main(int argc, char **argv)
+/*
+int	main(int argc, char **argv)
 {
-    t_stack *a;
-    a = malloc(sizeof(t_stack));
-    a = initiate_stack(argv, argc, 1);
-    a = print_ra(a);
-    while (a->first)
-    {
-        printf("%d\n", a->first->num);
-        a->first = a->first->next;
-    }    
+	t_stack *a;
+	a = malloc(sizeof(t_stack));
+	a = initiate_stack(argv, argc, 1);
+	a = print_ra(a);
+	while (a->first)
+	{
+		printf("%d\n", a->first->num);
+		a->first = a->first->next;
+	}
 } */

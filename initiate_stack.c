@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:54:30 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/04 10:31:53 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/04 11:22:16 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ t_stack	*initiate_stack(char **argv, int argc, int start_index)
 	iterating = malloc(sizeof(t_node));
 	if (!iterating)
 		return (free(a), NULL);
-	//the first two arguments are ./a.out and difficulty flag --simple,
+	// the first two arguments are ./a.out and difficulty flag --simple,
 	// but since the flag is optional, we need to state it in main//
 	a->first = iterating;
 	a->last = NULL;
@@ -51,7 +51,7 @@ t_stack	*initiate_stack(char **argv, int argc, int start_index)
 	iterating->next = NULL;
 	while (i < argc)
 	{
-		//cant use atoi, so we need ro implement it oursleves//
+		// cant use atoi, so we need to implement it oursleves//
 		iterating->num = atoi(argv[i]);
 		if (i == argc - 1)
 		{

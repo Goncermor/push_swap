@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 12:19:06 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/04 10:30:56 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/04 11:20:50 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,8 @@ float	get_disorder(t_stack *a)
 {
 	int		mistakes;
 	int		total_pairs;
-	t_node *iterating;
-	t_node *iterating2;
-
+	t_node	*iterating;
+	t_node	*iterating2;
 
 	if (!a || !a->first || !a->first->next)
 		return (-1);
@@ -37,15 +36,15 @@ float	get_disorder(t_stack *a)
 		}
 		iterating = iterating->next;
 	}
-	return ((float) mistakes / total_pairs);
+	return ((float)mistakes / total_pairs);
 }
-/* 
-int main(int argc, char **argv)
+/*
+int	main(int argc, char **argv)
 {
-    t_stack *a;
+	t_stack *a;
 	float disorder_rate;
-    a = malloc(sizeof(t_stack));
-    a = initiate_stack(argv, argc, 1);
+	a = malloc(sizeof(t_stack));
+	a = initiate_stack(argv, argc, 1);
 	disorder_rate = get_disorder(a);
 	printf("%f", disorder_rate);
 } */
