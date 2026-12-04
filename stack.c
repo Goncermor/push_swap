@@ -83,3 +83,18 @@ bool	contains(t_stack *stack, int num)
 	}
 	return (false);
 }
+
+t_node	*get_index(unsigned int index, t_stack *stack)
+{
+	t_node	*node;
+
+	node = stack->first;
+	while (node->next != NULL)
+	{
+		if (index == 0)
+			return (node);
+		node = node->next;
+		index--;
+	}
+	return (NULL);
+}
