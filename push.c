@@ -6,14 +6,14 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:20:09 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/07 12:04:51 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/07 16:15:43 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "stack.h"
 #include "libft/libft.h"
 
-void	pa(t_stack *stack_b, t_stack *stack_a)
+void	pa(t_stack *stack_b, t_stack *stack_a, t_node **start_b, t_node **start_a)
 {
 	t_node	*node;
 
@@ -30,10 +30,14 @@ void	pa(t_stack *stack_b, t_stack *stack_a)
 	else
 		stack_a->first->prev = node;
 	stack_a->first = node;
+	*start_a = stack_a->first;
+	*start_b = stack_b->first;
+	stack_b->size--;
+	stack_a->size++;
 	ft_putstr_fd("pa\n", 1);
 }
-
-void	pb(t_stack *stack_a, t_stack *stack_b)
+//node from a to b
+void	pb(t_stack *stack_a, t_stack *stack_b, t_node **start_a, t_node **start_b)
 {
 	t_node	*node;
 
@@ -50,6 +54,10 @@ void	pb(t_stack *stack_a, t_stack *stack_b)
 	else
 		stack_b->first->prev = node;
 	stack_b->first = node;
+	stack_b->size++;
+	stack_a->size--;
+	*start_a = stack_a->first;
+	*start_b = stack_b->first;
 	ft_putstr_fd("pb\n", 1);
 }
 

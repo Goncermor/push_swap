@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:15:44 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/07 10:20:07 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/07 16:19:22 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,13 +43,13 @@ typedef struct s_stack
 /// @param *stack_a PTR to Stack A
 /// @return Nothing
 /// @note Does nothing if there is only one or no elements.
-void	sa(t_stack *stack_a);
+void	sa(t_stack *stack_a, t_node	**start);
 
 /// @brief Swap the first two elements at the top of Stack B.
 /// @param *stack_b PTR to Stack B
 /// @return Nothing
 /// @note Does nothing if there is only one or no elements.
-void	sb(t_stack *stack_b);
+void	sb(t_stack *stack_b, t_node	**start);
 
 /// @brief Swap the first two elements at the top
 /// of Stack A and Stack B (sa + sb).
@@ -57,14 +57,14 @@ void	sb(t_stack *stack_b);
 /// @param *stack_b PTR to Stack B
 /// @return Nothing
 /// @note Does nothing if there is only one or no elements.
-void	ss(t_stack *stack_a, t_stack *stack_b);
+void	ss(t_stack *stack_a, t_stack *stack_b, t_node **start_a, t_node	**start_b);
 
 /// @brief Takes the first element at the top of Stack B
 /// and puts it at the top of Stack A.
 /// @param *stack_a PTR to Stack A
 /// @return Nothing
 /// @note Does nothing if Stack B is empty.
-void	pa(t_stack *stack_b, t_stack *stack_a);
+void	pa(t_stack *stack_b, t_stack *stack_a, t_node **start_a, t_node **start_b);
 
 /// @brief Takes the first element at the top of Stack A
 /// and puts it at the top of Stack B.
@@ -72,7 +72,7 @@ void	pa(t_stack *stack_b, t_stack *stack_a);
 /// @param *stack_b PTR to Stack B
 /// @return Nothing
 /// @note Does nothing if Stack A is empty.
-void	pb(t_stack *stack_a, t_stack *stack_b);
+void	pb(t_stack *stack_a, t_stack *stack_b, t_node **start_a, t_node **start_b);
 
 /// @brief Appends a node to a stack
 /// @param *stack PTR to a stack
@@ -97,17 +97,15 @@ float	get_disorder(t_stack *a);
 
 void	ft_putstr_fd(char *s, int fd);
 
-void	print_rra(t_stack *a);
+void	print_ra(t_stack *a, t_node **start_a);
 
-void	print_rrb(t_stack *b);
+void	print_rb(t_stack *b, t_node **start_b);
 
-void	rotate_reverse_all_print_rrr(t_stack *a, t_stack *b);
+void	print_rra(t_stack *a, t_node **start_a);
 
-void	print_ra(t_stack *a);
+void	print_rrb(t_stack *b, t_node **start_b);
 
-void	print_rb(t_stack *b);
-
-void	rotate_all_print_rr(t_stack *a, t_stack *b);
+void	rotate_reverse_all_print_rrr(t_stack *a, t_stack *b, t_node **start_a, t_node **start_b);
 
 t_stack	*create_stack(void);
 

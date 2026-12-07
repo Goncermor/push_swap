@@ -1,20 +1,21 @@
 #include "stack.h"
 
-void reset_max(t_node *start_b, t_stack *stack_b)
+void reset_max(t_node *start_a, t_stack *stack_a)
 {
     t_node  *max_node;
 
-    if (!stack_b || !start_b)
+    if (!stack_a || !start_a)
         return ;
-    max_node = start_b;
-    while(start_b)
+    max_node = start_a;
+    while(start_a)
     {
-        if (start_b->num > max_node->num)
-            max_node = start_b;
-        start_b = start_b->next;
+        if (start_a->num > max_node->num)
+            max_node = start_a;
+        start_a = start_a->next; 
     }
-    while(stack_b->first != max_node)
-        print_rb(stack_b);
+    start_a = stack_a->first;
+    while (stack_a->first != max_node)
+        print_ra(stack_a, &start_a);
 }
 
 void	simple_insertion_sort(t_stack *stack_a, t_stack *stack_b)
@@ -26,33 +27,31 @@ void	simple_insertion_sort(t_stack *stack_a, t_stack *stack_b)
         return ;
     start_a = stack_a->first;
     //put the sorted one in stack_b//
+    if (start_a->num > start_a->next->num)
+        sa(stack_a, &start_a);
+    pb(stack_a, stack_b, &start_a, &start_b);
+    pb(stack_a, stack_b, &start_a, &start_b);
+    //sort stack_b from large to small//
+    if (start_b->num < start_b->next->num)
+        sb(stack_b, &start_b);
     while (start_a)
     {
-        if (start_a->num > start_a->next->num)
-            sa(stack_a);
-        start_a = stack_a->first;
-        pb(stack_a, stack_b);
-        start_a = stack_a->first;
         start_b = stack_b->first;
-        pb(stack_a, stack_b);
-        start_a = stack_a->first;
-        start_b = stack_b->first;
-        //sort stack_b from large to small//
-        if (start_b->num < start_b->next->num)
-            sb(stack_b);
-        //compare the next key(head of stack_a) with nodes in stack_b for placement//
+    //compare the next key(head of stack_a) with nodes in stack_b for placement//
         while (start_b)
         {
-            if(start_a->num > start_b->num)
-                break ;
+            if (start_a)
+            {
+                if(start_a->num > start_b->num)
+                    break ;
+            }
             start_b = start_b->next;
         }
         //if the key is the smallest, push and rotate//
-        if (start_b->next == NULL)
+        if (start_b == NULL)
         {
-            start_b = stack_b->first;
-            pb(stack_a, stack_b);
-            print_rb(stack_b);
+            pb(stack_a, stack_b, &start_a, &start_b);
+            print_rb(stack_b, &start_b);
         }
         //otherwise rotate stack_b till the next smaller one appear at the head of stack_b//
         else
@@ -65,14 +64,14 @@ void	simple_insertion_sort(t_stack *stack_a, t_stack *stack_b)
             start_b = stack_b->first;
             //to find the right place(before its maximum smaller node) to insert the node
             while (start_a->num < start_b->num)
-                print_rb(stack_b);
-            pb(stack_a, stack_b);
+                print_rb(stack_b, &start_b);
+            pb(stack_a, stack_b, &start_a, &start_b);
         }
         reset_max(start_b, stack_b);
         //now stack_b should be sorted big to small, lets transport it back to stack_a
     }
     while (stack_b->size != 0)
-    pa(stack_b, stack_a);
+        pa(stack_b, stack_a, &start_b, &start_a);
 }
 
 // int	main(int argc, char **argv)

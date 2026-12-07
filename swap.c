@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:19:01 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/07 10:28:05 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/07 16:16:36 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	main(int argc, char *argv[])
 {
 } */
 
-void	sa(t_stack *stack_a)
+void	sa(t_stack *stack_a, t_node	**start)
 {
 	t_node	*node;
 
@@ -63,10 +63,11 @@ void	sa(t_stack *stack_a)
 	node->prev = stack_a->first;
 	node->next = stack_a->first->next;
 	stack_a->first->next = node;
+	*start = stack_a->first;
 	ft_putstr_fd("sa\n", 1);
 }
 
-void	sb(t_stack *stack_b)
+void	sb(t_stack *stack_b, t_node	**start)
 {
 	t_node	*node;
 
@@ -76,10 +77,11 @@ void	sb(t_stack *stack_b)
 	node->prev = stack_b->first;
 	node->next = stack_b->first->next;
 	stack_b->first->next = node;
+	*start = stack_b->first;
 	ft_putstr_fd("sb\n", 1);
 }
 
-void	ss(t_stack *stack_a, t_stack *stack_b)
+void	ss(t_stack *stack_a, t_stack *stack_b, t_node **start_a, t_node	**start_b)
 {
 	t_node	*node;
 
@@ -95,5 +97,7 @@ void	ss(t_stack *stack_a, t_stack *stack_b)
 	node->prev = stack_b->first;
 	node->next = stack_b->first->next;
 	stack_b->first->next = node;
+	*start_a = stack_a->first;
+	*start_b = stack_a->first;
 	ft_putstr_fd("ss\n", 1);
 }
