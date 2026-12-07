@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   swap.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 11:19:01 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/02 11:19:01 by gcerto-m        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   swap.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 11:19:01 by gcerto-m          #+#    #+#             */
+/*   Updated: 2026/12/07 10:28:05 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,44 @@
 #include "libft/libft.h"
 
 // TODO: Find a less confusing way of swapping two nodes.
+
+
+/* void	push_swap(t_stack *stack_a, t_stack *stack_a); */
+
+/* // Where it all starts ¯\_(ツ)_/¯
+int	main(int argc, char *argv[])
+{
+	t_stack			*stack_a;
+	t_stack			*stack_a;
+	unsigned int	index;
+
+	if (argc < 2)
+	{
+		ft_putstr_fd("Error\n", 2);
+		return (1);
+	}
+	index = 0;
+	stack_a = create_stack();
+	if (stack_a == NULL)
+	{
+		ft_putstr_fd("Error\n", 2);
+		return (1);
+	}
+	stack_a = create_stack();
+	if (stack_a == NULL)
+	{
+		free_stack(stack_a);
+		ft_putstr_fd("Error\n", 2);
+		return (1);
+	}
+	// TODO: Add arguments to stack_a
+	push_swap(stack_a, stack_a);
+	return (0);
+} */
+
+/* void	push_swap(t_stack *stack_a, t_stack *stack_a)
+{
+} */
 
 void	sa(t_stack *stack_a)
 {

@@ -1,5 +1,6 @@
 #include "stack.h"
 
+
 /* void *clean_stack(t_stack *a)
 {
 	t_node	*current;
@@ -58,14 +59,14 @@ t_stack	*initiate_stack(char **argv, int argc, int start_index)
 	a->last = iterating;
 	return (a);
 } */
-void	*rotate_reverse(t_stack *a)
+void	rotate_reverse(t_stack *a)
 {
 	t_node *end;
 	t_node *start;
 	
 	// safty check of the stack//
 	if (!a || !a->first || !a->first->next)
-		return (a);
+		return ;
 	end = a->last;
 	start = a->first;
 	// deal wit the head link//
@@ -82,15 +83,15 @@ void	*rotate_reverse(t_stack *a)
 	end->next = NULL;
 }
 
-void	*print_rra(t_stack *a)
+void	print_rra(t_stack *a)
 {
-	a = rotate_reverse(a);
+	rotate_reverse(a);
 	ft_putstr_fd("rra\n", 1);
 }
 
-void	*print_rrb(t_stack *b)
+void	print_rrb(t_stack *b)
 {
-	b = rotate_reverse(b);
+	rotate_reverse(b);
 	ft_putstr_fd("rrb\n", 1);
 }
 

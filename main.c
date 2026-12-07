@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   main.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 11:07:27 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/02 11:09:02 by gcerto-m        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 11:07:27 by gcerto-m          #+#    #+#             */
+/*   Updated: 2026/12/07 09:20:56 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "stack.h"
+/* #include "stack.h"
 #include "libft/libft.h"
 
 void	push_swap(t_stack *stack_a, t_stack *stack_b);
@@ -48,4 +48,4 @@ int	main(int argc, char *argv[])
 
 void	push_swap(t_stack *stack_a, t_stack *stack_b)
 {
-}
+} */
