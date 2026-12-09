@@ -59,7 +59,7 @@ t_stack	*initiate_stack(char **argv, int argc, int start_index)
 	a->last = iterating;
 	return (a);
 } */
-void	rotate_reverse(t_stack *a, t_node **start_a)
+void	rotate_reverse(t_stack *a)
 {
 	t_node *end;
 	t_node *start;
@@ -81,25 +81,24 @@ void	rotate_reverse(t_stack *a, t_node **start_a)
 	// set the null//
 	start->prev = NULL;
 	end->next = NULL;
-	*start_a = a->first;
 }
 
-void	print_rra(t_stack *a, t_node **start_a)
+void	print_rra(t_stack *a)
 {
-	rotate_reverse(a, start_a);
+	rotate_reverse(a);
 	ft_putstr_fd("rra\n", 1);
 }
 
-void	print_rrb(t_stack *b, t_node **start_b)
+void	print_rrb(t_stack *b)
 {
-	rotate_reverse(b, start_b);
+	rotate_reverse(b);
 	ft_putstr_fd("rrb\n", 1);
 }
 
-void	rotate_reverse_all_print_rrr(t_stack *a, t_stack *b, t_node **start_a, t_node **start_b)
+void	rotate_reverse_all_print_rrr(t_stack *a, t_stack *b)
 {
-	rotate_reverse(a, start_a);
-	rotate_reverse(b, start_b);
+	rotate_reverse(a);
+	rotate_reverse(b);
 	ft_putstr_fd("rrr\n", 1);
 }
 /*
