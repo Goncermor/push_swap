@@ -13,7 +13,7 @@
 #include "stack.h"
 #include "libft/libft.h"
 
-void	pa(t_stack *stack_b, t_stack *stack_a)
+void	pa(t_stack *stack_b, t_stack *stack_a, bool bench)
 {
 	t_node	*node;
 
@@ -32,10 +32,11 @@ void	pa(t_stack *stack_b, t_stack *stack_a)
 		stack_a->first->prev = node;
 	stack_a->first = node;
 	stack_a->size++;
-	ft_putstr_fd("pa\n", 1);
+	if (bench == true)
+		ft_putstr_fd("pa\n", 1);
 }
 
-void	pb(t_stack *stack_a, t_stack *stack_b)
+void	pb(t_stack *stack_a, t_stack *stack_b, bool bench)
 {
 	t_node	*node;
 
@@ -54,5 +55,6 @@ void	pb(t_stack *stack_a, t_stack *stack_b)
 		stack_b->first->prev = node;
 	stack_b->first = node;
 	stack_b->size--;
-	ft_putstr_fd("pb\n", 1);
+	if (bench == true)
+		ft_putstr_fd("pb\n", 1);
 }
