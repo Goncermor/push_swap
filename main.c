@@ -22,10 +22,10 @@ static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench);
 // Where it all starts ¯\_(ツ)_/¯
 int	main(int argc, char *argv[])
 {
-	t_stack			stack_a;
-	t_stack			stack_b;
-	bool			bench;
-	t_mode			mode;
+	t_stack	stack_a;
+	t_stack	stack_b;
+	bool	bench;
+	t_mode	mode;
 
 	if (argc < 2)
 	{
@@ -42,27 +42,30 @@ int	main(int argc, char *argv[])
 	return (0);
 }
 
-/// @brief 
-/// @param stack_a 
-/// @param stack_b 
-/// @param mode 
-/// @param benchmark 
-static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
+static void	print_stack(t_stack *stack)
 {
 	t_node			*current;
 	unsigned int	index;
 
-	(void)s_b;
 	index = 0;
-	printf("Mode: %d\n", mode);
-	printf("Benchmark: %d\n", bench);
-	printf("Stack A size: %lu\n", s_a->size);
-	printf("Stack A Contents:\n");
-	current = s_a->first;
+	current = stack->first;
 	while (current != NULL)
 	{
 		printf("Node %d: %d\n", index, current->num);
 		current = current->next;
 		index++;
 	}
+}
+
+static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
+{
+	(void)s_b;
+	printf("Mode: %d\n", mode);
+	printf("Benchmark: %d\n", bench);
+	printf("Stack A size: %lu\n", s_a->size);
+	printf("Stack A Contents:\n");
+	print_stack(s_a);
+	printf("Stack B size: %lu\n", s_b->size);
+	printf("Stack B Contents:\n");
+	print_stack(s_b);
 }
