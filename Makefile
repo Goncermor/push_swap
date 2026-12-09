@@ -4,7 +4,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 RM = rm -f
 MAKE = make
-SRCS = ${wildcard *.c}
+SRCS = main.c args.c stack.c push.c swap.c rotate.c rotate_reverse.c simple.c medium.c complex.c adaptive.c
 LDLIBS = libft/libft.a
 
 all: ${NAME}
@@ -20,7 +20,7 @@ libft/libft.a:
 	$(MAKE) -C libft/ all
 
 clean:
-	${RM} *.o 
+	${RM} *.o
 	$(MAKE) -C libft/ clean
 
 fclean: clean
