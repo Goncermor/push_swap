@@ -35,15 +35,15 @@ An operation is printed for every valid move. Invalid arguments produce an error
 Algorithms implemented for each of the time complexities.
 
 <!-- LaTeX Equations -->
-#### $O(n^2)$
+### $O(n^2)$
 
 - Insertion Sort
 
-#### $O(n\sqrt{n})$
+### $O(n\sqrt{n})$
 
 - Bucket Sort
 
-#### $O(n\log{n})$
+### $O(n\log{n})$
 
 - LSD Radix
 
