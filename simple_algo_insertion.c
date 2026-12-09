@@ -13,7 +13,7 @@ void reset_max(t_stack *stack_b)
     {
         if (iterating->num > max_node->num)
             max_node = iterating;
-        iterating = iterating->next; 
+        iterating = iterating->next;
     }
     while (stack_b->first != max_node)
         print_rb(stack_b);
@@ -79,42 +79,42 @@ void	simple_insertion_sort(t_stack *stack_a, t_stack *stack_b)
 //     t_stack *b;
 // 	a = malloc(sizeof(t_stack));
 // 	a = initiate_stack(argv, argc, 1);
-    
+
 //     while (a->first)
 // 	{
 // 		printf("%d\n", a->first->num);
 // 		a->first = a->first->next;
-// 	} 
-    
+// 	}
+
 //     a = initiate_stack(argv, argc, 1);
 //     b = create_stack();
 //     simple_insertion_sort(a, b);
 // 	while (a->first)
 // 	{
 // 		printf("%d\n", a->first->num);
-// 		a->first = a->first->next; 
+// 		a->first = a->first->next;
 // 	}
 // }
 
-int	main(int argc, char **argv)
-{
-	t_stack *a;
-    t_stack *b;
-	a = malloc(sizeof(t_stack));
-	a = initiate_stack(argv, argc, 1);
-    
-    while (a->first)
-	{
-		printf("%d\n", a->first->num);
-		a->first = a->first->next;
-	} 
-    
-    a = initiate_stack(argv, argc, 1);
-    b = create_stack();
-    simple_insertion_sort(a, b);
-    while (a->first)
-	{
-		printf("%d\n", a->first->num);
-		a->first = a->first->next; 
-	}
-}
+// int	main(int argc, char **argv)
+// {
+// 	t_stack *a;
+//     t_stack *b;
+// 	a = malloc(sizeof(t_stack));
+// 	a = initiate_stack(argv, argc, 1);
+
+//     while (a->first)
+// 	{
+// 		printf("%d\n", a->first->num);
+// 		a->first = a->first->next;
+// 	}
+
+//     a = initiate_stack(argv, argc, 1);
+//     b = create_stack();
+//     simple_insertion_sort(a, b);
+//     while (a->first)
+// 	{
+// 		printf("%d\n", a->first->num);
+// 		a->first = a->first->next;
+// 	}
+// }
