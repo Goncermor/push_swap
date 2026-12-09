@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   stack.h                                           :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 11:15:44 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/02 11:15:44 by gcerto-m        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   stack.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 11:15:44 by gcerto-m          #+#    #+#             */
+/*   Updated: 2026/12/09 17:20:38 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,9 @@
 # define STACK_H
 
 # include <stdbool.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 /// @brief Represents a node
 typedef struct s_node
@@ -100,5 +103,27 @@ void	stack_free(t_stack *stack);
 /// @param num Number to be searched for
 /// @return TRUE if the number is found, FALSE otherwise
 bool	contains(t_stack *stack, int num);
+
+/// @brief to take the argument passed from command line and initiate the stack
+/// @param start_index the first argument that will pass into the stack
+/// @return stack a
+t_stack	*initiate_stack(char **argv, int argc, int start_index);
+
+/// @brief to count the disorder
+float	get_disorder(t_stack *a);
+
+void	ft_putstr_fd(char *s, int fd);
+
+void	print_ra(t_stack *a);
+
+void	print_rb(t_stack *b);
+
+void	print_rra(t_stack *a);
+
+void	print_rrb(t_stack *b);
+
+void	rotate_reverse_all_print_rrr(t_stack *a, t_stack *b);
+
+t_stack	*create_stack(void);
 
 #endif

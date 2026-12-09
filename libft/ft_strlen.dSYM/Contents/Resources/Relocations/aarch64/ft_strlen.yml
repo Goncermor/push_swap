@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/hanyanlin/Desktop/push_swap2/libft/ft_strlen'
+relocations:     []
+...
