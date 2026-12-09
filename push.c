@@ -23,6 +23,7 @@ void	pa(t_stack *stack_b, t_stack *stack_a)
 		stack_b->last = NULL;
 	else
 		stack_b->first->prev = NULL;
+	stack_b->size--;
 	node->prev = NULL;
 	node->next = stack_a->first;
 	if (stack_a->first == NULL)
@@ -30,6 +31,7 @@ void	pa(t_stack *stack_b, t_stack *stack_a)
 	else
 		stack_a->first->prev = node;
 	stack_a->first = node;
+	stack_a->size++;
 	ft_putstr_fd("pa\n", 1);
 }
 
@@ -43,6 +45,7 @@ void	pb(t_stack *stack_a, t_stack *stack_b)
 		stack_a->last = NULL;
 	else
 		stack_a->first->prev = NULL;
+	stack_a->size--;
 	node->prev = NULL;
 	node->next = stack_b->first;
 	if (stack_b->first == NULL)
@@ -50,5 +53,6 @@ void	pb(t_stack *stack_a, t_stack *stack_b)
 	else
 		stack_b->first->prev = node;
 	stack_b->first = node;
+	stack_b->size--;
 	ft_putstr_fd("pb\n", 1);
 }
