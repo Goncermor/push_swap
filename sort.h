@@ -10,8 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef ALGO_H
-# define ALGO_H
+#ifndef SORT_H
+# define SORT_H
 
 void	simple(t_stack *stack_a, t_stack *stack_b);
 void	medium(t_stack *stack_a, t_stack *stack_b);
