@@ -1,31 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   ft_strjoin.c                                      :+:      :+:    :+:    */
+/*   algo.h                                            :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/04 15:05:57 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/11/13 14:17:18 by gcerto-m        ###   ########.fr        */
+/*   Created: 2026/12/09 12:29:37 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/09 12:29:37 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
-#include <stdlib.h>
+#ifndef SORT_H
+# define SORT_H
 
-char	*ft_strjoin(char const *s1, char const *s2)
-{
-	size_t	s1_len;
-	size_t	s2_len;
-	char	*ptr;
+void	simple(t_stack *stack_a, t_stack *stack_b);
+void	medium(t_stack *stack_a, t_stack *stack_b);
+void	complex(t_stack *stack_a, t_stack *stack_b);
+void	adaptive(t_stack *stack_a, t_stack *stack_b);
 
-	s1_len = ft_strlen(s1);
-	s2_len = ft_strlen(s2);
-	ptr = malloc(s1_len + s2_len + 1);
-	if (ptr != 0)
-	{
-		ft_strlcpy(ptr, s1, s1_len + 1);
-		ft_strlcat(ptr, s2, s1_len + s2_len + 1);
-	}
-	return (ptr);
-}
+#endif

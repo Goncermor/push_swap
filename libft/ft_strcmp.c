@@ -1,32 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   ft_strmapi.c                                      :+:      :+:    :+:    */
+/*   ft_strncmp.c                                      :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/09 15:21:37 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/11/13 15:56:31 by gcerto-m        ###   ########.fr        */
+/*   Created: 2026/11/05 14:58:56 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/11/18 15:12:52 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdlib.h>
 
-char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
+int	ft_strcmp(const char *s1, const char *s2)
 {
-	unsigned int	index;
-	char			*result_str;
-
-	index = 0;
-	result_str = malloc(ft_strlen(s) + 1);
-	if (result_str == 0)
-		return (0);
-	while (s[index] != '\0')
+	while (*s1 != '\0' && *s1 == *s2)
 	{
-		result_str[index] = f(index, s[index]);
-		index++;
+		s1++;
+		s2++;
 	}
-	result_str[index] = '\0';
-	return (result_str);
+	return ((unsigned char)*s1 - (unsigned char)*s2);
 }

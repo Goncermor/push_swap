@@ -1,22 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   ft_lstlast.c                                      :+:      :+:    :+:    */
+/*   algo.c                                            :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/04 13:44:27 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/11/09 12:57:00 by gcerto-m        ###   ########.fr        */
+/*   Created: 2026/12/02 15:33:43 by username         #+#    #+#              */
+/*   Updated: 2026/12/03 15:45:36 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "stack.h"
 
-t_list	*ft_lstlast(t_list *lst)
+void	simple(t_stack stack_a, t_stack stack_b)
 {
-	if (lst == 0)
-		return (0);
-	while (lst->next != 0)
-		lst = lst->next;
-	return (lst);
+	// TODO: Implement the simple sorting algorithm
+	(void) stack_a;
+	(void) stack_b;
 }

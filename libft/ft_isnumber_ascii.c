@@ -1,18 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   ft_bzero.c                                        :+:      :+:    :+:    */
+/*   ft_isnumber_ascii.c                               :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/03 15:26:24 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/11/09 14:45:41 by gcerto-m        ###   ########.fr        */
+/*   Created: 2026/12/04 11:07:00 by username         #+#    #+#              */
+/*   Updated: 2026/12/04 11:56:09 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_bzero(void *s, size_t n)
+bool	ft_isstrnumber(char *str)
 {
-	ft_memset(s, 0, n);
+	if (*str == '+' || *str == '-')
+		str++;
+	while (*str != '\0')
+	{
+		if (ft_isdigit(*str) == false)
+			return (false);
+		str++;
+	}
+	return (true);
 }

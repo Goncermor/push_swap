@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "stack.h"
+#include <stdlib.h>
 
 void	*clean_stack(t_stack *a)
 {

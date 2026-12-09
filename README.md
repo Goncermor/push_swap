@@ -10,12 +10,42 @@
 
 The allowed operations are:
 
-- `sa`, `sb`, `ss`: swap the first two elements.
-- `pa`, `pb`: push an element to the other stack.
-- `ra`, `rb`, `rr`: rotate a stack upward.
-- `rra`, `rrb`, `rrr`: rotate a stack downward.
+| Operation | Description |
+|-----------|-------------|
+| **Swap** |
+| `sa` | Swap the first two elements in Stack A |
+| `sb` | Swap the first two elements in Stack B |
+| `ss` | Swap the first two elements in Stack A and Stack B at the same time. |
+| **Push** |
+| `pa` | Push the top element from Stack B to Stack A |
+| `pb` | Push the top element from Stack A to Stack B |
+| **Rotate** |
+| `ra` | Shift up all elements of Stack A by one |
+| `rb` | Shift up all elements of Stack B by one |
+| `rr` | Shift up all elements of Stack A and Stack B by one |
+| **Reverse Rotate** |
+| `rra` | Shift down all elements of Stack A by one |
+| `rrb` | Shift down all elements of Stack B by one |
+| `rrr` | Shift down all elements of Stack A and Stack B by one |
 
-An operation is printed for every valid move. Invalid arguments must produce an error.
+An operation is printed for every valid move. Invalid arguments produce an error.
+
+## Algorithm Choices
+
+Algorithms implemented for each of the time complexities.
+
+<!-- LaTeX Equations -->
+### $O(n^2)$
+
+- Insertion Sort
+
+### $O(n\sqrt{n})$
+
+- Bucket Sort
+
+### $O(n\log{n})$
+
+- LSD Radix
 
 # Instructions
 
@@ -55,8 +85,11 @@ The program must not print any operation if the stack is already sorted or if th
 # Resources
 
 - Visual Studio Code
-- ...
+- Deepseek
+-
 
 ## AI Usage
 
-AI assistance was used to organize the README and improve its documentation. The project implementation, algorithmic decisions, debugging, and validation were performed by the project authors.
+- README.md creation and organiztion.
+- Research about the algorithms.
+- Bug search.

@@ -15,7 +15,7 @@
 
 // TODO: Find a less confusing way of swapping two nodes.
 
-void	sa(t_stack *stack_a)
+void	sa(t_stack *stack_a, bool bench)
 {
 	t_node	*node;
 
@@ -25,10 +25,11 @@ void	sa(t_stack *stack_a)
 	node->prev = stack_a->first;
 	node->next = stack_a->first->next;
 	stack_a->first->next = node;
-	ft_putstr_fd("sa\n", 1);
+	if (bench == true)
+		ft_putstr_fd("sa\n", 1);
 }
 
-void	sb(t_stack *stack_b)
+void	sb(t_stack *stack_b, bool bench)
 {
 	t_node	*node;
 
@@ -38,10 +39,11 @@ void	sb(t_stack *stack_b)
 	node->prev = stack_b->first;
 	node->next = stack_b->first->next;
 	stack_b->first->next = node;
-	ft_putstr_fd("sb\n", 1);
+	if (bench == true)
+		ft_putstr_fd("sb\n", 1);
 }
 
-void	ss(t_stack *stack_a, t_stack *stack_b)
+void	ss(t_stack *stack_a, t_stack *stack_b, bool bench)
 {
 	t_node	*node;
 
@@ -57,5 +59,6 @@ void	ss(t_stack *stack_a, t_stack *stack_b)
 	node->prev = stack_b->first;
 	node->next = stack_b->first->next;
 	stack_b->first->next = node;
-	ft_putstr_fd("ss\n", 1);
+	if (bench == true)
+		ft_putstr_fd("ss\n", 1);
 }

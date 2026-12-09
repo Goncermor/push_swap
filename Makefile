@@ -4,19 +4,23 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 RM = rm -f
 MAKE = make
-SRCS = ${wildcard *.c}
+SRCS = main.c args.c stack.c push.c swap.c rotate.c rotate_reverse.c simple.c medium.c complex.c adaptive.c
 LDLIBS = libft/libft.a
 
 all: ${NAME}
 
-${NAME}: libft/libft.a
+${NAME}: norm libft/libft.a
 	${CC} ${CFLAGS} ${SRCS} ${LDLIBS} -o ${NAME}
+
+norm:
+	@echo "Checking for norm compliance..."
+	#@norminette
 
 libft/libft.a:
 	$(MAKE) -C libft/ all
 
 clean:
-	${RM} *.o 
+	${RM} *.o
 	$(MAKE) -C libft/ clean
 
 fclean: clean
@@ -25,4 +29,4 @@ fclean: clean
 
 re: fclean all
 
-	.PHONY all clean fclean re
+.PHONY: all norm clean fclean re

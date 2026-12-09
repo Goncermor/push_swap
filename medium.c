@@ -1,26 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   ft_lstsize.c                                      :+:      :+:    :+:    */
+/*   medium.c                                          :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/04 13:41:28 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/11/09 12:53:53 by gcerto-m        ###   ########.fr        */
+/*   Created: 2026/12/09 12:28:05 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/09 12:28:05 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "stack.h"
 
-unsigned int	ft_lstsize(t_list *lst)
+void	medium(t_stack stack_a, t_stack stack_b)
 {
-	unsigned int	size;
-
-	size = 0;
-	while (lst != 0)
-	{
-		lst = lst->next;
-		size++;
-	}
-	return (size);
+	// TODO: Implement the medium sorting algorithm
+	(void) stack_a;
+	(void) stack_b;
 }
