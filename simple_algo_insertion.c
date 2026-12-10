@@ -1,4 +1,4 @@
-#include "stack.h"
+/* #include "stack.h"
 
 void reset_max(t_stack *stack_b)
 {
@@ -118,3 +118,4 @@ void	simple_insertion_sort(t_stack *stack_a, t_stack *stack_b)
 // 		a->first = a->first->next;
 // 	}
 // }
+ */
