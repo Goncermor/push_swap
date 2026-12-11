@@ -4,8 +4,8 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror -I. -Ilibft
 RM = rm -f
 MAKE = make
-SRCS = main.c args.c stack.c push.c swap.c rotate.c rotate_reverse.c simple_insertion.c medium_bucket.c 
-# complex_radix.c 
+SRCS = main.c args.c stack.c push.c swap.c rotate.c rotate_reverse.c simple_insertion.c medium_bucket.c
+# complex_radix.c
 # adaptive.c
 OBJS = $(SRCS:.c=.o)
 LDLIBS = libft/libft.a
@@ -16,8 +16,7 @@ ${NAME}: ${OBJS} libft/libft.a
 	${CC} ${CFLAGS} ${OBJS} ${LDLIBS} -o ${NAME}
 
 norm:
-	@echo "Checking for norm compliance..."
-	#@norminette
+	norminette
 
 libft/libft.a:
 	$(MAKE) -C libft/ all
@@ -31,5 +30,8 @@ fclean: clean
 	$(MAKE) -C libft/ fclean
 
 re: fclean all
+
+test: ${NAME}
+
 
 .PHONY: all norm clean fclean re

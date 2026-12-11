@@ -1,87 +1,100 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   medium_bucket.c                                   :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/11 17:01:20 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/11 17:01:20 by gcerto-m        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "stack.h"
 
-t_node *max_min(t_stack *a, int max_or_min)
+t_node	*max_min(t_stack *a, int max_or_min)
 {
-    t_node  *max_min_node;
+	t_node	*max_min_node;
+	t_node	*iterating;
 
-    t_node  *iterating;
-    if (!a || !a->first)
-        return (NULL);
-    iterating = a->first;
-    max_min_node = iterating;
-    while(iterating)
-    {
-        if (max_or_min == 1)
-        {
-            if (iterating->num > max_min_node->num)
-                max_min_node = iterating;
-        }
-        else if (max_or_min == 0)
-        {
-            if (iterating->num < max_min_node->num)
-                max_min_node = iterating;
-        }
-        iterating = iterating->next;
-    }
-    return (max_min_node);
+	if (!a || !a->first)
+		return (NULL);
+	iterating = a->first;
+	max_min_node = iterating;
+	while (iterating)
+	{
+		if (max_or_min == 1)
+		{
+			if (iterating->num > max_min_node->num)
+				max_min_node = iterating;
+		}
+		else if (max_or_min == 0)
+		{
+			if (iterating->num < max_min_node->num)
+				max_min_node = iterating;
+		}
+		iterating = iterating->next;
+	}
+	return (max_min_node);
 }
 
-int count_distance(t_stack *a)
+int	count_distance(t_stack *a)
 {
-    unsigned long groups;
-    t_node *max_node;
-    t_node *min_node;
-    int distance;
-    
-    max_node = max_min(a, 1);
-    min_node = max_min(a, 0);
-    groups = 0;
-    while (groups < a->size / groups)
-        groups++;
-    // get the interval
-    distance = (max_node->num - min_node->num) / groups;
-    return (distance);
+	unsigned long	groups;
+	t_node			*max_node;
+	t_node			*min_node;
+	int				distance;
+
+	max_node = max_min(a, 1);
+	min_node = max_min(a, 0);
+	groups = 0;
+	while (groups < a->size / groups)
+		groups++;
+	// get the interval
+	distance = (max_node->num - min_node->num) / groups;
+	return (distance);
 }
 
-void    medium_algo_bucket(t_stack *a, t_stack *b, bool bench)
+void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench)
 {
-    t_node  *max_node;
-    t_node  *min_node;
-    //bucket_start markes the begining the of bucket range, vice versa
-    int bucket_end;
-    int bucket_start;
-    int distance;
+	t_node	*max_node;
+	t_node	*min_node;
 
-    if (!a || !a->first || !a->first->next)
-        return ;
-    max_node = max_min(a, 1);
-    min_node = max_min(a, 0);
-    bucket_end = max_node->num - 0;
-    distance = count_distance(a);
-    bucket_start = max_node->num - distance;
-    //it is the end of sorting into buckets when bucket_distance is expanded to cover all.
-    while (bucket_start >= 0)
-    {
-        // the condition for stop rotating is when the head of list is within the range of previous bucket
-        while (a->first->num < bucket_end)
-        {
-            //need to sort from the biggest bucket
-            if ((a->first->num <= bucket_end) && (a->first->num >= bucket_start))
-                pb(a, b, bench);
-            print_ra(a, bench);
-        }
-        //push from stack b the largest node back;
-        while (b->size > 0)
-        {
-            max_node = max_min(b, 1);
-            if (b->first == max_node)
-                pa(b, a, bench);
-            print_rb(b, bench);
-        }
-        //rotate the sorted bucket to the back
-        while ((a->first->num <= bucket_end) && (a->first->num >= bucket_start))
-            print_ra(a, bench);
-        bucket_end = bucket_start;
-        bucket_start -= distance;
-    }
+	//bucket_start markes the begining the of bucket range, vice versa
+	int		bucket_end;
+	int		bucket_start;
+	int		distance;
+
+	if (!a || !a->first || !a->first->next)
+		return ;
+	max_node = max_min(a, 1);
+	min_node = max_min(a, 0);
+	bucket_end = max_node->num - 0;
+	distance = count_distance(a);
+	bucket_start = max_node->num - distance;
+	//it is the end of sorting into buckets when bucket_distance is expanded to cover all.
+	while (bucket_start >= 0)
+	{
+		// the condition for stop rotating is when the head of list is within the range of previous bucket
+		while (a->first->num < bucket_end)
+		{
+			//need to sort from the biggest bucket
+			if ((a->first->num <= bucket_end) && (a->first->num >= bucket_start))
+				pb(a, b, bench);
+			ra(a, bench);
+		}
+		//push from stack b the largest node back;
+		while (b->size > 0)
+		{
+			max_node = max_min(b, 1);
+			if (b->first == max_node)
+				pa(b, a, bench);
+			rb(b, bench);
+		}
+		//rotate the sorted bucket to the back
+		while ((a->first->num <= bucket_end) && (a->first->num >= bucket_start))
+			ra(a, bench);
+		bucket_end = bucket_start;
+		bucket_start -= distance;
+	}
 }

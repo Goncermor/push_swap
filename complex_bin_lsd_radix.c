@@ -11,35 +11,52 @@
 /* ************************************************************************** */
 
 #include "stack.h"
+#include <stdbool.h>
 
-static unsigned int	count_bits(t_stack *stack_a)
+// Char uses less memory and the value will be 0-32
+static unsigned char	count_bits(t_stack *stack_a)
 {
-	unsigned int	max;
+	unsigned char	max;
 	unsigned char	index;
 	t_node			*current;
 
 	if (stack_a == NULL || stack_a->first == NULL)
 		return (0);
+	max = 0;
 	current = stack_a->first;
-	while (current->next != NULL)
+	while (current != NULL)
 	{
-		index = 0;
+		index = max;
 		while (index != sizeof(unsigned int) * 8)
 		{
-			if ((current->num >> index) & 1 == 1)
-			{
-				if (index > max)
-					max = index;
-				max == index;
-			}
+			if (((current->num >> index) & 1) == 1 && index > max)
+				max = index;
 			index++;
 		}
 		current = current->next;
 	}
-	return (max);
+	return (max + 1);
 }
 
-void	lsd_radix(t_stack *stack_a, t_stack *stack_b)
+// WARN: Not checking if stack_a or stack_b are null or empty
+void	bin_lsd_radix(t_stack *stack_a, t_stack *stack_b, bool bench)
 {
+	unsigned char	last_bit;
+	unsigned char	curr_bit;
 
+	last_bit = count_bits(stack_a);
+	curr_bit = 0;
+	while (curr_bit != last_bit)
+	{
+		if (((stack_a->first->num >> curr_bit) & 1) == 1)
+			ra(stack_a);
+		else
+			pb(stack_a, stack_b, bench);
+		curr_bit++;
+	}
+	while (curr_bit != 0)
+	{
+		pa(stack_b, stack_a, bench);
+		curr_bit--;
+	}
 }
