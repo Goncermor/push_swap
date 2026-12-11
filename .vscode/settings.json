@@ -2,7 +2,7 @@
     "explorer.fileNesting.patterns": {
 		"stack.h": "swap.c, push.c, rotate.c, rotate_reverse.c",
 		"algo.h": "basic.c",
-		"sort.h": "medium_bucket.c, adaptive.c, simple_insertion.c, lsd_radix.c"
+		"sort.h": "medium_bucket.c, adaptive.c, simple_insertion.c, lsd_radix.c, complex_lsd_radix.c"
 	},
     "explorer.fileNesting.enabled": true,
     "explorer.sortOrder": "type"
