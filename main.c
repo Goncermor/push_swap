@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:07:27 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/07 09:20:56 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/11 18:02:06 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,9 +56,33 @@ static void	print_stack(t_stack *stack)
 		index++;
 	}
 }
+int count_operation(char)
+
+void bench_mode(t_stack *s_a, t_stack *s_b, bool bench, t_mode mode)
+{
+	s_bench_count *bench_count;
+
+	printf("[bench] disorder: %float\n", get_disorder(s_a));
+	printf("[bench] strategy: %d\n", mode);
+	printf("[bench] total_ops: %d", )
+
+}
 
 static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
 {
+	if (mode == MODE_SIMPLE)
+		s_a = simple_insertion_sort(s_a, s_b, bench);
+	else if (mode == MODE_MEDIUM)
+		s_a = medium_algo_bucket(s_a, s_b, bench);
+	else if (mode == MODE_COMPLEX)
+		s_a = complex_lsd_radix(s_a, s_b, bench);
+	else if (mode == MODE_ADAPTIVE)
+		s_a = adaptive(s_a, s_b, bench) ;
+	
+
+	if (mode == MODE_BENCH)
+
+
 	(void)s_b;
 	printf("Mode: %d\n", mode);
 	printf("Benchmark: %d\n", bench);

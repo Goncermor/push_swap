@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:15:44 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/11 14:48:49 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/11 18:02:37 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,22 @@ typedef enum e_mode
 	MODE_ADAPTIVE,
 	MODE_BENCH
 }	t_mode;
+
+typedef struct bench_count
+{
+	int sa;
+	int sb;
+	int ss;
+	int pa;
+	int pb;
+	int ra;
+	int rb;
+	int rr;
+	int rra;
+	int rrb;
+	int rrr;
+	int total_ops;
+}	s_bench_count;
 
 /// @brief Swap the first two elements at the top of Stack A.
 /// @param *stack_a PTR to Stack A
