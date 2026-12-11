@@ -1,4 +1,4 @@
-/* #include "stack.h"
+#include "stack.h"
 
 void reset_max(t_stack *stack_b)
 {
@@ -73,49 +73,25 @@ void	simple_insertion_sort(t_stack *stack_a, t_stack *stack_b)
         pa(stack_b, stack_a);
 }
 
-// int	main(int argc, char **argv)
-// {
-// 	t_stack *a;
-//     t_stack *b;
-// 	a = malloc(sizeof(t_stack));
-// 	a = initiate_stack(argv, argc, 1);
+/* int	main(int argc, char **argv)
+{
+	t_stack *a;
+    t_stack *b;
+	a = malloc(sizeof(t_stack));
+	a = initiate_stack(argv, argc, 1);
 
-//     while (a->first)
-// 	{
-// 		printf("%d\n", a->first->num);
-// 		a->first = a->first->next;
-// 	}
+    while (a->first)
+	{
+		printf("%d\n", a->first->num);
+		a->first = a->first->next;
+	}
 
-//     a = initiate_stack(argv, argc, 1);
-//     b = create_stack();
-//     simple_insertion_sort(a, b);
-// 	while (a->first)
-// 	{
-// 		printf("%d\n", a->first->num);
-// 		a->first = a->first->next;
-// 	}
-// }
-
-// int	main(int argc, char **argv)
-// {
-// 	t_stack *a;
-//     t_stack *b;
-// 	a = malloc(sizeof(t_stack));
-// 	a = initiate_stack(argv, argc, 1);
-
-//     while (a->first)
-// 	{
-// 		printf("%d\n", a->first->num);
-// 		a->first = a->first->next;
-// 	}
-
-//     a = initiate_stack(argv, argc, 1);
-//     b = create_stack();
-//     simple_insertion_sort(a, b);
-//     while (a->first)
-// 	{
-// 		printf("%d\n", a->first->num);
-// 		a->first = a->first->next;
-// 	}
-// }
- */
+    a = initiate_stack(argv, argc, 1);
+    b = create_stack();
+    simple_insertion_sort(a, b);
+	while (a->first)
+	{
+		printf("%d\n", a->first->num);
+		a->first = a->first->next;
+	}
+} */

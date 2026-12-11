@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:20:09 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/09 17:11:33 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/11 11:27:21 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	pa(t_stack *stack_b, t_stack *stack_a, bool bench)
 		stack_a->first->prev = node;
 	stack_a->first = node;
 	stack_a->size++;
-	if (bench == true)
+	if (bench == false)
 		ft_putstr_fd("pa\n", 1);
 }
 

@@ -1,20 +1,4 @@
 #include "stack.h"
-int count_distance(t_stack *a)
-{
-    int groups;
-    t_node *max_node;
-    t_node *min_node;
-    int distance;
-
-    max_node = max_min(a, 1);
-    min_node = max_min(a, 0);
-    groups = 0;
-    while (groups < a->size / groups)
-        groups++;
-    // get the interval
-    distance = (max_node->num - min_node->num) / groups;
-    return (distance);
-}
 
 t_node *max_min(t_stack *a, int max_or_min)
 {
@@ -42,6 +26,22 @@ t_node *max_min(t_stack *a, int max_or_min)
     return (max_min_node);
 }
 
+int count_distance(t_stack *a)
+{
+    unsigned long groups;
+    t_node *max_node;
+    t_node *min_node;
+    int distance;
+    
+    max_node = max_min(a, 1);
+    min_node = max_min(a, 0);
+    groups = 0;
+    while (groups < a->size / groups)
+        groups++;
+    // get the interval
+    distance = (max_node->num - min_node->num) / groups;
+    return (distance);
+}
 
 void    medium_algo_bucket(t_stack *a, t_stack *b)
 {
@@ -63,7 +63,7 @@ void    medium_algo_bucket(t_stack *a, t_stack *b)
     while (bucket_start >= 0)
     {
         // the condition for stop rotating is when the head of list is within the range of previous bucket
-        while (a->first < bucket_end)
+        while (a->first->num < bucket_end)
         {
             //need to sort from the biggest bucket
             if ((a->first->num <= bucket_end) && (a->first->num >= bucket_start))
@@ -85,4 +85,3 @@ void    medium_algo_bucket(t_stack *a, t_stack *b)
         bucket_start -= distance;
     }
 }
-    

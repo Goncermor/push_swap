@@ -4,7 +4,9 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 RM = rm -f
 MAKE = make
-SRCS = main.c args.c stack.c push.c swap.c rotate.c rotate_reverse.c simple.c medium.c complex.c adaptive.c
+SRCS = main.c args.c stack.c push.c swap.c rotate.c rotate_reverse.c simple_insertion.c medium_bucket.c 
+# complex_radix.c 
+# adaptive.c
 LDLIBS = libft/libft.a
 
 all: ${NAME}
