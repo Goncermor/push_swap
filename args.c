@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   args.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/04 15:55:50 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/04 16:28:26 by gcerto-m        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   args.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/04 15:55:50 by gcerto-m          #+#    #+#             */
+/*   Updated: 2026/12/11 10:25:42 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,9 @@ void	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
 				{
 					if (flag_keypair[flag_index].mode == MODE_BENCH)
 						*bench = true;
-					else
+					else if (flag_keypair[flag_index].mode != MODE_BENCH)
 						*mode = flag_keypair[flag_index].mode;
-					else
+					else 
 					{
 						ft_putendl_fd("Error", 2);
 						exit(1);
