@@ -66,7 +66,36 @@ Pass the integers as separate arguments:
 `./push_swap 2 1 3 6 5 8`
 Or pass them as a single quoted argument:
 `./push_swap "2 1 3 6 5 8"`
-The program prints one operation per line. The result must leave all values in ascending order in stack A and leave stack B empty.
+The program prints one operation per line. The result must leave all values in ascending order in stack A and leave stack B empty. Below are the four different modes to choose from:
+
+### Correctness check — all four modes
+```bash
+./push_swap --simple 3 1 2 | ./checker 3 1 2     # OK
+./push_swap --medium 3 1 2 | ./checker 3 1 2     # OK
+./push_swap --complex 3 1 2 | ./checker 3 1 2    # OK
+./push_swap --adaptive 3 1 2 | ./checker 3 1 2   # OK
+```
+
+among which, adaptive mode is the default mode if no flag is choosen
+
+### for generating larger random args
+```bash
+./push_swap $(shuf -i 0-9999 -n 100) | wc -l     # must be < 2000
+./push_swap $(shuf -i 0-9999 -n 500) | wc -l     # must be < 12000
+```
+
+### with benchmark sending to stderr
+```bash
+./push_swap --bench 4 67 3 87 23 2> bench.txt | ./checker 4 67 3 87 23
+```
+2> bench.txt sends stderr → file
+
+bench.txt contains the metrics
+
+### using variables to store args
+```bash
+ARG="4 67 3 87 23"; ./push_swap --bench --adaptive $ARG 2> bench.txt | ./checker_linux $ARG
+```
 
 ## Validation
 
