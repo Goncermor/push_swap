@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   lsd_radix.c                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/09 12:28:14 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/09 15:36:53 by gcerto-m        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   complex_bin_lsd_radix.c                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 12:28:14 by gcerto-m          #+#    #+#             */
+/*   Updated: 2026/12/11 18:41:15 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static unsigned char	count_bits(t_stack *stack_a)
 }
 
 // WARN: Not checking if stack_a or stack_b are null or empty
-void	bin_lsd_radix(t_stack *stack_a, t_stack *stack_b, bool bench)
+void	complex_bin_lsd_radix(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count)
 {
 	unsigned char	last_bit;
 	unsigned char	curr_bit;
@@ -49,14 +49,14 @@ void	bin_lsd_radix(t_stack *stack_a, t_stack *stack_b, bool bench)
 	while (curr_bit != last_bit)
 	{
 		if (((stack_a->first->num >> curr_bit) & 1) == 1)
-			ra(stack_a);
+			ra(stack_a, bench, bench_count);
 		else
-			pb(stack_a, stack_b, bench);
+			pb(stack_a, stack_b, bench, bench_count);
 		curr_bit++;
 	}
 	while (curr_bit != 0)
 	{
-		pa(stack_b, stack_a, bench);
+		pa(stack_b, stack_a, bench, bench_count);
 		curr_bit--;
 	}
 }

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   medium_bucket.c                                   :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/11 17:01:20 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/11 17:01:20 by gcerto-m        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   medium_bucket.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/11 17:01:20 by gcerto-m          #+#    #+#             */
+/*   Updated: 2026/12/11 18:38:24 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ int	count_distance(t_stack *a)
 	return (distance);
 }
 
-void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench)
+void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench, s_bench_count *bench_count)
 {
 	t_node	*max_node;
 	t_node	*min_node;
@@ -80,20 +80,20 @@ void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench)
 		{
 			//need to sort from the biggest bucket
 			if ((a->first->num <= bucket_end) && (a->first->num >= bucket_start))
-				pb(a, b, bench);
-			ra(a, bench);
+				pb(a, b, bench, bench_count);
+			ra(a, bench, bench_count);
 		}
 		//push from stack b the largest node back;
 		while (b->size > 0)
 		{
 			max_node = max_min(b, 1);
 			if (b->first == max_node)
-				pa(b, a, bench);
-			rb(b, bench);
+				pa(b, a, bench, bench_count);
+			rb(b, bench, bench_count);
 		}
 		//rotate the sorted bucket to the back
 		while ((a->first->num <= bucket_end) && (a->first->num >= bucket_start))
-			ra(a, bench);
+			ra(a, bench, bench_count);
 		bucket_end = bucket_start;
 		bucket_start -= distance;
 	}

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   rotate.c                                          :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/11 16:49:30 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/11 16:49:30 by gcerto-m        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   rotate.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/11 16:49:30 by gcerto-m          #+#    #+#             */
+/*   Updated: 2026/12/11 18:14:37 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,24 +31,39 @@ static void	rotate(t_stack *stack)
 	start->next = NULL;
 }
 
-void	ra(t_stack *stack_a, bool bench)
+void	ra(t_stack *stack_a, bool bench, s_bench_count *bench_count)
 {
 	rotate(stack_a);
+	if (bench == true)
+	{
+		bench_count->ra++;
+		bench_count->total_ops++;
+	}
 	if (bench == false)
 		ft_putstr_fd("ra\n", 1);
 }
 
-void	rb(t_stack *stack_b, bool bench)
+void	rb(t_stack *stack_b, bool bench, s_bench_count *bench_count)
 {
 	rotate(stack_b);
+	if (bench == true)
+	{
+		bench_count->rb++;
+		bench_count->total_ops++;
+	}
 	if (bench == false)
 		ft_putstr_fd("rb\n", 1);
 }
 
-void	rr(t_stack *stack_a, t_stack *stack_b, bool bench)
+void	rr(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count)
 {
 	rotate(stack_a);
 	rotate(stack_b);
+	if (bench == true)
+	{
+		bench_count->rr++;
+		bench_count->total_ops++;
+	}
 	if (bench == false)
 		ft_putstr_fd("rr\n", 1);
 }

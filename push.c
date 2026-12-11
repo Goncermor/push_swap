@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:20:09 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/11 11:27:21 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/11 18:29:33 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,16 +34,26 @@ static void	push(t_stack *stack_src, t_stack *stack_dst)
 	stack_dst->size++;
 }
 
-void	pa(t_stack *stack_b, t_stack *stack_a, bool bench)
+void	pa(t_stack *stack_b, t_stack *stack_a, bool bench, s_bench_count *bench_count)
 {
 	push(stack_b, stack_a);
+	if (bench == true)
+	{
+		bench_count->pa++;
+		bench_count->total_ops++;
+	}
 	if (bench == false)
 		ft_putstr_fd("pa\n", 1);
 }
 
-void	pb(t_stack *stack_a, t_stack *stack_b, bool bench)
+void	pb(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count)
 {
 	push(stack_a, stack_b);
+	if (bench == true)
+	{
+		bench_count->pb++;
+		bench_count->total_ops++;
+	}
 	if (bench == false)
 		ft_putstr_fd("pa\n", 1);
 }
