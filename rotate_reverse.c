@@ -1,118 +1,67 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   rotate_reverse.c                                  :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/11 16:48:50 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/11 16:48:50 by gcerto-m        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "stack.h"
 
-/* void *clean_stack(t_stack *a)
+static void	rotate_reverse(t_stack *stack)
 {
-	t_node	*current;
-	t_node	*next;
-
-	if (!a)
-		return (NULL);
-	current = a->first;
-	while (current)
-	{
-		next = current->next;
-		free(current);
-		current = next;
-	}
-	free(a);
-	return (NULL);
-}
-
-t_stack	*initiate_stack(char **argv, int argc, int start_index)
-{
-	t_stack	*a;
-	t_node	*iterating;
-	int		i;
-	t_node	*start;
 	t_node	*end;
+	t_node	*start;
 
-	a = malloc(sizeof(t_stack));
-	if (!a)
-		return (NULL);
-	iterating = malloc(sizeof(t_node));
-	if (!iterating)
-		return (free(a), NULL);
-	//the first two arguments are ./a.out and difficulty flag --simple,
-	// but since the flag is optional, we need to state it in main//
-	a->first = iterating;
-	a->last = NULL;
-	i = start_index;
-	iterating->prev = NULL;
-	iterating->next = NULL;
-	while (i < argc)
-	{
-		//cant use atoi, so we need ro implement it oursleves//
-		iterating->num = atoi(argv[i]);
-		if (i == argc - 1)
-		{
-			iterating->next = NULL;
-			break ;
-		}
-		iterating->next = malloc(sizeof(t_node));
-		if (!iterating->next)
-			return (clean_stack(a));
-		iterating->next->prev = iterating;
-		iterating = iterating->next;
-		i++;
-	}
-	a->last = iterating;
-	return (a);
-} */
-void	rotate_reverse(t_stack *a)
-{
-	t_node *end;
-	t_node *start;
-
-	// safty check of the stack//
-	if (!a || !a->first || !a->first->next)
+	if (!stack || !stack->first || !stack->first->next)
 		return ;
-	end = a->last;
-	start = a->first;
-	// deal wit the head link//
+	end = stack->last;
+	start = stack->first;
 	start->prev = end;
 	start->prev->next = start;
 	start = start->prev;
-	// deal with the end link//
 	end = end->prev;
-	// reset the stack//
-	a->first = start;
-	a->last = end;
-	// set the null//
+	stack->first = start;
+	stack->last = end;
 	start->prev = NULL;
 	end->next = NULL;
 }
 
-void	print_rra(t_stack *a, bool bench)
+void	rra(t_stack *stack_a, bool bench)
 {
-	rotate_reverse(a);
+	rotate_reverse(stack_a);
 	if (bench == false)
 		ft_putstr_fd("rra\n", 1);
 }
 
-void	print_rrb(t_stack *b, bool bench)
+void	rrb(t_stack *stack_b, bool bench)
 {
-	rotate_reverse(b);
+	rotate_reverse(stack_b);
 	if (bench == false)
 		ft_putstr_fd("rrb\n", 1);
 }
 
-void	rotate_reverse_all_print_rrr(t_stack *a, t_stack *b, bool bench)
+void	rrr(t_stack *stack_a, t_stack *stack_b, bool bench)
 {
-	rotate_reverse(a);
-	rotate_reverse(b);
+	rotate_reverse(stack_a);
+	rotate_reverse(stack_b);
 	if (bench == false)
 		ft_putstr_fd("rrr\n", 1);
 }
 /*
 int	main(int argc, char **argv)
 {
-	t_stack *a;
-	a = malloc(sizeof(t_stack));
-	a = initiate_stack(argv, argc, 1);
-	a = rotate_reverse(a);
-	while (a->first)
-	{
-		printf("%d\n", a->first->num);
-		a->first = a->first->next;
-	}
+t_stack *a;
+a = malloc(sizeof(t_stack));
+a = initiate_stack(argv, argc, 1);
+a = rotate_reverse(a);
+while (a->first)
+{
+printf("%d\n", a->first->num);
+a->first = a->first->next;
+}
 } */
