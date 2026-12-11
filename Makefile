@@ -1,18 +1,19 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -I. -Ilibft
 RM = rm -f
 MAKE = make
 SRCS = main.c args.c stack.c push.c swap.c rotate.c rotate_reverse.c simple_insertion.c medium_bucket.c 
 # complex_radix.c 
 # adaptive.c
+OBJS = $(SRCS:.c=.o)
 LDLIBS = libft/libft.a
 
 all: ${NAME}
 
-${NAME}: norm libft/libft.a
-	${CC} ${CFLAGS} ${SRCS} ${LDLIBS} -o ${NAME}
+${NAME}: ${OBJS} libft/libft.a
+	${CC} ${CFLAGS} ${OBJS} ${LDLIBS} -o ${NAME}
 
 norm:
 	@echo "Checking for norm compliance..."

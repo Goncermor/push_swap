@@ -43,7 +43,7 @@ int count_distance(t_stack *a)
     return (distance);
 }
 
-void    medium_algo_bucket(t_stack *a, t_stack *b)
+void    medium_algo_bucket(t_stack *a, t_stack *b, bool bench)
 {
     t_node  *max_node;
     t_node  *min_node;
@@ -67,20 +67,20 @@ void    medium_algo_bucket(t_stack *a, t_stack *b)
         {
             //need to sort from the biggest bucket
             if ((a->first->num <= bucket_end) && (a->first->num >= bucket_start))
-                pb(a, b);
-            print_ra(a);
+                pb(a, b, bench);
+            print_ra(a, bench);
         }
         //push from stack b the largest node back;
         while (b->size > 0)
         {
             max_node = max_min(b, 1);
             if (b->first == max_node)
-                pa(b, a);
-            print_rb(b);
+                pa(b, a, bench);
+            print_rb(b, bench);
         }
         //rotate the sorted bucket to the back
         while ((a->first->num <= bucket_end) && (a->first->num >= bucket_start))
-            print_ra(a);
+            print_ra(a, bench);
         bucket_end = bucket_start;
         bucket_start -= distance;
     }

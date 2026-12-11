@@ -82,23 +82,26 @@ void	rotate_reverse(t_stack *a)
 	end->next = NULL;
 }
 
-void	print_rra(t_stack *a)
+void	print_rra(t_stack *a, bool bench)
 {
 	rotate_reverse(a);
-	ft_putstr_fd("rra\n", 1);
+	if (bench == false)
+		ft_putstr_fd("rra\n", 1);
 }
 
-void	print_rrb(t_stack *b)
+void	print_rrb(t_stack *b, bool bench)
 {
 	rotate_reverse(b);
-	ft_putstr_fd("rrb\n", 1);
+	if (bench == false)
+		ft_putstr_fd("rrb\n", 1);
 }
 
-void	rotate_reverse_all_print_rrr(t_stack *a, t_stack *b)
+void	rotate_reverse_all_print_rrr(t_stack *a, t_stack *b, bool bench)
 {
 	rotate_reverse(a);
 	rotate_reverse(b);
-	ft_putstr_fd("rrr\n", 1);
+	if (bench == false)
+		ft_putstr_fd("rrr\n", 1);
 }
 /*
 int	main(int argc, char **argv)
