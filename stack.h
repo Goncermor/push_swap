@@ -50,41 +50,6 @@ typedef enum e_mode
 	MODE_BENCH
 }	t_mode;
 
-/// @brief Swap the first two elements at the top of Stack A.
-/// @param *stack_a PTR to Stack A
-/// @return Nothing
-/// @note Does nothing if there is only one or no elements.
-void	sa(t_stack *stack_a, bool bench);
-
-/// @brief Swap the first two elements at the top of Stack B.
-/// @param *stack_b PTR to Stack B
-/// @return Nothing
-/// @note Does nothing if there is only one or no elements.
-void	sb(t_stack *stack_b, bool bench);
-
-/// @brief Swap the first two elements at the top
-/// of Stack A and Stack B (sa + sb).
-/// @param *stack_a PTR to Stack A
-/// @param *stack_b PTR to Stack B
-/// @return Nothing
-/// @note Does nothing if there is only one or no elements.
-void	ss(t_stack *stack_a, t_stack *stack_b, bool bench);
-
-/// @brief Takes the first element at the top of Stack B
-/// and puts it at the top of Stack A.
-/// @param *stack_a PTR to Stack A
-/// @return Nothing
-/// @note Does nothing if Stack B is empty.
-void	pa(t_stack *stack_b, t_stack *stack_a, bool bench);
-
-/// @brief Takes the first element at the top of Stack A
-/// and puts it at the top of Stack B.
-/// @param *stack_a PTR to Stack A
-/// @param *stack_b PTR to Stack B
-/// @return Nothing
-/// @note Does nothing if Stack A is empty.
-void	pb(t_stack *stack_a, t_stack *stack_b, bool bench);
-
 /// @brief Appends a node to a stack
 /// @param *stack PTR to a stack
 /// @return FALSE on error and TRUE otherwise
@@ -112,16 +77,58 @@ t_stack	*initiate_stack(char **argv, int argc, int start_index);
 /// @brief to count the disorder
 float	get_disorder(t_stack *a);
 
-void	ft_putstr_fd(char *s, int fd);
+/// @brief Swaps the top two elements of Stack A.
+/// @param stack_a Stack A
+/// @param bench Whether benchmark mode is enabled
+/// @note Does nothing if Stack A has fewer than two elements.
+void	sa(t_stack *stack_a, bool bench);
 
-void	print_ra(t_stack *a, bool bench);
+/// @brief Swaps the top two elements of Stack B.
+/// @param stack_b Stack B
+/// @param bench Whether benchmark mode is enabled
+/// @note Does nothing if Stack B has fewer than two elements.
+void	sb(t_stack *stack_b, bool bench);
 
-void	print_rb(t_stack *b, bool bench);
+/// @brief Swaps the top two elements of both stacks.
+/// @param stack_a Stack A
+/// @param stack_b Stack B
+/// @param bench Whether benchmark mode is enabled
+/// @note A stack with fewer than two elements is left unchanged.
+void	ss(t_stack *stack_a, t_stack *stack_b, bool bench);
 
-void	print_rra(t_stack *a, bool bench);
+/// @brief Moves the top element of Stack B to the top of Stack A.
+/// @param stack_b Stack to take the element from
+/// @param stack_a Stack to move the element to
+/// @param bench Whether benchmark mode is enabled
+/// @note Does nothing if Stack B is empty.
+void	pa(t_stack *stack_b, t_stack *stack_a, bool bench);
 
-void	print_rrb(t_stack *b, bool bench);
+/// @brief Moves the top element of Stack A to the top of Stack B.
+/// @param stack_a Stack to take the element from
+/// @param stack_b Stack to move the element to
+/// @param bench Whether benchmark mode is enabled
+/// @note Does nothing if Stack A is empty.
+void	pb(t_stack *stack_a, t_stack *stack_b, bool bench);
 
-void	rotate_reverse_all_print_rrr(t_stack *a, t_stack *b, bool bench);
+/// @brief Rotates Stack A up by one; its first element becomes the last.
+/// @param stack_a Stack A
+void	ra(t_stack *stack_a, bool bench);
+
+/// @brief Rotates Stack B up by one; its first element becomes the last.
+/// @param stack_b Stack B
+void	rb(t_stack *stack_b, bool bench);
+
+/// @brief Rotates Stack A down by one; its last element becomes the first.
+/// @param stack_a Stack A
+void	rra(t_stack *stack_a, bool bench);
+
+/// @brief Rotates Stack B down by one; its last element becomes the first.
+/// @param stack_b Stack B
+void	rrb(t_stack *stack_b, bool bench);
+
+/// @brief Reverse-rotates Stacks A and B at the same time.
+/// @param stack_a Stack A
+/// @param stack_b Stack B
+void	rrr(t_stack *stack_a, t_stack *stack_b, bool bench);
 
 #endif

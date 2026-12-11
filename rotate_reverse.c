@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "stack.h"
+#include "libft/libft.h"
 
 static void	rotate_reverse(t_stack *stack)
 {

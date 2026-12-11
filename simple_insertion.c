@@ -28,7 +28,7 @@ void	reset_max(t_stack *stack_b, bool bench)
 		iterating = iterating->next;
 	}
 	while (stack_b->first != max_node)
-		print_rb(stack_b, bench);
+		rb(stack_b, bench);
 }
 
 void	simple_insertion_sort(t_stack *stack_a, t_stack *stack_b, bool bench)

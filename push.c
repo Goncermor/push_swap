@@ -36,7 +36,7 @@ static void	push(t_stack *stack_src, t_stack *stack_dst)
 
 void	pa(t_stack *stack_b, t_stack *stack_a, bool bench)
 {
-	push(stack_b, stack_b);
+	push(stack_b, stack_a);
 	if (bench == false)
 		ft_putstr_fd("pa\n", 1);
 }
