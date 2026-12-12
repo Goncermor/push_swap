@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "stack.h"
+#include "sort.h"
 
 t_node	*max_min(t_stack *a, int max_or_min)
 {
@@ -58,7 +59,6 @@ int	count_distance(t_stack *a)
 void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench, s_bench_count *bench_count)
 {
 	t_node	*max_node;
-	t_node	*min_node;
 
 	//bucket_start markes the begining the of bucket range, vice versa
 	int		bucket_end;
@@ -68,7 +68,6 @@ void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench, s_bench_count *bench
 	if (!a || !a->first || !a->first->next)
 		return ;
 	max_node = max_min(a, 1);
-	min_node = max_min(a, 0);
 	bucket_end = max_node->num - 0;
 	distance = count_distance(a);
 	bucket_start = max_node->num - distance;

@@ -9,7 +9,7 @@
 /*   Updated: 2026/12/11 10:04:44 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
+/* 
 #include "stack.h"
 #include "sort.h"
 
@@ -36,3 +36,4 @@ void	adaptive(t_stack stack_a, t_stack stack_b, float disorder)
 	medium();
 	complex();
 }
+ */

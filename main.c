@@ -12,6 +12,7 @@
 
 #include "stack.h"
 #include "args.h"
+#include "sort.h"
 #include "libft/libft.h"
 #include <stdlib.h>
 // WARN: Temporary
@@ -42,7 +43,7 @@ int	main(int argc, char *argv[])
 	return (0);
 }
 
-static void	print_stack(t_stack *stack)
+/* static void	print_stack(t_stack *stack)
 {
 	t_node			*current;
 	unsigned int	index;
@@ -55,9 +56,9 @@ static void	print_stack(t_stack *stack)
 		current = current->next;
 		index++;
 	}
-}
+} */
 
-void print_bench(t_stack *s_a, bool bench, t_mode mode, s_bench_count *bench_count)
+void print_bench(t_stack *s_a, t_mode mode, s_bench_count *bench_count)
 {
 	printf("[bench] disorder: %float\n", get_disorder(s_a));
 	printf("[bench] strategy: %d\n", mode);
@@ -82,15 +83,16 @@ static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
 {
 	s_bench_count *bench_count;
 
+	bench_count = NULL;
 	ft_bzero(bench_count, sizeof(bench_count));
 	if (mode == MODE_SIMPLE)
-		s_a = simple_insertion_sort(s_a, s_b, bench, bench_count);
+		simple_insertion_sort(s_a, s_b, bench, bench_count);
 	else if (mode == MODE_MEDIUM)
-		s_a = medium_algo_bucket(s_a, s_b, bench, bench_count);
+		medium_algo_bucket(s_a, s_b, bench, bench_count);
 	else if (mode == MODE_COMPLEX)
-		s_a = complex_bin_lsd_radix(s_a, s_b, bench, bench_count);
-	else if (mode == MODE_ADAPTIVE)
-		s_a = adaptive(s_a, s_b, bench, bench_count);
+		complex_bin_lsd_radix(s_a, s_b, bench, bench_count);
+	/* else if (mode == MODE_ADAPTIVE)
+		adaptive(s_a, s_b, bench, bench_count); */
 	if (mode == MODE_BENCH)
-		print_bench(s_a, bench, mode, bench_count);
+		print_bench(s_a, mode, bench_count);
 }

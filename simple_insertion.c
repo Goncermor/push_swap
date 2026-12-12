@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "stack.h"
+#include "sort.h"
 
 void	reset_max(t_stack *stack_b, bool bench, s_bench_count *bench_count)
 {
