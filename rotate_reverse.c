@@ -40,8 +40,7 @@ void	rra(t_stack *stack_a, bool bench, t_bench_count *bench_count)
 		bench_count->rra++;
 		bench_count->total_ops++;
 	}
-	if (bench == false)
-		ft_putstr_fd("rra\n", 1);
+	ft_putstr_fd("rra\n", 1);
 }
 
 void	rrb(t_stack *stack_b, bool bench, t_bench_count *bench_count)
@@ -52,8 +51,7 @@ void	rrb(t_stack *stack_b, bool bench, t_bench_count *bench_count)
 		bench_count->rrb++;
 		bench_count->total_ops++;
 	}
-	if (bench == false)
-		ft_putstr_fd("rrb\n", 1);
+	ft_putstr_fd("rrb\n", 1);
 }
 
 void	rrr(t_stack *stack_a, t_stack *stack_b, bool bench,
@@ -66,8 +64,7 @@ void	rrr(t_stack *stack_a, t_stack *stack_b, bool bench,
 		bench_count->rrr++;
 		bench_count->total_ops++;
 	}
-	if (bench == false)
-		ft_putstr_fd("rrr\n", 1);
+	ft_putstr_fd("rrr\n", 1);
 }
 /*
 int	main(int argc, char **argv)

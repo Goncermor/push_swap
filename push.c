@@ -43,8 +43,7 @@ void	pa(t_stack *stack_b, t_stack *stack_a, bool bench,
 		bench_count->pa++;
 		bench_count->total_ops++;
 	}
-	if (bench == false)
-		ft_putstr_fd("pa\n", 1);
+	ft_putstr_fd("pa\n", 1);
 }
 
 void	pb(t_stack *stack_a, t_stack *stack_b, bool bench,
@@ -56,8 +55,7 @@ void	pb(t_stack *stack_a, t_stack *stack_b, bool bench,
 		bench_count->pb++;
 		bench_count->total_ops++;
 	}
-	if (bench == false)
-		ft_putstr_fd("pb\n", 1);
+	ft_putstr_fd("pb\n", 1);
 }
 
 /* int main(int argc, char **argv)

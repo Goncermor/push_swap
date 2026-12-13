@@ -59,7 +59,7 @@ unsigned int	index;
 	}
 } */
 
-void print_bench(t_mode mode, s_bench_count *bench_count, float disorder_rate)
+void print_bench(t_mode mode, t_bench_count *bench_count, float disorder_rate)
 {
 	ft_printf(2, "[bench] disorder: %f%%\n", disorder_rate * 100);
 	ft_printf(2, "[bench] strategy: ");
@@ -82,11 +82,11 @@ void print_bench(t_mode mode, s_bench_count *bench_count, float disorder_rate)
 
 static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
 {
-	s_bench_count bench_count;
+	t_bench_count bench_count;
 	float disorder_rate;
 
 	disorder_rate = get_disorder(s_a);
-	ft_bzero(&bench_count, sizeof(s_bench_count));
+	ft_bzero(&bench_count, sizeof(t_bench_count));
 	if (mode == MODE_SIMPLE)
 		simple_insertion_sort(s_a, s_b, bench, &bench_count);
 	else if (mode == MODE_MEDIUM)
