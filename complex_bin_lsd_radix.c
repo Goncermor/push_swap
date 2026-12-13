@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   complex_bin_lsd_radix.c                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 12:28:14 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/11 18:41:15 by halin            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   complex_bin_lsd_radix.c                           :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/09 12:28:14 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/13 16:38:51 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 #include <stdbool.h>
 
 // Char uses less memory and the value will be 0-32
+
 static unsigned char	count_bits(t_stack *stack_a)
 {
 	unsigned char	max;
@@ -40,7 +41,9 @@ static unsigned char	count_bits(t_stack *stack_a)
 }
 
 // WARN: Not checking if stack_a or stack_b are null or empty
-void	complex_bin_lsd_radix(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count)
+
+void	complex_bin_lsd_radix(t_stack *stack_a, t_stack *stack_b, bool bench,
+	t_bench_count *bench_count)
 {
 	unsigned char	last_bit;
 	unsigned char	curr_bit;

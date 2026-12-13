@@ -34,7 +34,8 @@ static void	push(t_stack *stack_src, t_stack *stack_dst)
 	stack_dst->size++;
 }
 
-void	pa(t_stack *stack_b, t_stack *stack_a, bool bench, s_bench_count *bench_count)
+void	pa(t_stack *stack_b, t_stack *stack_a, bool bench,
+	t_bench_count *bench_count)
 {
 	push(stack_b, stack_a);
 	if (bench == true)
@@ -46,7 +47,8 @@ void	pa(t_stack *stack_b, t_stack *stack_a, bool bench, s_bench_count *bench_cou
 		ft_putstr_fd("pa\n", 1);
 }
 
-void	pb(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count)
+void	pb(t_stack *stack_a, t_stack *stack_b, bool bench,
+	t_bench_count *bench_count)
 {
 	push(stack_a, stack_b);
 	if (bench == true)

@@ -13,7 +13,7 @@
 #include "stack.h"
 #include "sort.h"
 
-void	reset_max(t_stack *stack_b, bool bench, s_bench_count *bench_count)
+void	reset_max(t_stack *stack_b, bool bench, t_bench_count *bench_count)
 {
 	t_node	*max_node;
 	t_node	*iterating;
@@ -32,7 +32,8 @@ void	reset_max(t_stack *stack_b, bool bench, s_bench_count *bench_count)
 		rb(stack_b, bench, bench_count);
 }
 
-void	simple_insertion_sort(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count)
+void	simple_insertion_sort(t_stack *stack_a, t_stack *stack_b, bool bench,
+	t_bench_count *bench_count)
 {
 	t_node	*iterating_b;
 

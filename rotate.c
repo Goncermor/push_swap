@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   rotate.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/11 16:49:30 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/11 18:14:37 by halin            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   rotate.c                                          :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/11 16:49:30 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/13 16:32:48 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "stack.h"
 
 // both ra and rb will use this function//
+
 static void	rotate(t_stack *stack)
 {
 	t_node	*end;
@@ -31,7 +32,7 @@ static void	rotate(t_stack *stack)
 	start->next = NULL;
 }
 
-void	ra(t_stack *stack_a, bool bench, s_bench_count *bench_count)
+void	ra(t_stack *stack_a, bool bench, t_bench_count *bench_count)
 {
 	rotate(stack_a);
 	if (bench == true)
@@ -43,7 +44,7 @@ void	ra(t_stack *stack_a, bool bench, s_bench_count *bench_count)
 		ft_putstr_fd("ra\n", 1);
 }
 
-void	rb(t_stack *stack_b, bool bench, s_bench_count *bench_count)
+void	rb(t_stack *stack_b, bool bench, t_bench_count *bench_count)
 {
 	rotate(stack_b);
 	if (bench == true)
@@ -55,7 +56,8 @@ void	rb(t_stack *stack_b, bool bench, s_bench_count *bench_count)
 		ft_putstr_fd("rb\n", 1);
 }
 
-void	rr(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count)
+void	rr(t_stack *stack_a, t_stack *stack_b, bool bench,
+	t_bench_count *bench_count)
 {
 	rotate(stack_a);
 	rotate(stack_b);

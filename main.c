@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 11:07:27 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/11 20:52:58 by halin            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   main.c                                            :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/02 11:07:27 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/13 16:33:08 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench);
 
 // Where it all starts ¯\_(ツ)_/¯
+
 int	main(int argc, char *argv[])
 {
 	t_stack	stack_a;
@@ -45,20 +46,20 @@ int	main(int argc, char *argv[])
 
 /* static void	print_stack(t_stack *stack)
 {
-	t_node			*current;
-	unsigned int	index;
+t_node			*current;
+unsigned int	index;
 
-	index = 0;
-	current = stack->first;
-	while (current != NULL)
-	{
-		printf("Node %d: %d\n", index, current->num);
-		current = current->next;
-		index++;
-	}
+index = 0;
+current = stack->first;
+while (current != NULL)
+{
+printf("Node %d: %d\n", index, current->num);
+current = current->next;
+index++;
+}
 } */
 
-void print_bench(t_stack *s_a, t_mode mode, s_bench_count *bench_count)
+void	print_bench(t_stack *s_a, t_mode mode, t_bench_count *bench_count)
 {
 	printf("[bench] disorder: %float\n", get_disorder(s_a));
 	printf("[bench] strategy: %d\n", mode);
@@ -81,18 +82,16 @@ void print_bench(t_stack *s_a, t_mode mode, s_bench_count *bench_count)
 
 static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
 {
-	s_bench_count *bench_count;
+	t_bench_count	bench_count;
 
-	bench_count = NULL;
-	ft_bzero(bench_count, sizeof(bench_count));
 	if (mode == MODE_SIMPLE)
-		simple_insertion_sort(s_a, s_b, bench, bench_count);
+		simple_insertion_sort(s_a, s_b, bench, &bench_count);
 	else if (mode == MODE_MEDIUM)
-		medium_algo_bucket(s_a, s_b, bench, bench_count);
+		medium_algo_bucket(s_a, s_b, bench, &bench_count);
 	else if (mode == MODE_COMPLEX)
-		complex_bin_lsd_radix(s_a, s_b, bench, bench_count);
+		complex_bin_lsd_radix(s_a, s_b, bench, &bench_count);
 	/* else if (mode == MODE_ADAPTIVE)
-		adaptive(s_a, s_b, bench, bench_count); */
+	adaptive(s_a, s_b, bench, bench_count); */
 	if (mode == MODE_BENCH)
-		print_bench(s_a, mode, bench_count);
+		print_bench(s_a, mode, &bench_count);
 }

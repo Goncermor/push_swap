@@ -56,11 +56,10 @@ int	count_distance(t_stack *a)
 	return (distance);
 }
 
-void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench, s_bench_count *bench_count)
+void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench,
+	t_bench_count *bench_count)
 {
 	t_node	*max_node;
-
-	//bucket_start markes the begining the of bucket range, vice versa
 	int		bucket_end;
 	int		bucket_start;
 	int		distance;
@@ -78,7 +77,7 @@ void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench, s_bench_count *bench
 		while (a->first->num < bucket_end)
 		{
 			//need to sort from the biggest bucket
-			if ((a->first->num <= bucket_end) && (a->first->num >= bucket_start))
+			if (a->first->num <= bucket_end && a->first->num >= bucket_start)
 				pb(a, b, bench, bench_count);
 			ra(a, bench, bench_count);
 		}

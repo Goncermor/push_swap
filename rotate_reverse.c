@@ -32,7 +32,7 @@ static void	rotate_reverse(t_stack *stack)
 	end->next = NULL;
 }
 
-void	rra(t_stack *stack_a, bool bench, s_bench_count *bench_count)
+void	rra(t_stack *stack_a, bool bench, t_bench_count *bench_count)
 {
 	rotate_reverse(stack_a);
 	if (bench == true)
@@ -44,7 +44,7 @@ void	rra(t_stack *stack_a, bool bench, s_bench_count *bench_count)
 		ft_putstr_fd("rra\n", 1);
 }
 
-void	rrb(t_stack *stack_b, bool bench, s_bench_count *bench_count)
+void	rrb(t_stack *stack_b, bool bench, t_bench_count *bench_count)
 {
 	rotate_reverse(stack_b);
 	if (bench == true)
@@ -56,7 +56,8 @@ void	rrb(t_stack *stack_b, bool bench, s_bench_count *bench_count)
 		ft_putstr_fd("rrb\n", 1);
 }
 
-void	rrr(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count)
+void	rrr(t_stack *stack_a, t_stack *stack_b, bool bench,
+	t_bench_count *bench_count)
 {
 	rotate_reverse(stack_a);
 	rotate_reverse(stack_b);

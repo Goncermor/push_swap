@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   stack.h                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 11:15:44 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/11 18:36:08 by halin            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   stack.h                                           :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/02 11:15:44 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/13 16:39:33 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,33 +50,33 @@ typedef enum e_mode
 	MODE_BENCH
 }	t_mode;
 
-typedef struct bench_count
+typedef struct s_bench_count
 {
-	int sa;
-	int sb;
-	int ss;
-	int pa;
-	int pb;
-	int ra;
-	int rb;
-	int rr;
-	int rra;
-	int rrb;
-	int rrr;
-	int total_ops;
-}	s_bench_count;
+	unsigned int	sa;
+	unsigned int	sb;
+	unsigned int	ss;
+	unsigned int	pa;
+	unsigned int	pb;
+	unsigned int	ra;
+	unsigned int	rb;
+	unsigned int	rr;
+	unsigned int	rra;
+	unsigned int	rrb;
+	unsigned int	rrr;
+	unsigned int	total_ops;
+}	t_bench_count;
 
 /// @brief Swap the first two elements at the top of Stack A.
 /// @param *stack_a PTR to Stack A
 /// @return Nothing
 /// @note Does nothing if there is only one or no elements.
-void	sa(t_stack *stack_a, bool bench, s_bench_count *bench_count);
+void	sa(t_stack *stack_a, bool bench, t_bench_count *bench_count);
 
 /// @brief Swap the first two elements at the top of Stack B.
 /// @param *stack_b PTR to Stack B
 /// @return Nothing
 /// @note Does nothing if there is only one or no elements.
-void	sb(t_stack *stack_b, bool bench, s_bench_count *bench_count);
+void	sb(t_stack *stack_b, bool bench, t_bench_count *bench_count);
 
 /// @brief Swap the first two elements at the top
 /// of Stack A and Stack B (sa + sb).
@@ -84,14 +84,16 @@ void	sb(t_stack *stack_b, bool bench, s_bench_count *bench_count);
 /// @param *stack_b PTR to Stack B
 /// @return Nothing
 /// @note Does nothing if there is only one or no elements.
-void	ss(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count);
+void	ss(t_stack *tack_a, t_stack *stack_b, bool bench,
+			t_bench_count *bench_count);
 
 /// @brief Takes the first element at the top of Stack B
 /// and puts it at the top of Stack A.
 /// @param *stack_a PTR to Stack A
 /// @return Nothing
 /// @note Does nothing if Stack B is empty.
-void	pa(t_stack *stack_b, t_stack *stack_a, bool bench, s_bench_count *bench_count);
+void	pa(t_stack *stack_b, t_stack *stack_a, bool bench,
+			t_bench_count	*bench_count);
 
 /// @brief Takes the first element at the top of Stack A
 /// and puts it at the top of Stack B.
@@ -99,7 +101,8 @@ void	pa(t_stack *stack_b, t_stack *stack_a, bool bench, s_bench_count *bench_cou
 /// @param *stack_b PTR to Stack B
 /// @return Nothing
 /// @note Does nothing if Stack A is empty.
-void	pb(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count);
+void	pb(t_stack *stack_a, t_stack *stack_b, bool bench,
+			t_bench_count	*bench_count);
 
 /// @brief Appends a node to a stack
 /// @param *stack PTR to a stack
@@ -132,54 +135,59 @@ float	get_disorder(t_stack *a);
 /// @param stack_a Stack A
 /// @param bench Whether benchmark mode is enabled
 /// @note Does nothing if Stack A has fewer than two elements.
-void	sa(t_stack *stack_a, bool bench, s_bench_count *bench_count);
+void	sa(t_stack *stack_a, bool bench, t_bench_count *bench_count);
 
 /// @brief Swaps the top two elements of Stack B.
 /// @param stack_b Stack B
 /// @param bench Whether benchmark mode is enabled
 /// @note Does nothing if Stack B has fewer than two elements.
-void	sb(t_stack *stack_b, bool bench, s_bench_count *bench_count);
+void	sb(t_stack *stack_b, bool bench, t_bench_count *bench_count);
 
 /// @brief Swaps the top two elements of both stacks.
 /// @param stack_a Stack A
 /// @param stack_b Stack B
 /// @param bench Whether benchmark mode is enabled
 /// @note A stack with fewer than two elements is left unchanged.
-void	ss(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count);
+void	ss(t_stack *stack_a, t_stack *stack_b, bool bench,
+			t_bench_count	*bench_count);
 
 /// @brief Moves the top element of Stack B to the top of Stack A.
 /// @param stack_b Stack to take the element from
 /// @param stack_a Stack to move the element to
 /// @param bench Whether benchmark mode is enabled
 /// @note Does nothing if Stack B is empty.
-void	pa(t_stack *stack_b, t_stack *stack_a, bool bench, s_bench_count *bench_count);
+void	pa(t_stack *stack_b, t_stack *stack_a, bool bench,
+			t_bench_count	*bench_count);
 
 /// @brief Moves the top element of Stack A to the top of Stack B.
 /// @param stack_a Stack to take the element from
 /// @param stack_b Stack to move the element to
 /// @param bench Whether benchmark mode is enabled
 /// @note Does nothing if Stack A is empty.
-void	pb(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count);
+void	pb(t_stack *stack_a, t_stack *stack_b, bool bench,
+			t_bench_count	*bench_count);
 
 /// @brief Rotates Stack A up by one; its first element becomes the last.
 /// @param stack_a Stack A
-void	ra(t_stack *stack_a, bool bench, s_bench_count *bench_count);
+void	ra(t_stack *stack_a, bool bench, t_bench_count *bench_count);
 
 /// @brief Rotates Stack B up by one; its first element becomes the last.
 /// @param stack_b Stack B
-void	rb(t_stack *stack_b, bool bench, s_bench_count *bench_count);
+void	rb(t_stack *stack_b, bool bench, t_bench_count *bench_count);
 
 /// @brief Rotates Stack A down by one; its last element becomes the first.
 /// @param stack_a Stack A
-void	rra(t_stack *stack_a, bool bench, s_bench_count *bench_count);
+void	rra(t_stack *stack_a, bool bench, t_bench_count *bench_count);
 
 /// @brief Rotates Stack B down by one; its last element becomes the first.
 /// @param stack_b Stack B
-void	rrb(t_stack *stack_b, bool bench, s_bench_count *bench_count);
+void	rrb(t_stack *stack_b, bool bench,
+			t_bench_count *bench_count);
 
 /// @brief Reverse-rotates Stacks A and B at the same time.
 /// @param stack_a Stack A
 /// @param stack_b Stack B
-void	rrr(t_stack *stack_a, t_stack *stack_b, bool bench, s_bench_count *bench_count);
+void	rrr(t_stack *stack_a, t_stack *stack_b, bool bench,
+			t_bench_count *bench_count);
 
 #endif

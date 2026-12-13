@@ -43,7 +43,7 @@ void	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
 			}
 			flag_index++;
 		}
-		if (flag_keypair[flag_index].flag ==NULL)
+		if (flag_keypair[flag_index].flag == NULL)
 		{
 			ft_putendl_fd("Error", 2);
 			exit(1);
@@ -51,7 +51,6 @@ void	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
 		index++;
 	}
 }
-
 
 void	process_values(int argc, char *argv[], t_stack *stack_a)
 {

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_split.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/09 11:52:21 by username          #+#    #+#             */
-/*   Updated: 2026/12/01 18:36:28 by halin            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   ft_split.c                                        :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/09 11:52:21 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/13 16:31:11 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,24 +108,3 @@ char	**ft_split(char const *s, char c)
 		return (NULL);
 	return (map);
 }
-#include <stdio.h>
-int main(int argc, char **argv)
-{
-	char **chorco;
-	int i;
-
-	i = 0;
-	chorco = NULL;
-	if (argc != 2)
-		return (1);
-	chorco = ft_split(argv[1], ' ');
-	if (!chorco)
-		return (1);
-	while (chorco[i])
-	{
-		printf(" %s ", chorco[i]);
-		i++;
-	}
-	return (0);
-}
-
