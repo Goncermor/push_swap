@@ -14,7 +14,7 @@
 #include "stack.h"
 #include "args.h"
 
-void	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
+int	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
 {
 	int						index;
 	int						flag_index;
@@ -50,18 +50,16 @@ void	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
 		}
 		index++;
 	}
+	return (index);
 }
 
-void	process_values(int argc, char *argv[], t_stack *stack_a)
+void	process_values(int argc, char *argv[], t_stack *stack_a, int index)
 {
-	int						index;
-
-	index = 1;
-	while (index != argc)
+	while (index < argc)
 	{
-		if (ft_isstrnumber(argv[index]) == false)
+		if (ft_isstrnumber(argv[index]) == false )
 		{
-			ft_putendl_fd("Error", 2);
+			ft_putendl_fd("Error-here", 2);
 			exit(1);
 		}
 		append_node(ft_atoi(argv[index]), stack_a);

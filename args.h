@@ -26,7 +26,7 @@ typedef struct s_flag_mode_pair
 /// @param stack_a 
 /// @param mode 
 /// @return 
-void	process_flags(int argc, char *argv[], t_mode *mode, bool *bench);
+int	process_flags(int argc, char *argv[], t_mode *mode, bool *bench);
 
 /// @brief 
 /// @param argc 
@@ -34,6 +34,6 @@ void	process_flags(int argc, char *argv[], t_mode *mode, bool *bench);
 /// @param stack_a 
 /// @param mode 
 /// @return 
-void	process_values(int argc, char *argv[], t_stack *stack_a);
+void	process_values(int argc, char *argv[], t_stack *stack_a, int index);
 
 #endif

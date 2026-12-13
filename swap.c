@@ -35,7 +35,7 @@ void	sa(t_stack *stack_a, bool bench, t_bench_count *bench_count)
 		bench_count->sa++;
 		bench_count->total_ops++;
 	}
-	if (bench == true)
+	if (bench == false)
 		ft_putstr_fd("sa\n", 1);
 }
 
@@ -47,7 +47,7 @@ void	sb(t_stack *stack_b, bool bench, t_bench_count *bench_count)
 		bench_count->sb++;
 		bench_count->total_ops++;
 	}
-	if (bench == true)
+	if (bench == false)
 		ft_putstr_fd("sb\n", 1);
 }
 
@@ -61,6 +61,6 @@ void	ss(t_stack *stack_a, t_stack *stack_b, bool bench,
 		bench_count->ss++;
 		bench_count->total_ops++;
 	}
-	if (bench == true)
+	if (bench == false)
 		ft_putstr_fd("ss\n", 1);
 }
