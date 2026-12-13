@@ -74,12 +74,13 @@ void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench,
 	while (bucket_start >= 0)
 	{
 		// the condition for stop rotating is when the head of list is within the range of previous bucket
-		while (a->first->num < bucket_end)
+		while (a->first->num < bucket_end && a->size != 0)
 		{
 			//need to sort from the biggest bucket
 			if (a->first->num <= bucket_end && a->first->num >= bucket_start)
 				pb(a, b, bench, bench_count);
 			ra(a, bench, bench_count);
+			write(1, "1\n", 2);
 		}
 		//push from stack b the largest node back;
 		while (b->size > 0)
@@ -91,7 +92,10 @@ void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench,
 		}
 		//rotate the sorted bucket to the back
 		while ((a->first->num <= bucket_end) && (a->first->num >= bucket_start))
+		{
 			ra(a, bench, bench_count);
+			write(1, "2\n", 2);
+		}	
 		bucket_end = bucket_start;
 		bucket_start -= distance;
 	}

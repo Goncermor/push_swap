@@ -59,7 +59,7 @@ void	process_values(int argc, char *argv[], t_stack *stack_a, int index)
 	{
 		if (ft_isstrnumber(argv[index]) == false )
 		{
-			ft_putendl_fd("Error-here", 2);
+			ft_putendl_fd("Error", 2);
 			exit(1);
 		}
 		append_node(ft_atoi(argv[index]), stack_a);
