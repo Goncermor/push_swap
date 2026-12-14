@@ -1,3 +1,5 @@
+Warning!!! - Remove this file before flight
+
 1. get both size and disorder into consideration of adaptive mode
 2. Make arg parsing functions be norm compliant.
 3. medium / advance
