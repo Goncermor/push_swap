@@ -1,7 +1,6 @@
-
-**/*.o
-**/*.a
+*.o
+*.a
+*.txt
 push_swap
 a.out
-checker_Mac
-**/*.txt
+checker_*
