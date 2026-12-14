@@ -39,7 +39,12 @@ int	main(int argc, char *argv[])
 	stack_b = (struct s_stack){0};
 	bench = false;
 	mode = MODE_NONE;
-	process_values(argc, argv, &stack_a, process_flags(argc, argv, &mode, &bench));
+	if (process_flags(argc, argv, &mode, &bench) == false
+		|| process_values(argc, argv, &stack_a) == false)
+	{
+		ft_putstr_fd("Error", 2);
+		return (1);
+	}
 	push_swap(&stack_a, &stack_b, mode, bench);
 	return (0);
 }
@@ -59,9 +64,9 @@ unsigned int	index;
 	}
 } */
 
-void print_bench(t_mode mode, t_bench_count *bench_count, float disorder_rate)
+static void	print_bench(t_mode mode, t_bench_count *bench_count, float disorder)
 {
-	ft_printf(2, "[bench] disorder: %f%%\n", disorder_rate * 100);
+	ft_printf(2, "[bench] disorder: %f%%\n", disorder * 100);
 	ft_printf(2, "[bench] strategy: ");
 	if (mode == 1)
 		ft_printf(2, "Simple / O(n²)\n");
@@ -82,8 +87,8 @@ void print_bench(t_mode mode, t_bench_count *bench_count, float disorder_rate)
 
 static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
 {
-	t_bench_count bench_count;
-	float disorder_rate;
+	t_bench_count	bench_count;
+	float			disorder_rate;
 
 	disorder_rate = get_disorder(s_a);
 	ft_bzero(&bench_count, sizeof(t_bench_count));
