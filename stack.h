@@ -39,17 +39,6 @@ typedef struct s_stack
 	unsigned long	size;
 }	t_stack;
 
-/// @brief Enum representing the operating mode.
-typedef enum e_mode
-{
-	MODE_NONE,
-	MODE_SIMPLE,
-	MODE_MEDIUM,
-	MODE_COMPLEX,
-	MODE_ADAPTIVE,
-	MODE_BENCH
-}	t_mode;
-
 typedef struct s_bench_count
 {
 	unsigned int	sa;
