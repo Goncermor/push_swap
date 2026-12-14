@@ -7,8 +7,9 @@ RM = rm -f
 CFLAGS = -Wall -Wextra -Werror
 ARFLAGS = rvs
 
-SOURCES= ft_strlen.c ft_atol.c ft_isdigit.c ft_isstrnumber.c ft_putchar_fd.c \
-			ft_putendl_fd.c ft_putstr_fd.c ft_strcmp.c ft_bzero.c ft_split.c
+SOURCES= ft_strlen.c ft_atol.c ft_isdigit.c ft_isstrnumber.c \
+	ft_putchar_fd.c ft_putendl_fd.c ft_putstr_fd.c ft_strcmp.c \
+	ft_bzero.c ft_split.c ft_strchcount.c ft_split_free.c
 
 OBJECTS = ${SOURCES:.c=.o}
 
