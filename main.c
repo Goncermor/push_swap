@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:07:27 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/14 09:45:57 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/14 16:18:38 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int	main(int argc, char *argv[])
 	return (0);
 }
 
-/* static void	print_stack(t_stack *stack)
+static void	print_stack(t_stack *stack)
 {
 t_node			*current;
 unsigned int	index;
@@ -57,7 +57,7 @@ unsigned int	index;
 		current = current->next;
 		index++;
 	}
-} */
+}
 
 void print_bench(t_mode mode, t_bench_count *bench_count, float disorder_rate)
 {
@@ -80,6 +80,19 @@ void print_bench(t_mode mode, t_bench_count *bench_count, float disorder_rate)
 		bench_count->rra, bench_count->rrb, bench_count->rrr);
 }
 
+void	adaptive(t_stack *s_a, t_stack *s_b, t_bench_count *bench_count, bool bench)
+{
+	float disorder_rate;
+
+	disorder_rate = get_disorder(s_a);
+	if (disorder_rate < 0.2)
+		simple_insertion_sort(s_a, s_b, bench, bench_count);
+	else if (disorder_rate < 0.5 && disorder_rate >= 0.2)
+		medium_algo_bucket(s_a, s_b, bench, bench_count);
+	else
+		complex_bin_lsd_radix(s_a, s_b, bench, bench_count);
+}
+
 static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
 {
 	t_bench_count bench_count;
@@ -93,9 +106,9 @@ static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
 		medium_algo_bucket(s_a, s_b, bench, &bench_count);
 	else if (mode == MODE_COMPLEX)
 		complex_bin_lsd_radix(s_a, s_b, bench, &bench_count);
-	/* else if (mode == MODE_ADAPTIVE)
-		adaptive(s_a, s_b, bench, bench_count); */
+	else if (mode == MODE_ADAPTIVE)
+		adaptive(s_a, s_b, &bench_count, bench);
 	if (bench == true)
 		print_bench(mode, &bench_count, disorder_rate);
-	/* print_stack(s_a); */
+	print_stack(s_a);
 }

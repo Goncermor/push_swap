@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:01:20 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/11 18:38:24 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/14 15:53:31 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ int	count_distance(t_stack *a)
 
 	max_node = max_min(a, 1);
 	min_node = max_min(a, 0);
-	groups = 0;
+	groups = 1;
 	while (groups < a->size / groups)
 		groups++;
 	// get the interval
@@ -56,47 +56,49 @@ int	count_distance(t_stack *a)
 	return (distance);
 }
 
+
 void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench,
 	t_bench_count *bench_count)
 {
-	t_node	*max_node;
+	int	remaining;
+	int	sorted;
 	int		bucket_end;
 	int		bucket_start;
 	int		distance;
 
 	if (!a || !a->first || !a->first->next)
 		return ;
-	max_node = max_min(a, 1);
-	bucket_end = max_node->num - 0;
+	bucket_end = max_min(a, 1)->num - 0;
 	distance = count_distance(a);
-	bucket_start = max_node->num - distance;
+	bucket_start = max_min(a, 1)->num - distance;
+	remaining = a->size;
+	sorted = 0;
 	//it is the end of sorting into buckets when bucket_distance is expanded to cover all.
-	while (bucket_start >= 0)
+	while(remaining > 0)
 	{
-		// the condition for stop rotating is when the head of list is within the range of previous bucket
-		while (a->first->num < bucket_end && a->size != 0)
+		if (a->first->num <= bucket_end && a->first->num >= bucket_start)
 		{
-			//need to sort from the biggest bucket
-			if (a->first->num <= bucket_end && a->first->num >= bucket_start)
-				pb(a, b, bench, bench_count);
-			ra(a, bench, bench_count);
-			write(1, "1\n", 2);
+			pb(a, b, bench, bench_count);
+			sorted++;
 		}
-		//push from stack b the largest node back;
-		while (b->size > 0)
-		{
-			max_node = max_min(b, 1);
-			if (b->first == max_node)
-				pa(b, a, bench, bench_count);
-			rb(b, bench, bench_count);
-		}
-		//rotate the sorted bucket to the back
-		while ((a->first->num <= bucket_end) && (a->first->num >= bucket_start))
-		{
+		else 
 			ra(a, bench, bench_count);
-			write(1, "2\n", 2);
-		}	
-		bucket_end = bucket_start;
-		bucket_start -= distance;
+		remaining--;
 	}
+	//push from stack b the largest node back;
+	while (b->size > 0)
+	{
+		if (b->first == max_min(b, 1))
+			pa(b, a, bench, bench_count);
+		rb(b, bench, bench_count);
+	}
+	remaining = remaining - sorted;
+	//rotate the sorted bucket to the back
+	while (sorted > 0)
+	{
+		ra(a, bench, bench_count);
+		sorted--;
+	}
+	bucket_end = bucket_start;
+	bucket_start -= distance;
 }
