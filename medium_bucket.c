@@ -6,12 +6,13 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:01:20 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/14 15:53:31 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/14 21:57:51 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "stack.h"
 #include "sort.h"
+#include "libft.h"
 
 t_node	*max_min(t_stack *a, int max_or_min)
 {
@@ -60,45 +61,49 @@ int	count_distance(t_stack *a)
 void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench,
 	t_bench_count *bench_count)
 {
-	int	remaining;
-	int	sorted;
+	t_counter counter;
 	int		bucket_end;
 	int		bucket_start;
 	int		distance;
 
+	ft_bzero(&counter, sizeof(t_counter));
 	if (!a || !a->first || !a->first->next)
 		return ;
 	bucket_end = max_min(a, 1)->num - 0;
 	distance = count_distance(a);
 	bucket_start = max_min(a, 1)->num - distance;
-	remaining = a->size;
-	sorted = 0;
-	//it is the end of sorting into buckets when bucket_distance is expanded to cover all.
-	while(remaining > 0)
+	counter.remaining = a->size;
+	while (counter.remaining > 0)
 	{
-		if (a->first->num <= bucket_end && a->first->num >= bucket_start)
+		counter.sorted = 0;
+		counter.to_scan = counter.remaining;
+		while (counter.to_scan > 0)
 		{
-			pb(a, b, bench, bench_count);
-			sorted++;
+			if (a->first->num <= bucket_end && a->first->num >= bucket_start)
+			{
+				pb(a, b, bench, bench_count);
+				counter.sorted++;
+			}
+			else 
+				ra(a, bench, bench_count);
+			counter.to_scan--;
 		}
-		else 
+		while (b->size > 0)
+		{
+			if (b->first == max_min(b, 1))
+				pa(b, a, bench, bench_count);
+			rb(b, bench, bench_count);
+		}
+		counter.remaining -= counter.sorted;
+		if (counter.remaining == 0)
+			break ;
+		counter.to_scan = a->size - counter.remaining;
+		while (counter.to_scan > 0)
+		{
 			ra(a, bench, bench_count);
-		remaining--;
+			counter.to_scan--;
+		}
+		bucket_end = bucket_start;
+		bucket_start -= distance;
 	}
-	//push from stack b the largest node back;
-	while (b->size > 0)
-	{
-		if (b->first == max_min(b, 1))
-			pa(b, a, bench, bench_count);
-		rb(b, bench, bench_count);
-	}
-	remaining = remaining - sorted;
-	//rotate the sorted bucket to the back
-	while (sorted > 0)
-	{
-		ra(a, bench, bench_count);
-		sorted--;
-	}
-	bucket_end = bucket_start;
-	bucket_start -= distance;
 }
