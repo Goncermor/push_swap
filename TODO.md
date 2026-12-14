@@ -1,11 +1,8 @@
-
 1. get both size and disorder into consideration of adaptive mode
-2. integrate split into arg parser / numbers cant be duplicated/ flags duplication
+2. Make arg parsing functions be norm compliant.
 3. medium / advance
-
-
-Fix whatever is happening here:
-
+4. if (disorder == 0) then output nothing.
+Ex:
 ./push_swap --simple 1 2 3
 pb
 pb
