@@ -1,68 +1,113 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   args.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/04 15:55:50 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/11 15:50:37 by halin            ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   args.c                                            :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/04 15:55:50 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/14 16:05:37 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <limits.h>
 #include "libft/libft.h"
 #include "stack.h"
 #include "args.h"
 
-int	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
+static bool	process_flag(char *arg, t_mode *mode, bool *bench)
 {
-	int						index;
-	int						flag_index;
-	const t_flag_mode_pair	flag_keypair[] = {
-	{"--simple", MODE_SIMPLE},
-	{"--medium", MODE_MEDIUM},
-	{"--advanced", MODE_COMPLEX},
-	{"--adaptive", MODE_ADAPTIVE},
-	{"--bench", MODE_BENCH},
+	const t_flag_mode_pair	flag_keypair[5] = {
+	{"--simple", MODE_SIMPLE}, {"--medium", MODE_MEDIUM},
+	{"--advanced", MODE_COMPLEX}, {"--adaptive", MODE_ADAPTIVE},
 	{NULL, 0}
 	};
+	unsigned int			index;
 
-	index = 1;
-	while (index < argc && argv[index][0] == '-' && argv[index][1] == '-')
+	if (ft_strcmp(arg, "--bench") == 0 && *bench == false)
 	{
-		flag_index = 0;
-		while (flag_keypair[flag_index].flag != NULL)
-		{
-			if (ft_strcmp(argv[index], flag_keypair[flag_index].flag) == 0)
-			{
-				if (flag_keypair[flag_index].mode == MODE_BENCH)
-					*bench = true;
-				else
-					*mode = flag_keypair[flag_index].mode;
-				break ;
-			}
-			flag_index++;
-		}
-		if (flag_keypair[flag_index].flag == NULL)
-		{
-			ft_putendl_fd("Error", 2);
-			exit(1);
-		}
-		index++;
+		*bench = true;
+		return (true);
 	}
-	return (index);
+	else if (*mode == MODE_NONE)
+	{
+		index = 0;
+		while (flag_keypair[index].flag != NULL)
+		{
+			if (ft_strcmp(arg, flag_keypair[index].flag) == 0)
+			{
+				*mode = flag_keypair[index].mode;
+				return (true);
+			}
+			index++;
+		}
+	}
+	return (false);
 }
 
-void	process_values(int argc, char *argv[], t_stack *stack_a, int index)
+static bool	process_arg(char *arg, t_stack *stack_a)
 {
-	while (index < argc)
+	long	num;
+
+	if (ft_isstrnumber(arg) == false)
+		return (false);
+	num = ft_atol(arg);
+	if (num < INT_MIN || num > INT_MAX)
+		return (false);
+	if (contains(stack_a, num) == true)
+		return (false);
+	append_node(num, stack_a);
+	return (true);
+}
+
+bool	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
+{
+	int	index;
+
+	index = 1;
+	while (index != argc)
 	{
-		if (ft_isstrnumber(argv[index]) == false )
-		{
-			ft_putendl_fd("Error", 2);
-			exit(1);
-		}
-		append_node(ft_atoi(argv[index]), stack_a);
+		if (argv[index][0] != '-')
+			return (true);
+		if (process_flag(argv[index], mode, bench) == false)
+			return (false);
 		index++;
 	}
+	return (true);
+}
+
+bool	process_values(int argc, char *argv[], t_stack *stack_a)
+{
+	int		index;
+	int		split_index;
+	char	**split;
+
+	index = 1;
+	while (index < argc && argv[index][0] == '-')
+		index++;
+	while (index < argc)
+	{
+		if (ft_strchcount(argv[index], ' ') > 0)
+		{
+			split_index = 0;
+			split = ft_split(argv[index], ' ');
+			if (split == NULL)
+				return (false);
+			while (split[split_index] != NULL)
+			{
+				if (split[split_index][0] != ' ' &&
+					process_arg(split[split_index], stack_a) == false)
+				{
+					ft_free_split(split);
+					return (false);
+				}
+				split_index++;
+			}
+			ft_free_split(split);
+		}
+		else if (process_arg(argv[index], stack_a) == false)
+			return (false);
+		index++;
+	}
+	return (true);
 }
