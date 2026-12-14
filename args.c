@@ -19,7 +19,7 @@ static bool	process_flag(char *arg, t_mode *mode, bool *bench)
 {
 	const t_flag_mode_pair	flag_keypair[5] = {
 	{"--simple", MODE_SIMPLE}, {"--medium", MODE_MEDIUM},
-	{"--advanced", MODE_COMPLEX}, {"--adaptive", MODE_ADAPTIVE},
+	{"--complex", MODE_COMPLEX}, {"--adaptive", MODE_ADAPTIVE},
 	{NULL, 0}
 	};
 	unsigned int			index;

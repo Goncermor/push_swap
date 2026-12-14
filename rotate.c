@@ -66,16 +66,3 @@ void	rr(t_stack *stack_a, t_stack *stack_b, bool bench,
 	}
 	ft_putstr_fd("rr\n", 1);
 }
-/*
-int	main(int argc, char **argv)
-{
-t_stack *a;
-a = malloc(sizeof(t_stack));
-a = initiate_stack(argv, argc, 1);
-a = print_ra(a);
-while (a->first)
-{
-printf("%d\n", a->first->num);
-a->first = a->first->next;
-}
-} */
