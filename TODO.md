@@ -6,3 +6,14 @@
 
 
 check if disorder is equal to 0;
+
+
+Fix whatever is happening here:
+
+./push_swap --simple 1 2 3
+pb
+pb
+pb
+pa
+pa
+pa

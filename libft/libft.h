@@ -23,15 +23,17 @@
 //	struct s_list	*next;
 //}	t_list;
 
-bool	ft_isdigit(char c);
-bool	ft_isstrnumber(char *str);
-size_t	ft_strlen(const char *s);
-int		ft_strcmp(const char *s1, const char *s2);
-int		ft_atoi(const char *nptr);
-void	ft_putchar_fd(char c, int fd);
-void	ft_putstr_fd(char *s, int fd);
-void	ft_putendl_fd(char *s, int fd);
-void	ft_bzero(void *s, size_t n);
-char	**ft_split(char const *s, char c);
+bool			ft_isdigit(char c);
+bool			ft_isstrnumber(char *str);
+size_t			ft_strlen(const char *s);
+int				ft_strcmp(const char *s1, const char *s2);
+long			ft_atol(const char *nptr);
+void			ft_putchar_fd(char c, int fd);
+void			ft_putstr_fd(char *s, int fd);
+void			ft_putendl_fd(char *s, int fd);
+void			ft_bzero(void *s, size_t n);
+char			**ft_split(char const *s, char c);
+unsigned int	ft_strchcount(char *str, char c);
+void			ft_free_split(char **str_arr);
 
 #endif

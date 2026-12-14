@@ -19,10 +19,10 @@ static int	ft_isspace(int c)
 		|| c == '\t' || c == '\v');
 }
 
-int	ft_atoi(const char *nptr)
+long	ft_atol(const char *nptr)
 {
-	int	mult;
-	int	result;
+	char	mult;
+	long	result;
 
 	mult = 1;
 	result = 0;
