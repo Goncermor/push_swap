@@ -1,10 +1,9 @@
 Warning!!! - Remove this file before flight
 
 1. get both size and disorder into consideration of adaptive mode
-2. Make arg parsing functions be norm compliant.
 3. medium / advance
-4.
-
+4. Fix function sizes of args.c, medium_bucket.c simple_insertion.c
+5. Make everything norm compliant.
 
 check if disorder is equal to 0;
 
