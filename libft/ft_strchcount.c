@@ -25,4 +25,5 @@ unsigned int	ft_strchcount(char *str, char c)
 			count++;
 		str++;
 	}
+	return (count);
 }
