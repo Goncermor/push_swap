@@ -13,7 +13,6 @@
 #include "stack.h"
 #include "sort.h"
 #include <stdbool.h>
-#include <unistd.h>
 
 // Char uses less memory and the value will be 0-32
 
