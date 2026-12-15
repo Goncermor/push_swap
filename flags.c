@@ -47,21 +47,6 @@ static bool	process_flag(char *arg, t_mode *mode, bool *bench)
 	return (false);
 }
 
-static bool	process_arg(char *arg, t_stack *stack_a)
-{
-	long	num;
-
-	if (ft_isstrnumber(arg) == false)
-		return (false);
-	num = ft_atol(arg);
-	if (num < INT_MIN || num > INT_MAX)
-		return (false);
-	if (contains(stack_a, num) == true)
-		return (false);
-	append_node(num, stack_a);
-	return (true);
-}
-
 bool	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
 {
 	int	index;
@@ -69,45 +54,9 @@ bool	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
 	index = 1;
 	while (index != argc)
 	{
-		if (argv[index][0] != '-')
+		if (ft_isstrnumber(argv[index]) == true)
 			return (true);
 		if (process_flag(argv[index], mode, bench) == false)
-			return (false);
-		index++;
-	}
-	return (true);
-}
-
-bool	process_values(int argc, char *argv[], t_stack *stack_a)
-{
-	int		index;
-	int		split_index;
-	char	**split;
-
-	index = 1;
-	while (index < argc && argv[index][0] == '-')
-		index++;
-	while (index < argc)
-	{
-		if (ft_strchcount(argv[index], ' ') > 0)
-		{
-			split_index = 0;
-			split = ft_split(argv[index], ' ');
-			if (split == NULL)
-				return (false);
-			while (split[split_index] != NULL)
-			{
-				if (split[split_index][0] != ' ' &&
-					process_arg(split[split_index], stack_a) == false)
-				{
-					ft_free_split(split);
-					return (false);
-				}
-				split_index++;
-			}
-			ft_free_split(split);
-		}
-		else if (process_arg(argv[index], stack_a) == false)
 			return (false);
 		index++;
 	}
