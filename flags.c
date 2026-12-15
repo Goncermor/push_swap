@@ -54,7 +54,7 @@ bool	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
 	index = 1;
 	while (index != argc)
 	{
-		if (ft_isstrnumber(argv[index]) == true)
+		if (ft_isstrnumber(argv[index]) || ft_strchcount(argv[index], ' ') > 0)
 			return (true);
 		if (process_flag(argv[index], mode, bench) == false)
 			return (false);

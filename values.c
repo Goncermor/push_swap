@@ -10,9 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stack.h>
+#include "stack.h"
 #include <limits.h>
 #include <stdbool.h>
+#include "libft/libft.h"
 
 static bool	process_arg(char *arg, t_stack *stack_a)
 {

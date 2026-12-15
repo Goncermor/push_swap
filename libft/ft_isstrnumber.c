@@ -14,6 +14,8 @@
 
 bool	ft_isstrnumber(char *str)
 {
+	if (str == NULL)
+		return (false);
 	if (*str == '+' || *str == '-')
 		str++;
 	if (*str == '\0')
