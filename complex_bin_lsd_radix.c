@@ -14,50 +14,41 @@
 #include "sort.h"
 #include <stdbool.h>
 
-// Char uses less memory and the value will be 0-32
-
-static unsigned char	count_bits(t_stack *stack_a)
+static unsigned int	sorting_key(int num)
 {
-	unsigned char	max;
-	unsigned char	index;
-	t_node			*current;
+	return (((unsigned int)num) ^ 0x80000000u);
+}
 
-	if (stack_a == NULL || stack_a->first == NULL)
-		return (0);
-	max = 0;
+static bool	is_sorted(t_stack *stack_a)
+{
+	t_node	*current;
+
 	current = stack_a->first;
-	while (current != NULL)
+	while (current->next != NULL)
 	{
-		index = max;
-		while (index != sizeof(unsigned int) * 8)
-		{
-			if (((current->num >> index) & 1) == 1 && index > max)
-				max = index;
-			index++;
-		}
+		if (current->num > current->next->num)
+			return (false);
 		current = current->next;
 	}
-	return (max + 1);
+	return (true);
 }
 
 // WARN: Not checking if stack_a or stack_b are null or empty
 void	complex_bin_lsd_radix(t_stack *stack_a, t_stack *stack_b, bool bench,
 	t_bench_count	*bench_count)
 {
-	unsigned char	last_bit;
 	unsigned char	curr_bit;
 	unsigned int	index;
 	unsigned int	temp_size;
 
-	last_bit = count_bits(stack_a);
 	curr_bit = 0;
-	while (curr_bit != last_bit)
+	while (curr_bit != sizeof(int) * 8 && is_sorted(stack_a) == false)
 	{
 		index = 0;
 		temp_size = stack_a->size;
 		while (index != temp_size)
 		{
-			if (((stack_a->first->num >> curr_bit) & 1) == 1)
+			if (((sorting_key(stack_a->first->num) >> curr_bit) & 1) == 1)
 				ra(stack_a, bench, bench_count);
 			else
 				pb(stack_a, stack_b, bench, bench_count);

@@ -104,3 +104,12 @@ valgrind ./push_swap 1 2 3                    11:23:06
 
 
 Make everything norm compliant.
+
+
+
+
+
+
+IF WE HAVE TIME:
+1. Rename t_mode to t_strat
+	I keep confusing t_mode with t_node and t_strat makes more sense.
