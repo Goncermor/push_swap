@@ -46,6 +46,8 @@ int	main(int argc, char *argv[])
 		return (1);
 	}
 	push_swap(&stack_a, &stack_b, mode, bench);
+	stack_free(&stack_a);
+	stack_free(&stack_b);
 	return (0);
 }
 

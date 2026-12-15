@@ -52,7 +52,6 @@ void	stack_free(t_stack *stack)
 		stack->first = stack->first->next;
 		free(node);
 	}
-	free(stack);
 }
 
 bool	contains(t_stack *stack, int num)
