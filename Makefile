@@ -13,6 +13,13 @@ LIBFT = libft/libft.a
 PRINTF = ft_printf/libftprintf.a
 LIBS = $(LIBFT) $(PRINTF)
 
+CHECKER = checker_linux
+NUMBERS = 3 "2 1"
+
+# Valgrind Config
+VALGRIND = valgrind
+VG_FLAGS = --leak-check=full --show-leak-kinds=all --error-exitcode=1
+
 all: $(NAME)
 
 $(NAME): $(OBJS) $(LIBS)
@@ -23,6 +30,11 @@ $(NAME): $(OBJS) $(LIBS)
 
 norm:
 	norminette
+
+leaks: $(NAME)
+	$(VALGRIND) $(VG_FLAGS) ./${NAME} --simple $(NUMBERS)
+	$(VALGRIND) $(VG_FLAGS) ./${NAME} --medium $(NUMBERS)
+	$(VALGRIND) $(VG_FLAGS) ./${NAME} --complex $(NUMBERS)
 
 $(LIBFT):
 	$(MAKE) -C libft/ all
@@ -41,7 +53,9 @@ fclean: clean
 
 re: fclean all
 
-test: ${NAME}
-
+test: leaks
+	./$(NAME) --simple $(NUMBERS) | ./$(CHECKER) $(NUMBERS)
+	./$(NAME) --medium $(NUMBERS) | ./$(CHECKER) $(NUMBERS)
+	./$(NAME) --complex $(NUMBERS) | ./$(CHECKER) $(NUMBERS)
 
 .PHONY: all norm clean fclean re
