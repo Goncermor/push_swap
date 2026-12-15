@@ -6,7 +6,7 @@ RM = rm -f
 MAKE = make
 SRCS = main.c flags.c values.c stack.c \
 	   push.c swap.c rotate.c rotate_reverse.c \
-	   simple_insertion.c medium_bucket.c \
+	   simple_selection.c medium_bucket.c \
 	   complex_bin_lsd_radix.c disorder.c
 OBJS = $(SRCS:.c=.o)
 LIBFT = libft/libft.a

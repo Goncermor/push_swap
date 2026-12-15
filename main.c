@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:07:27 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/15 11:02:00 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/15 21:02:02 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ void	adaptive(t_stack *s_a, t_stack *s_b, t_bench_count *bench_count, bool bench
 	if (disorder_rate == 0)
 		exit (1);
 	if (disorder_rate < 0.2)
-		simple_insertion_sort(s_a, s_b, bench, bench_count);
+		simple_selection_sort(s_a, s_b, bench, bench_count);
 	else if (disorder_rate < 0.5 && disorder_rate >= 0.2)
 		medium_algo_bucket(s_a, s_b, bench, bench_count);
 	else
@@ -108,7 +108,7 @@ static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
 	disorder_rate = get_disorder(s_a);
 	ft_bzero(&bench_count, sizeof(t_bench_count));
 	if (mode == MODE_SIMPLE)
-		simple_insertion_sort(s_a, s_b, bench, &bench_count);
+		simple_selection_sort(s_a, s_b, bench, &bench_count);
 	else if (mode == MODE_MEDIUM)
 		medium_algo_bucket(s_a, s_b, bench, &bench_count);
 	else if (mode == MODE_COMPLEX)
