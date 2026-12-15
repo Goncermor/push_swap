@@ -16,6 +16,8 @@ bool	ft_isstrnumber(char *str)
 {
 	if (*str == '+' || *str == '-')
 		str++;
+	if (*str == '\0')
+		return (false);
 	while (*str != '\0')
 	{
 		if (ft_isdigit(*str) == false)
