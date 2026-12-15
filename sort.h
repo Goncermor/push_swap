@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 12:29:37 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/15 21:42:41 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/15 21:53:47 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # define Y a->first->next
 # define Z a->first->next->next
 
+#include "stack.h"
 void	simple_selection_sort(t_stack *stack_a, t_stack *stack_b, bool bench,
 			t_bench_count *bench_count);
 

@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:07:27 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/15 21:02:02 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/15 22:26:43 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,9 +94,9 @@ void	adaptive(t_stack *s_a, t_stack *s_b, t_bench_count *bench_count, bool bench
 	disorder_rate = get_disorder(s_a);
 	if (disorder_rate == 0)
 		exit (1);
-	if (disorder_rate < 0.2)
+	if (disorder_rate < 0.2 && s_a->size < 35)
 		simple_selection_sort(s_a, s_b, bench, bench_count);
-	else if (disorder_rate < 0.5 && disorder_rate >= 0.2)
+	else if (disorder_rate < 0.5 && disorder_rate >= 0.2 && s_a->size >= 35 && s_a->size <90)
 		medium_algo_bucket(s_a, s_b, bench, bench_count);
 	else
 		complex_bin_lsd_radix(s_a, s_b, bench, bench_count);
