@@ -22,11 +22,10 @@ large number:
 
 solution: add size layer for adaptive algo, need to find a way make adaptive adopting only complex when its number above 500 and not trigger it if its less than 6 numbers
 
-=================================5 number need to be <= 15
+=================================
 2
 
-
-
+5 number need to be <= 15
 
 [bench] disorder: 40.00%
 [bench] strategy: Simple / O(n²)
@@ -40,10 +39,12 @@ solution: add size layer for adaptive algo, need to find a way make adaptive ado
 [bench] sa: 0 sb: 0 ss: 0 pa: 5 pb: 5
 [bench] ra: 5 rb: 7 rr: 0 rra: 0 rrb: 0 rrr: 0
 
-=================================3 numbers need to be <= 5
+solution : probabaly need to force simple if size is <= 5, and optimize simple right now 
+
+=================================
 3
 
-
+3 numbers need to be <= 5
 
 
 [bench] disorder: 100.00%
@@ -58,7 +59,6 @@ solution: add size layer for adaptive algo, need to find a way make adaptive ado
 [bench] sa: 1 sb: 0 ss: 0 pa: 3 pb: 3
 [bench] ra: 0 rb: 1 rr: 0 rra: 0 rrb: 0 rrr: 0
 
-probabaly need to force simple if size is <= 3
 
 ==================================================
 4
