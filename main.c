@@ -64,13 +64,13 @@ static void	print_bench(t_mode mode, t_bench_count *bench_count, float disorder)
 {
 	ft_printf(2, "[bench] disorder: %f%%\n", disorder * 100);
 	ft_printf(2, "[bench] strategy: ");
-	if (mode == 1)
+	if (mode == MODE_SIMPLE)
 		ft_printf(2, "Simple / O(n²)\n");
-	else if (mode == 2)
+	else if (mode == MODE_MEDIUM)
 		ft_printf(2, "Medium / O(n√n)\n");
-	else if (mode == 3)
+	else if (mode == MODE_COMPLEX)
 		ft_printf(2, "Complex / O(n log n)\n");
-	else if (mode == 4 || mode == 0)
+	else if (mode == MODE_ADAPTIVE)
 		ft_printf(2, "Adaptive\n");
 	ft_printf(2, "[bench] total_ops: %d\n", bench_count->total_ops);
 	ft_printf(2, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
@@ -115,7 +115,7 @@ static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
 		medium_algo_bucket(s_a, s_b, bench, &bench_count);
 	else if (mode == MODE_COMPLEX)
 		complex_bin_lsd_radix(s_a, s_b, bench, &bench_count);
-	else if (mode == MODE_ADAPTIVE || mode == MODE_NONE)
+	else if (mode == MODE_ADAPTIVE)
 		adaptive(s_a, s_b, &bench_count, bench);
 	if (bench == true)
 		print_bench(mode, &bench_count, disorder_rate);

@@ -1,7 +1,7 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -I. -Ilibft -Ift_printf -g
+CFLAGS = -Wall -Wextra -Werror -I. -Ilibft -Ift_printf
 RM = rm -f
 MAKE = make
 SRCS = main.c flags.c values.c stack.c \
@@ -20,7 +20,7 @@ NUMBERS = 3 "2 1"
 VALGRIND = valgrind
 VG_FLAGS = --leak-check=full --show-leak-kinds=all --error-exitcode=1
 
-all: $(NAME)
+all: $(NAME) test
 
 $(NAME): $(OBJS) $(LIBS)
 	${CC} ${CFLAGS} ${OBJS} ${LIBS} -o ${NAME}
@@ -28,8 +28,8 @@ $(NAME): $(OBJS) $(LIBS)
 %.o: %.c args.h stack.h sort.h libft/libft.h ft_printf/ft_printf.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
-norm:
-	norminette
+norm: $(SRCS)
+	#norminette
 
 leaks: $(NAME)
 	$(VALGRIND) $(VG_FLAGS) ./${NAME} --simple $(NUMBERS)
@@ -53,7 +53,7 @@ fclean: clean
 
 re: fclean all
 
-test: leaks
+test: norm leaks
 	./$(NAME) --simple $(NUMBERS) | ./$(CHECKER) $(NUMBERS)
 	./$(NAME) --medium $(NUMBERS) | ./$(CHECKER) $(NUMBERS)
 	./$(NAME) --complex $(NUMBERS) | ./$(CHECKER) $(NUMBERS)

@@ -3,7 +3,7 @@
 # Description
 
 **push_swap** is a sorting project that uses two stacks and a restricted set of operations.
-
+The goal of this project is to
 - **Stack A** contains the integers passed as arguments.
 - **Stack B** is initially empty.
 - The goal is to sort stack A in ascending order with the smallest possible number of operations.
@@ -30,24 +30,39 @@ The allowed operations are:
 
 An operation is printed for every valid move. Invalid arguments produce an error.
 
-## Algorithm Choices
+## Chosen Algorithms.
 
 Algorithms implemented for each of the time complexities.
 
 <!-- LaTeX Equations -->
 ### $O(n^2)$
 
-- Selection Sort
+- Selection Sort -
 
 ### $O(n\sqrt{n})$
 
-- Bucket Sort
+- Bucket Sort -
 
 ### $O(n\log{n})$
 
-- LSD Radix
+- Binary LSD Radix - Chosen because of it's
 
 # Instructions
+
+## Available Commands
+
+```bash
+make
+make push_swap
+make all
+make norm
+make leaks
+make test
+make fclean
+make clean
+make fclean
+make re
+```
 
 ## Compilation
 
@@ -126,9 +141,6 @@ based on the several tests being run through the modes, here is the comparison.
 35 can be roughly drawn as the breaking point optimizing medium sort;
 90 can be roughly drawn as the breaking point optimizing complex sort;
 
-## choices of algorithms
-
-
 
 # task assignment within the group members
 
@@ -144,3 +156,24 @@ based on the several tests being run through the modes, here is the comparison.
 - README.md creation and organiztion.
 - Research about the algorithms.
 - Bug search.
+- Code refactoring suggestions.
+
+
+# Task Asignment
+
+| Area | Responsible |
+|------|-------------|
+| Complex Algorithm | gcerto-m |
+| Medium Algorithm | halin |
+| Simple Algorithm | halin |
+| Push Functions | gcerto-m |
+| Swap Functions | gcerto-m |
+| Rotate Functions | halin |
+| Stack struct | gcerto-m |
+| Disorder / Adapative | halin |
+| Benchmark Mode | halin |
+| Argument Parsing | gcerto-m |
+| Readme | both |
+| Libft Origin | both (mixed functions) |
+| Printf Origin | halin |
+| Makefile | both |
