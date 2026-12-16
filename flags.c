@@ -45,7 +45,11 @@ bool	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
 	{
 		if (ft_isstrnumber(argv[index]) == true
 			|| ft_strchcount(argv[index], ' ') > 0)
+		{
+			if (*mode == MODE_NONE)
+				*mode = MODE_ADAPTIVE;
 			return (true);
+		}
 		if (ft_strcmp(argv[index], "--bench") == 0 && *bench == false)
 			*bench = true;
 		else if (*mode == MODE_NONE)
@@ -53,7 +57,5 @@ bool	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
 				return (false);
 		index++;
 	}
-	if (*mode == MODE_NONE)
-		*mode = MODE_ADAPTIVE;
 	return (true);
 }
