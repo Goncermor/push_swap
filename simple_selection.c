@@ -13,22 +13,54 @@
 #include "sort.h"
 #include "stack.h"
 
-void	sort_three(t_stack *a, bool bench, t_bench_count *bench_count)
+static t_node	*max_min(t_stack *a, int max_or_min)
 {
-	const t_node	*x = a->first;
-	const t_node	*y = a->first->next;
-	const t_node	*z = a->first->next->next;
+	t_node	*max_min_node;
+	t_node	*iterating;
 
+	if (!a || !a->first)
+		return (NULL);
+	iterating = a->first;
+	max_min_node = iterating;
+	while (iterating)
+	{
+		if (max_or_min == 1)
+		{
+			if (iterating->num > max_min_node->num)
+				max_min_node = iterating;
+		}
+		else if (max_or_min == 0)
+		{
+			if (iterating->num < max_min_node->num)
+				max_min_node = iterating;
+		}
+		iterating = iterating->next;
+	}
+	return (max_min_node);
+}
+
+static void	sort_three(t_stack *a, bool bench, t_bench_count *bench_count)
+{
+	t_node	*x;
+	t_node	*y;
+	t_node	*z;
+
+	x = a->first;
+	y = a->first->next;
+	z = a->first->next->next;
 	while (x->num > y->num || y->num > z->num)
 	{
 		if (x->num > y->num && z != max_min(a, 1) && x != max_min(a, 1))
 			sa(a, bench, bench_count);
-		if (z == max_min(a, 0))
+		else if (z == max_min(a, 0))
 			rra(a, bench, bench_count);
-		if (x == max_min(a, 1))
+		else if (x == max_min(a, 1))
 			ra(a, bench, bench_count);
-		if (y->num > z->num)
+		else if (y->num > z->num)
 			sa(a, bench, bench_count);
+		x = a->first;
+		y = a->first->next;
+		z = a->first->next->next;
 	}
 }
 
