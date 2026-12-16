@@ -12,11 +12,9 @@
 
 #ifndef SORT_H
 # define SORT_H
-# define X a->first
-# define Y a->first->next
-# define Z a->first->next->next
 
-#include "stack.h"
+# include "stack.h"
+
 void	simple_selection_sort(t_stack *stack_a, t_stack *stack_b, bool bench,
 			t_bench_count *bench_count);
 

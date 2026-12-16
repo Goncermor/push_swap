@@ -15,15 +15,19 @@
 
 void	sort_three(t_stack *a, bool bench, t_bench_count *bench_count)
 {
-	while (X->num > Y->num || Y->num > Z->num)
+	const t_node	*x = a->first;
+	const t_node	*y = a->first->next;
+	const t_node	*z = a->first->next->next;
+
+	while (x->num > y->num || y->num > z->num)
 	{
-		if (X->num > Y->num && Z != max_min(a, 1) && X != max_min(a, 1))
+		if (x->num > y->num && z != max_min(a, 1) && x != max_min(a, 1))
 			sa(a, bench, bench_count);
-		if (Z == max_min(a, 0))
+		if (z == max_min(a, 0))
 			rra(a, bench, bench_count);
-		if (X == max_min(a, 1))
+		if (x == max_min(a, 1))
 			ra(a, bench, bench_count);
-		if (Y->num > Z->num)
+		if (y->num > z->num)
 			sa(a, bench, bench_count);
 	}
 }
