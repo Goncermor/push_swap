@@ -1,20 +1,15 @@
 Warning!!! - Remove this file before flight
 
+Tasks:
+
+1. Check work distribution.
+2. --bench flag no longer working
+3. flag repetition somehow started working.
+4. Function documentation, so we dont get lost in eval
+
 
 
 ----------------------------------danger----------------------
-4
-need to update readme to include teh work distribution between us.
-===============================
-5
-Make everything norm compliant.
-
-
-IF WE HAVE TIME:
-1. Rename t_mode to t_strat
-	I keep confusing t_mode with t_node and t_strat makes more sense.
-
-
 size reference:
 20 numbers:
 
@@ -39,18 +34,6 @@ based on the several tests being run through the modes, here is the comparison.
 2. 35-90 medium mode
 3. > 90 complex
 
-*updated the adaptive function in main.c. double check if it could work taht way.
+3. Explian chosen algorithms
 
-mannnnnnnnnnnnnnnnnn imma go home nowwwwwwwwwwwwwwww. estou a morrrrrrrer
-tmr is a good dayyyy!!!!!
-
-dear gcerto, lets get your -2 evaluation points earned and ill sneak out now and then from discovery piscine so we can try to turn in tmr evening!!!
-
-can we do it??
-of course we can
-OF COURSE WE CANNNNNNNNNNNN!!!!
-BORAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-
-HAHA, so much energy.
-I really wanted to get some points but intra it's not loading.
-I will work on this for now and try to login meanwhile
+5. Test everything
