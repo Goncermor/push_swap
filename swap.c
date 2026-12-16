@@ -27,37 +27,27 @@ static void	swap(t_stack *stack)
 	stack->first->next = node;
 }
 
-void	sa(t_stack *stack_a, bool bench, t_bench_count *bench_count)
+void	sa(t_state *st)
 {
-	swap(stack_a);
-	if (bench == true)
-	{
-		bench_count->sa++;
-		bench_count->total_ops++;
-	}
+	swap(st->sa);
+	if (st->bench == true)
+		st->sa++;
 	ft_putstr_fd("sa\n", 1);
 }
 
-void	sb(t_stack *stack_b, bool bench, t_bench_count *bench_count)
+void	sb(t_state *st)
 {
-	swap(stack_b);
-	if (bench == true)
-	{
-		bench_count->sb++;
-		bench_count->total_ops++;
-	}
+	swap(st->sb);
+	if (st->bench == true)
+		st->sb++;
 	ft_putstr_fd("sb\n", 1);
 }
 
-void	ss(t_stack *stack_a, t_stack *stack_b, bool bench,
-			t_bench_count *bench_count)
+void	ss(t_state *st)
 {
-	swap(stack_a);
-	swap(stack_b);
-	if (bench == true)
-	{
-		bench_count->ss++;
-		bench_count->total_ops++;
-	}
+	swap(st->sa);
+	swap(st->sb);
+	if (st->bench == true)
+		st->ss++;
 	ft_putstr_fd("ss\n", 1);
 }

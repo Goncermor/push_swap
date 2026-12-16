@@ -61,8 +61,10 @@ bool	process_values(int argc, char *argv[], t_stack *stack_a)
 	while (index < argc)
 	{
 		if (ft_isstrnumber(argv[index]) == true)
+		{
 			if (process_val(argv[index], stack_a) == false)
 				return (false);
+		}
 		else if (ft_strchcount(argv[index], ' ') > 0)
 		{
 			if (process_str(argv[index], stack_a) == false)

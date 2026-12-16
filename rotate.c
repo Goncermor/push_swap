@@ -32,7 +32,7 @@ static void	rotate(t_stack *stack)
 	start->next = NULL;
 }
 
-void	ra(t_stack *stack_a, bool bench, t_bench_count *bench_count)
+void	ra(t_state *st)
 {
 	rotate(stack_a);
 	if (bench == true)
@@ -43,7 +43,7 @@ void	ra(t_stack *stack_a, bool bench, t_bench_count *bench_count)
 	ft_putstr_fd("ra\n", 1);
 }
 
-void	rb(t_stack *stack_b, bool bench, t_bench_count *bench_count)
+void	rb(t_state *st)
 {
 	rotate(stack_b);
 	if (bench == true)
@@ -54,8 +54,7 @@ void	rb(t_stack *stack_b, bool bench, t_bench_count *bench_count)
 	ft_putstr_fd("rb\n", 1);
 }
 
-void	rr(t_stack *stack_a, t_stack *stack_b, bool bench,
-	t_bench_count *bench_count)
+void	rr(t_state *st)
 {
 	rotate(stack_a);
 	rotate(stack_b);

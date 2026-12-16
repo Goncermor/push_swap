@@ -34,27 +34,19 @@ static void	push(t_stack *stack_src, t_stack *stack_dst)
 	stack_dst->size++;
 }
 
-void	pa(t_stack *stack_b, t_stack *stack_a, bool bench,
-	t_bench_count *bench_count)
+void	pa(t_state *st)
 {
-	push(stack_b, stack_a);
-	if (bench == true)
-	{
-		bench_count->pa++;
-		bench_count->total_ops++;
-	}
+	push(st->sb, st->sa);
+	if (st->bench == true)
+		st->pa++;
 	ft_putstr_fd("pa\n", 1);
 }
 
-void	pb(t_stack *stack_a, t_stack *stack_b, bool bench,
-	t_bench_count *bench_count)
+void	pb(t_state *st)
 {
-	push(stack_a, stack_b);
-	if (bench == true)
-	{
-		bench_count->pb++;
-		bench_count->total_ops++;
-	}
+	push(st->sa, st->sb);
+	if (st->bench == true)
+		st->pb++;
 	ft_putstr_fd("pb\n", 1);
 }
 

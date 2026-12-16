@@ -38,8 +38,7 @@ static bool	is_sorted(t_stack *stack_a)
 }
 
 // WARN: Not checking if stack_a or stack_b are null or empty
-void	complex_bin_lsd_radix(t_stack *stack_a, t_stack *stack_b, bool bench,
-	t_bench_count	*bench_count)
+void	complex_bin_lsd_radix(t_state *st)
 {
 	unsigned char	curr_bit;
 	unsigned int	index;
