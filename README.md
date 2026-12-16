@@ -37,7 +37,7 @@ Algorithms implemented for each of the time complexities.
 <!-- LaTeX Equations -->
 ### $O(n^2)$
 
-- Insertion Sort
+- Selection Sort
 
 ### $O(n\sqrt{n})$
 
@@ -125,6 +125,13 @@ based on the several tests being run through the modes, here is the comparison.
 
 35 can be roughly drawn as the breaking point optimizing medium sort;
 90 can be roughly drawn as the breaking point optimizing complex sort;
+
+## choices of algorithms
+
+
+
+# task assignment within the group members
+
 
 # Resources
 
