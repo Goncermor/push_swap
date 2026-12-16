@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:07:27 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/16 14:32:00 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/16 20:45:29 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int	main(int argc, char *argv[])
 	return (0);
 }
 
-/* static void	print_stack(t_stack *stack)
+static void	print_stack(t_stack *stack)
 {
 t_node			*current;
 unsigned int	index;
@@ -58,7 +58,7 @@ unsigned int	index;
 		current = current->next;
 		index++;
 	}
-} */
+}
 
 static void	print_bench(t_mode mode, t_bench_count *bench_count, float disorder)
 {
@@ -119,4 +119,5 @@ static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
 		adaptive(s_a, s_b, &bench_count, bench);
 	if (bench == true)
 		print_bench(mode, &bench_count, disorder_rate);
+	print_stack(s_a);
 }

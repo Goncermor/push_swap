@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:01:20 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/16 20:29:07 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/16 20:50:27 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,8 @@ void	push_b_to_a(t_stack *a, t_stack *b, bool bench,
 	{
 		if (b->first == max_min(b, 1))
 			pa(b, a, bench, bench_count);
-		rb(b, bench, bench_count);
+		else
+			rb(b, bench, bench_count);
 	}
 }
 
@@ -53,6 +54,7 @@ void	restoring_a_sequence(t_bucket *bucket, t_stack *a, bool bench,
 		t_bench_count *bench_count)
 {
 	bucket->remaining -= bucket->sorted;
+	bucket->sorted = 0;
 	if (bucket->remaining == 0)
 		return ;
 	bucket->to_scan = a->size - bucket->remaining;
@@ -61,6 +63,7 @@ void	restoring_a_sequence(t_bucket *bucket, t_stack *a, bool bench,
 		ra(a, bench, bench_count);
 		bucket->to_scan--;
 	}
+	bucket->to_scan = bucket->remaining;
 }
 
 void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench,
@@ -68,9 +71,9 @@ void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench,
 {
 	t_bucket	bucket;
 
-	init_bucket(&bucket, a);
 	if (!a || !a->first || !a->first->next)
 		return ;
+	init_bucket(&bucket, a);
 	while (bucket.remaining > 0)
 	{
 		while (bucket.to_scan > 0)
