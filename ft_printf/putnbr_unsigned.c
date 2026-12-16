@@ -32,4 +32,3 @@ int	putnbr_unsigned(long int long_d, int fd)
 	count++;
 	return (count);
 }
-
