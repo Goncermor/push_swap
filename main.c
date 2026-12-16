@@ -28,10 +28,7 @@ int	main(int argc, char *argv[])
 	t_mode	mode;
 
 	if (argc < 2)
-	{
-		ft_putendl_fd("Error", 2);
-		return (1);
-	}
+		return (0);
 	stack_a = (struct s_stack){0};
 	stack_b = (struct s_stack){0};
 	bench = false;
