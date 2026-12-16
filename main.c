@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 11:07:27 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/16 20:45:29 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/16 20:52:21 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,8 +47,8 @@ int	main(int argc, char *argv[])
 
 static void	print_stack(t_stack *stack)
 {
-t_node			*current;
-unsigned int	index;
+	t_node			*current;
+	unsigned int	index;
 
 	index = 0;
 	current = stack->first;
