@@ -6,7 +6,7 @@
 /*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/15 15:32:02 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/15 15:32:02 by gcerto-m        ###   ########.fr        */
+/*   Updated: 2026/12/16 15:29:06 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include <stdbool.h>
 #include "libft/libft.h"
 
-static bool	process_arg(char *arg, t_stack *stack_a)
+static bool	process_val(char *arg, t_stack *stack_a)
 {
 	long	num;
 
@@ -30,38 +30,44 @@ static bool	process_arg(char *arg, t_stack *stack_a)
 	return (true);
 }
 
+static bool	process_str(char *str, t_stack *stack_a)
+{
+	unsigned int	split_index;
+	char			**split;
+
+	split_index = 0;
+	split = ft_split(str, ' ');
+	if (split == NULL)
+		return (false);
+	while (split[split_index] != NULL)
+	{
+		if (split[split_index][0] != ' ' &&
+				process_val(split[split_index], stack_a) == false)
+		{
+			ft_free_split(split);
+			return (false);
+		}
+		split_index++;
+	}
+	ft_free_split(split);
+	return (true);
+}
+
 bool	process_values(int argc, char *argv[], t_stack *stack_a)
 {
 	int		index;
-	int		split_index;
-	char	**split;
 
 	index = 1;
 	while (index < argc)
 	{
 		if (ft_strchcount(argv[index], ' ') > 0)
 		{
-			split_index = 0;
-			split = ft_split(argv[index], ' ');
-			if (split == NULL)
+			if (process_str(argv[index], stack_a) == false)
 				return (false);
-			while (split[split_index] != NULL)
-			{
-				if (split[split_index][0] != ' ' &&
-					process_arg(split[split_index], stack_a) == false)
-				{
-					ft_free_split(split);
-					return (false);
-				}
-				split_index++;
-			}
-			ft_free_split(split);
 		}
 		else if (ft_isstrnumber(argv[index]) == true)
-		{
-			if (process_arg(argv[index], stack_a) == false)
+			if (process_val(argv[index], stack_a) == false)
 				return (false);
-		}
 		index++;
 	}
 	return (true);
