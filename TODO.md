@@ -46,7 +46,11 @@ tmr is a good dayyyy!!!!!
 
 dear gcerto, lets get your -2 evaluation points earned and ill sneak out now and then from discovery piscine so we can try to turn in tmr evening!!!
 
-can we do it?? 
+can we do it??
 of course we can
 OF COURSE WE CANNNNNNNNNNNN!!!!
 BORAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+HAHA, so much energy.
+I really wanted to get some points but intra it's not loading.
+I will work on this for now and try to login meanwhile
