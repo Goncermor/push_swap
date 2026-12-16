@@ -31,6 +31,5 @@ void	complex_bin_lsd_radix(t_stack *stack_a, t_stack *stack_b, bool bench,
 			t_bench_count *bench_count);
 void	adaptive(t_stack *s_a, t_stack *s_b, t_bench_count *bench_count,
 			bool bench);
-t_node	*max_min(t_stack *a, int max_or_min);
 
 #endif
