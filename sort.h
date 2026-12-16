@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 12:29:37 by gcerto-m          #+#    #+#             */
-/*   Updated: 2026/12/15 21:53:47 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/16 20:18:42 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,15 +15,20 @@
 
 # include "stack.h"
 
+t_node	*max_min(t_stack *a, int max_or_min);
+
 void	simple_selection_sort(t_stack *stack_a, t_stack *stack_b, bool bench,
 			t_bench_count *bench_count);
 
-typedef struct s_counter
+typedef struct s_bucket
 {
 	int	remaining;
 	int	sorted;
 	int	to_scan;
-}		t_counter;
+	int	bucket_start;
+	int	bucket_end;
+	int	distance;
+}		t_bucket;
 
 void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench,
 			t_bench_count *bench_count);

@@ -6,14 +6,14 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 21:43:23 by halin             #+#    #+#             */
-/*   Updated: 2026/12/15 21:43:28 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/16 20:18:38 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "sort.h"
 #include "stack.h"
 
-static t_node	*max_min(t_stack *a, int max_or_min)
+t_node	*max_min(t_stack *a, int max_or_min)
 {
 	t_node	*max_min_node;
 	t_node	*iterating;
