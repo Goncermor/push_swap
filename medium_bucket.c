@@ -14,7 +14,7 @@
 #include "sort.h"
 #include "libft.h"
 
-t_node	*max_min(t_stack *a, int max_or_min)
+static t_node	*max_min(t_stack *a, int max_or_min)
 {
 	t_node	*max_min_node;
 	t_node	*iterating;
@@ -40,7 +40,7 @@ t_node	*max_min(t_stack *a, int max_or_min)
 	return (max_min_node);
 }
 
-int	count_distance(t_stack *a)
+static int	count_distance(t_stack *a)
 {
 	unsigned long	groups;
 	t_node			*max_node;
@@ -52,21 +52,19 @@ int	count_distance(t_stack *a)
 	groups = 1;
 	while (groups < a->size / groups)
 		groups++;
-	// get the interval
 	distance = (max_node->num - min_node->num) / groups;
 	return (distance);
 }
 
-
 void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench,
 	t_bench_count *bench_count)
 {
-	t_counter counter;
-	int		bucket_end;
-	int		bucket_start;
-	int		distance;
+	t_counter	counter;
+	int			bucket_end;
+	int			bucket_start;
+	int			distance;
 
-	ft_bzero(&counter, sizeof(t_counter));
+	counter = (struct s_counter){0};
 	if (!a || !a->first || !a->first->next)
 		return ;
 	bucket_end = max_min(a, 1)->num - 0;
@@ -84,7 +82,7 @@ void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench,
 				pb(a, b, bench, bench_count);
 				counter.sorted++;
 			}
-			else 
+			else
 				ra(a, bench, bench_count);
 			counter.to_scan--;
 		}
