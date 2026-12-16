@@ -15,9 +15,6 @@
 #include "sort.h"
 #include "libft/libft.h"
 #include "ft_printf/ft_printf.h"
-#include <stdlib.h>
-// WARN: Temporary
-#include <stdio.h>
 
 static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench);
 
@@ -87,16 +84,17 @@ static void	print_bench(t_mode mode, t_bench_count *bench_count, float disorder)
 		bench_count->rra, bench_count->rrb, bench_count->rrr);
 }
 
-void	adaptive(t_stack *s_a, t_stack *s_b, t_bench_count *bench_count, bool bench)
+void	adaptive(t_stack *s_a, t_stack *s_b,
+	t_bench_count *bench_count, bool bench)
 {
-	float disorder_rate;
+	float	disorder_rate;
 
 	disorder_rate = get_disorder(s_a);
 	if (s_a->size < 35)
 		simple_selection_sort(s_a, s_b, bench, bench_count);
 	if (s_a->size >= 90)
 		complex_bin_lsd_radix(s_a, s_b, bench, bench_count);
-	if (s_a->size >= 35 && s_a->size <90)
+	if (s_a->size >= 35 && s_a->size < 90)
 	{
 		if (disorder_rate < 0.2)
 			simple_selection_sort(s_a, s_b, bench, bench_count);
@@ -124,5 +122,4 @@ static void	push_swap(t_stack *s_a, t_stack *s_b, t_mode mode, bool bench)
 		adaptive(s_a, s_b, &bench_count, bench);
 	if (bench == true)
 		print_bench(mode, &bench_count, disorder_rate);
-/* 	print_stack(s_a); */
 }
