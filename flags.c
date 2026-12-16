@@ -33,8 +33,6 @@ static bool	process_flag(char *arg, t_mode *mode)
 		}
 		index++;
 	}
-	if (flag_keypair[index].flag == NULL)
-		*mode = MODE_NONE;
 	return (false);
 }
 
@@ -49,14 +47,13 @@ bool	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
 			|| ft_strchcount(argv[index], ' ') > 0)
 			return (true);
 		if (ft_strcmp(argv[index], "--bench") == 0 && *bench == false)
-		{
 			*bench = true;
-			return (true);
-		}
 		else if (*mode == MODE_NONE)
-			if (process_flag(argv[index], mode) == true)
-				return (true);
+			if (process_flag(argv[index], mode) == false)
+				return (false);
 		index++;
 	}
+	if (*mode == MODE_NONE)
+		*mode = MODE_ADAPTIVE;
 	return (true);
 }
