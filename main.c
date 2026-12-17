@@ -26,21 +26,21 @@ static unsigned long	total_ops(const t_state *const st)
 
 static void	print_bench(const t_state *const st, float disorder)
 {
-	ft_printf(2, "[bench] disorder: %f%%\n", disorder * 100);
-	ft_printf(2, "[bench] strategy: ");
+	ft_printf(STDERR, "[bench] disorder: %f%%\n", disorder * 100);
+	ft_printf(STDERR, "[bench] strategy: ");
 	if (st->strat == STRAT_SIMPLE)
-		ft_printf(2, "Simple / O(n²)\n");
+		ft_printf(STDERR, "Simple / O(n²)\n");
 	else if (st->strat == STRAT_MEDIUM)
-		ft_printf(2, "Medium / O(n√n)\n");
+		ft_printf(STDERR, "Medium / O(n√n)\n");
 	else if (st->strat == STRAT_COMPLEX)
-		ft_printf(2, "Complex / O(n log n)\n");
+		ft_printf(STDERR, "Complex / O(n log n)\n");
 	else if (st->strat == STRAT_ADAPTIVE)
-		ft_printf(2, "Adaptive\n");
-	ft_printf(2, "[bench] total_ops: %d\n", total_ops(st));
-	ft_printf(2, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
+		ft_printf(STDERR, "Adaptive\n");
+	ft_printf(STDERR, "[bench] total_ops: %d\n", total_ops(st));
+	ft_printf(STDERR, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
 		st->sa, st->sb, st->ss,
 		st->pa, st->pb);
-	ft_printf(2, "[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
+	ft_printf(STDERR, "[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
 		st->ra, st->rb, st->rr,
 		st->rra, st->rrb, st->rrr);
 }
