@@ -13,7 +13,7 @@
 #include "stack.h"
 #include "libft/libft.h"
 
-static void	rotate_reverse(t_stack *stack)
+static void	rotate_reverse(t_stack *const stack)
 {
 	t_node	*end;
 	t_node	*start;
@@ -32,37 +32,27 @@ static void	rotate_reverse(t_stack *stack)
 	end->next = NULL;
 }
 
-void	rra(t_stack *stack_a, bool bench, t_bench_count *bench_count)
+void	rra(t_state *const st)
 {
-	rotate_reverse(stack_a);
-	if (bench == true)
-	{
-		bench_count->rra++;
-		bench_count->total_ops++;
-	}
+	rotate_reverse(&st->stack_a);
+	if (st->bench == true)
+		st->rra++;
 	ft_putstr_fd("rra\n", 1);
 }
 
-void	rrb(t_stack *stack_b, bool bench, t_bench_count *bench_count)
+void	rrb(t_state *const st)
 {
-	rotate_reverse(stack_b);
-	if (bench == true)
-	{
-		bench_count->rrb++;
-		bench_count->total_ops++;
-	}
+	rotate_reverse(&st->stack_b);
+	if (st->bench == true)
+		st->rrb++;
 	ft_putstr_fd("rrb\n", 1);
 }
 
-void	rrr(t_stack *stack_a, t_stack *stack_b, bool bench,
-	t_bench_count *bench_count)
+void	rrr(t_state *const st)
 {
-	rotate_reverse(stack_a);
-	rotate_reverse(stack_b);
-	if (bench == true)
-	{
-		bench_count->rrr++;
-		bench_count->total_ops++;
-	}
+	rotate_reverse(&st->stack_a);
+	rotate_reverse(&st->stack_b);
+	if (st->bench == true)
+		st->rrr++;
 	ft_putstr_fd("rrr\n", 1);
 }

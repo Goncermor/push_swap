@@ -12,8 +12,9 @@
 
 #include "sort.h"
 #include "stack.h"
+#include <stddef.h>
 
-t_node	*max_min(t_stack *a, int max_or_min)
+t_node	*max_min(const t_stack *const a, int max_or_min)
 {
 	t_node	*max_min_node;
 	t_node	*iterating;
@@ -39,51 +40,52 @@ t_node	*max_min(t_stack *a, int max_or_min)
 	return (max_min_node);
 }
 
-static void	sort_three(t_stack *a, bool bench, t_bench_count *bench_count)
+static void	sort_three(t_state *const st)
 {
 	t_node	*x;
 	t_node	*y;
 	t_node	*z;
 
-	x = a->first;
-	y = a->first->next;
-	z = a->first->next->next;
+	x = st->stack_a.first;
+	y = st->stack_a.first->next;
+	z = st->stack_a.first->next->next;
 	while (x->num > y->num || y->num > z->num)
 	{
-		if (x->num > y->num && z != max_min(a, 1) && x != max_min(a, 1))
-			sa(a, bench, bench_count);
-		else if (z == max_min(a, 0))
-			rra(a, bench, bench_count);
-		else if (x == max_min(a, 1))
-			ra(a, bench, bench_count);
+		if (x->num > y->num
+			&& z != max_min(&st->stack_a, 1)
+			&& x != max_min(&st->stack_a, 1))
+			sa(st);
+		else if (z == max_min(&st->stack_a, 0))
+			rra(st);
+		else if (x == max_min(&st->stack_a, 1))
+			ra(st);
 		else if (y->num > z->num)
-			sa(a, bench, bench_count);
-		x = a->first;
-		y = a->first->next;
-		z = a->first->next->next;
+			sa(st);
+		x = st->stack_a.first;
+		y = st->stack_a.first->next;
+		z = st->stack_a.first->next->next;
 	}
 }
 
-void	simple_selection_sort(t_stack *a, t_stack *b, bool bench,
-		t_bench_count *bench_count)
+void	simple_selection_sort(t_state *const st)
 {
-	if (!a || !a->first)
+	if (!st->stack_a.first)
 		return ;
-	while (a->size > 3)
+	while (st->stack_a.size > 3)
 	{
-		while (a->first != max_min(a, 0))
-			ra(a, bench, bench_count);
-		pb(a, b, bench, bench_count);
+		while (st->stack_a.first != max_min(&st->stack_a, 0))
+			ra(st);
+		pb(st);
 	}
-	if (a->size == 3)
-		sort_three(a, bench, bench_count);
-	if (a->size == 2)
+	if (st->stack_a.size == 3)
+		sort_three(st);
+	if (st->stack_a.size == 2)
 	{
-		if (a->first->num > (a->first->next)->num)
-			sa(a, bench, bench_count);
+		if (st->stack_a.first->num > st->stack_a.first->next->num)
+			sa(st);
 		else
 			return ;
 	}
-	while (b->size > 0)
-		pa(b, a, bench, bench_count);
+	while (st->stack_b.size > 0)
+		pa(st);
 }

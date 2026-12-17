@@ -15,7 +15,7 @@
 
 // both ra and rb will use this function//
 
-static void	rotate(t_stack *stack)
+static void	rotate(t_stack *const stack)
 {
 	t_node	*end;
 	t_node	*start;
@@ -32,36 +32,27 @@ static void	rotate(t_stack *stack)
 	start->next = NULL;
 }
 
-void	ra(t_state *st)
+void	ra(t_state *const st)
 {
-	rotate(stack_a);
-	if (bench == true)
-	{
-		bench_count->ra++;
-		bench_count->total_ops++;
-	}
+	rotate(&st->stack_a);
+	if (st->bench == true)
+		st->ra++;
 	ft_putstr_fd("ra\n", 1);
 }
 
-void	rb(t_state *st)
+void	rb(t_state *const st)
 {
-	rotate(stack_b);
-	if (bench == true)
-	{
-		bench_count->rb++;
-		bench_count->total_ops++;
-	}
+	rotate(&st->stack_b);
+	if (st->bench == true)
+		st->rb++;
 	ft_putstr_fd("rb\n", 1);
 }
 
-void	rr(t_state *st)
+void	rr(t_state *const st)
 {
-	rotate(stack_a);
-	rotate(stack_b);
-	if (bench == true)
-	{
-		bench_count->rr++;
-		bench_count->total_ops++;
-	}
+	rotate(&st->stack_a);
+	rotate(&st->stack_b);
+	if (st->bench == true)
+		st->rr++;
 	ft_putstr_fd("rr\n", 1);
 }

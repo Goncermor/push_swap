@@ -14,7 +14,7 @@
 #include "sort.h"
 #include "stack.h"
 
-void	count_distance(t_bucket *bucket, t_stack *a)
+static void	count_distance(t_bucket *const bucket, const t_stack *const a)
 {
 	unsigned long	groups;
 	t_node			*max_node;
@@ -28,7 +28,7 @@ void	count_distance(t_bucket *bucket, t_stack *a)
 	bucket->distance = (max_node->num - min_node->num) / groups;
 }
 
-void	init_bucket(t_bucket *bucket, t_stack *a)
+static void	init_bucket(t_bucket *const bucket, const t_stack *const a)
 {
 	ft_bzero(bucket, sizeof(t_bucket));
 	bucket->bucket_end = max_min(a, 1)->num;
@@ -38,58 +38,55 @@ void	init_bucket(t_bucket *bucket, t_stack *a)
 	bucket->to_scan = a->size;
 }
 
-void	push_b_to_a(t_stack *a, t_stack *b, bool bench,
-		t_bench_count *bench_count)
+static void	push_b_to_a(t_state *const st)
 {
-	while (b->size > 0)
+	while (st->stack_b.size > 0)
 	{
-		if (b->first == max_min(b, 1))
-			pa(b, a, bench, bench_count);
+		if (st->stack_b.first == max_min(&st->stack_b, 1))
+			pa(st);
 		else
-			rb(b, bench, bench_count);
+			rb(st);
 	}
 }
 
-void	restoring_a_sequence(t_bucket *bucket, t_stack *a, bool bench,
-		t_bench_count *bench_count)
+static void	restoring_a_sequence(t_bucket *const bucket, t_state *const st)
 {
 	bucket->remaining -= bucket->sorted;
 	bucket->sorted = 0;
 	if (bucket->remaining == 0)
 		return ;
-	bucket->to_scan = a->size - bucket->remaining;
+	bucket->to_scan = st->stack_a.size - bucket->remaining;
 	while (bucket->to_scan > 0)
 	{
-		ra(a, bench, bench_count);
+		ra(st);
 		bucket->to_scan--;
 	}
 	bucket->to_scan = bucket->remaining;
 }
 
-void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench,
-		t_bench_count *bench_count)
+void	medium_algo_bucket(t_state *const st)
 {
 	t_bucket	bucket;
 
-	if (!a || !a->first || !a->first->next)
+	if (!st->stack_a.first || !st->stack_a.first->next)
 		return ;
-	init_bucket(&bucket, a);
+	init_bucket(&bucket, &st->stack_a);
 	while (bucket.remaining > 0)
 	{
 		while (bucket.to_scan > 0)
 		{
-			if (a->first->num <= bucket.bucket_end
-				&& a->first->num >= bucket.bucket_start)
+			if (st->stack_a.first->num <= bucket.bucket_end
+				&& st->stack_a.first->num >= bucket.bucket_start)
 			{
-				pb(a, b, bench, bench_count);
+				pb(st);
 				bucket.sorted++;
 			}
 			else
-				ra(a, bench, bench_count);
+				ra(st);
 			bucket.to_scan--;
 		}
-		push_b_to_a(a, b, bench, bench_count);
-		restoring_a_sequence(&bucket, a, bench, bench_count);
+		push_b_to_a(st);
+		restoring_a_sequence(&bucket, st);
 		bucket.bucket_end = bucket.bucket_start;
 		bucket.bucket_start -= bucket.distance;
 	}

@@ -13,7 +13,7 @@
 #ifndef ARGS_H
 # define ARGS_H
 
-# include "main.h"
+# include "types.h"
 
 /// @brief
 /// @param argc
@@ -21,7 +21,7 @@
 /// @param stack_a
 /// @param mode
 /// @return
-bool	process_flags(int argc, char *argv[], t_state *st);
+bool	process_flags(int argc, char *argv[], t_state *const st);
 
 /// @brief
 /// @param argc
@@ -29,6 +29,6 @@ bool	process_flags(int argc, char *argv[], t_state *st);
 /// @param stack_a
 /// @param mode
 /// @return
-bool	process_values(int argc, char *argv[], t_state *st);
+bool	process_values(int argc, char *argv[], t_state *const st);
 
 #endif

@@ -12,7 +12,7 @@
 
 #include "stack.h"
 
-float	get_disorder(t_stack *a)
+float	get_disorder(const t_stack *const a)
 {
 	int		mistakes;
 	int		total_pairs;
@@ -38,13 +38,3 @@ float	get_disorder(t_stack *a)
 	}
 	return ((float)mistakes / total_pairs);
 }
-/*
-int	main(int argc, char **argv)
-{
-	t_stack *a;
-	float disorder_rate;
-	a = malloc(sizeof(t_stack));
-	a = initiate_stack(argv, argc, 1);
-	disorder_rate = get_disorder(a);
-	printf("%f", disorder_rate);
-} */

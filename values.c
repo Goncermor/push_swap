@@ -15,7 +15,7 @@
 #include <stdbool.h>
 #include "libft/libft.h"
 
-static bool	process_val(char *arg, t_stack *stack_a)
+static bool	process_val(char *arg, t_stack *const stack_a)
 {
 	long	num;
 
@@ -30,7 +30,7 @@ static bool	process_val(char *arg, t_stack *stack_a)
 	return (true);
 }
 
-static bool	process_str(char *str, t_stack *stack_a)
+static bool	process_str(char *str, t_stack *const stack_a)
 {
 	unsigned int	split_index;
 	char			**split;
@@ -53,7 +53,7 @@ static bool	process_str(char *str, t_stack *stack_a)
 	return (true);
 }
 
-bool	process_values(int argc, char *argv[], t_stack *stack_a)
+bool	process_values(int argc, char *argv[], t_stack *const stack_a)
 {
 	int		index;
 

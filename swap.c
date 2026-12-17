@@ -15,7 +15,7 @@
 
 // TODO: Find a less confusing way of swapping two nodes.
 
-static void	swap(t_stack *stack)
+static void	swap(t_stack *const stack)
 {
 	t_node	*node;
 
@@ -27,26 +27,26 @@ static void	swap(t_stack *stack)
 	stack->first->next = node;
 }
 
-void	sa(t_state *st)
+void	sa(t_state *const st)
 {
-	swap(st->sa);
+	swap(&st->stack_a);
 	if (st->bench == true)
 		st->sa++;
 	ft_putstr_fd("sa\n", 1);
 }
 
-void	sb(t_state *st)
+void	sb(t_state *const st)
 {
-	swap(st->sb);
+	swap(&st->stack_b);
 	if (st->bench == true)
 		st->sb++;
 	ft_putstr_fd("sb\n", 1);
 }
 
-void	ss(t_state *st)
+void	ss(t_state *const st)
 {
-	swap(st->sa);
-	swap(st->sb);
+	swap(&st->stack_a);
+	swap(&st->stack_b);
 	if (st->bench == true)
 		st->ss++;
 	ft_putstr_fd("ss\n", 1);
