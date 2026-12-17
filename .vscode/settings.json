@@ -1,9 +1,0 @@
-{
-    "explorer.fileNesting.patterns": {
-		"stack.h": "swap.c, push.c, rotate.c, rotate_reverse.c, disorder.c",
-		"args.h": "flags.c, values.c",
-		"sort.h": "medium_bucket.c, adaptive.c, simple_selection.c, complex_bin_lsd_radix.c",
-	},
-    "explorer.fileNesting.enabled": true,
-    "explorer.sortOrder": "type"
-}
