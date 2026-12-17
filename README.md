@@ -30,28 +30,6 @@ The allowed operations are:
 
 An operation is printed for every valid move. Invalid arguments produce an error.
 
-## Chosen Algorithms.
-
-Algorithms implemented for each of the time complexities.
-
-<!-- LaTeX Equations -->
-### $O(n^2)$
-
- Selection Sort
-* the choice of selection sort is to be able to adapt to the smaller set of numbers better. and the operation complexity within the framework of 11 operations in this project is less than, for example, insertion, which requires more fragmented rotation and two-direction push.
-
-* to sort the small set better, a small set of 3 numbers with 12 permutations are considered outside of the main architecture of selection sort.
-
-### $O(n\sqrt{n})$
-
-Bucket Sort 
-
-*bucket sort is able to devide numbers into different sets for sorting, increasing the efficiency by ranging pre-groups similar values together, minimizing the distance between elements when pushing them back in sorted order to Stack A.
-
-### $O(n\log{n})$
-
-Binary LSD Radix - Chosen because of it's performing on the binary, which allows the larger batch of numbers being able to handled more efficently. Plus, radix also avoids rotation moves compared to the other algorithm.
-
 # Instructions
 
 ## Available Commands
@@ -133,6 +111,28 @@ The program must not print any operation if the stack is already sorted or if th
 
 # Technical choice
 
+## Chosen Algorithms
+
+Algorithms implemented for each of the time complexities.
+
+<!-- LaTeX Equations -->
+### $O(n^2)$
+
+ Selection Sort
+* the choice of selection sort is to be able to adapt to the smaller set of numbers better. and the operation complexity within the framework of 11 operations in this project is less than, for example, insertion, which requires more fragmented rotation and two-direction push.
+
+* to sort the small set better, a small set of 3 numbers with 12 permutations are considered outside of the main architecture of selection sort.
+
+### $O(n\sqrt{n})$
+
+Bucket Sort 
+
+*bucket sort is able to devide numbers into different sets for sorting, increasing the efficiency by ranging pre-groups similar values together, minimizing the distance between elements when pushing them back in sorted order to Stack A.
+
+### $O(n\log{n})$
+
+Binary LSD Radix - Chosen because of it's performing on the binary, which allows the larger batch of numbers being able to handled more efficently. Plus, radix also avoids rotation moves compared to the other algorithm.
+
 ## choice of size threshold for adaptive mode
 
 based on the several tests being run through the modes, here is the comparison.
@@ -145,21 +145,6 @@ based on the several tests being run through the modes, here is the comparison.
 
 35 can be roughly drawn as the breaking point optimizing medium sort;
 90 can be roughly drawn as the breaking point optimizing complex sort;
-
-
-# Resources
-
-- Visual Studio Code
-- Deepseek
--
-
-## AI Usage
-
-- README.md creation and organiztion.
-- Research about the algorithms.
-- Bug search.
-- Code refactoring suggestions.
-
 
 # Task Asignment
 
@@ -179,3 +164,20 @@ based on the several tests being run through the modes, here is the comparison.
 | Libft Origin | both (mixed functions) |
 | Printf Origin | halin |
 | Makefile | both |
+
+
+
+# Resources
+
+- Visual Studio Code
+- Deepseek
+-
+
+## AI Usage
+
+- README.md creation and organiztion.
+- Research about the algorithms.
+- Bug search.
+- Code refactoring suggestions.
+
+

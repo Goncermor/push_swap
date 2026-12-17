@@ -1,14 +1,7 @@
 Warning!!! - Remove this file before flight
 
-<<<<<<< HEAD
-=======
 Tasks:
 
-3. flag repetition somehow started working.
-5. bench mode not output moves
-
-
->>>>>>> 41d4115a792cf811805ffc73f5c240fe126bfd80
 Detected errors:
 ./push_swap --simple 3 -9 "   2   1 " - program freezes (only happens in simple)
 
