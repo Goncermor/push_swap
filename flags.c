@@ -17,10 +17,11 @@
 
 static bool	process_flag(char *arg, t_state *const st)
 {
-	unsigned int			index;
-	const t_flag_strat_pair	flag_keypair[5] = {
-	{"--simple", STRAT_SIMPLE}, {"--medium", STRAT_MEDIUM},
-	{"--complex", STRAT_COMPLEX}, {"--adaptive", STRAT_ADAPTIVE}, {NULL, 0}
+	unsigned int				index;
+	const t_flag_strategy_pair	flag_keypair[5] = {
+	{"--simple", STRATEGY_SIMPLE}, {"--medium", STRATEGY_MEDIUM},
+	{"--complex", STRATEGY_COMPLEX}, {"--adaptive", STRATEGY_ADAPTIVE},
+	{NULL, 0}
 	};
 
 	index = 0;
@@ -28,7 +29,7 @@ static bool	process_flag(char *arg, t_state *const st)
 	{
 		if (ft_strcmp(arg, flag_keypair[index].flag) == 0)
 		{
-			st->strat = flag_keypair[index].strat;
+			st->strategy = flag_keypair[index].strategy;
 			return (true);
 		}
 		index++;
@@ -46,13 +47,13 @@ bool	process_flags(int argc, char *argv[], t_state *const st)
 		if (ft_isstrnumber(argv[index]) == true
 			|| ft_strchcount(argv[index], ' ') > 0)
 		{
-			if (st->strat == STRAT_NONE)
-				st->strat = STRAT_ADAPTIVE;
+			if (st->strategy == STRATEGY_NONE)
+				st->strategy = STRATEGY_ADAPTIVE;
 			return (true);
 		}
 		if (ft_strcmp(argv[index], "--bench") == 0 && st->bench == false)
 			st->bench = true;
-		else if (st->strat == STRAT_NONE)
+		else if (st->strategy == STRATEGY_NONE)
 			if (process_flag(argv[index], st) == false)
 				return (false);
 		index++;
