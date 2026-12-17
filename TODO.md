@@ -1,16 +1,7 @@
 Warning!!! - Remove this file before flight
 
-Tasks:
-
-1. Check work distribution.
-3. flag repetition somehow started working.
-4. Function documentation, so we dont get lost in eval
-5. bench mode not output moves
-
-
 Detected errors:
 ./push_swap --simple 3 -9 "   2   1 " - program freezes (only happens in simple)
-
 
 ----------------------------------danger----------------------
 size reference:
@@ -36,7 +27,3 @@ based on the several tests being run through the modes, here is the comparison.
 1. < 35, simple mode
 2. 35-90 medium mode
 3. > 90 complex
-
-3. Explian chosen algorithms
-
-5. Test everything
