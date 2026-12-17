@@ -46,11 +46,11 @@ Algorithms implemented for each of the time complexities.
 
 Bucket Sort 
 
-*bucket sort is able to devide numbers into different sets for sorting, increasing the efficiency that 
+*bucket sort is able to devide numbers into different sets for sorting, increasing the efficiency by ranging pre-groups similar values together, minimizing the distance between elements when pushing them back in sorted order to Stack A.
 
 ### $O(n\log{n})$
 
-- Binary LSD Radix - Chosen because of it's
+Binary LSD Radix - Chosen because of it's performing on the binary, which allows the larger batch of numbers being able to handled more efficently. Plus, radix also avoids rotation moves compared to the other algorithm.
 
 # Instructions
 
