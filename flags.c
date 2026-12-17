@@ -53,9 +53,8 @@ bool	process_flags(int argc, char *argv[], t_state *const st)
 		}
 		if (ft_strcmp(argv[index], "--bench") == 0 && st->bench == false)
 			st->bench = true;
-		else if (st->strategy == STRATEGY_NONE)
-			if (process_flag(argv[index], st) == false)
-				return (false);
+		else if (process_flag(argv[index], st) == false)
+			return (false);
 		index++;
 	}
 	return (true);
