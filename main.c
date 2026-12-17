@@ -24,18 +24,31 @@ static unsigned long	total_ops(const t_state *const st)
 		+ st->rra + st->rrb + st->rrr);
 }
 
+static void	print_strategy(t_strategy strategy, t_complexity complexity)
+{
+	if (strategy == STRATEGY_SIMPLE)
+		ft_printf(STDERR, "Simple");
+	else if (strategy == STRATEGY_MEDIUM)
+		ft_printf(STDERR, "Medium");
+	else if (strategy == STRATEGY_COMPLEX)
+		ft_printf(STDERR, "Complex");
+	else if (strategy == STRATEGY_ADAPTIVE)
+		ft_printf(STDERR, "Adaptive");
+	ft_putstr_fd(" / ", STDERR);
+	if (complexity == COMPLEXITY_N_SQUARED)
+		ft_putstr_fd("O(n²)", STDERR);
+	else if (complexity == COMPLEXITY_N_SQRT_N)
+		ft_putstr_fd("O(n√n)", STDERR);
+	else if (complexity == COMPLEXITY_N_LOG_N)
+		ft_putstr_fd("O(n log n)", STDERR);
+	ft_putchar_fd('\n', STDERR);
+}
+
 static void	print_bench(const t_state *const st, float disorder)
 {
 	ft_printf(STDERR, "[bench] disorder: %f%%\n", disorder * 100);
 	ft_printf(STDERR, "[bench] strategy: ");
-	if (st->strat == STRAT_SIMPLE)
-		ft_printf(STDERR, "Simple / O(n²)\n");
-	else if (st->strat == STRAT_MEDIUM)
-		ft_printf(STDERR, "Medium / O(n√n)\n");
-	else if (st->strat == STRAT_COMPLEX)
-		ft_printf(STDERR, "Complex / O(n log n)\n");
-	else if (st->strat == STRAT_ADAPTIVE)
-		ft_printf(STDERR, "Adaptive\n");
+	print_strategy(st->strategy, st->cmplx);
 	ft_printf(STDERR, "[bench] total_ops: %d\n", total_ops(st));
 	ft_printf(STDERR, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
 		st->sa, st->sb, st->ss,
@@ -50,13 +63,13 @@ static void	push_swap(t_state *const st)
 	float			disorder;
 
 	disorder = get_disorder(&st->stack_a);
-	if (st->strat == STRAT_SIMPLE)
+	if (st->strategy == STRATEGY_SIMPLE)
 		simple_selection_sort(st);
-	else if (st->strat == STRAT_MEDIUM)
+	else if (st->strategy == STRATEGY_MEDIUM)
 		medium_algo_bucket(st);
-	else if (st->strat == STRAT_COMPLEX)
+	else if (st->strategy == STRATEGY_COMPLEX)
 		complex_bin_lsd_radix(st);
-	else if (st->strat == STRAT_ADAPTIVE)
+	else if (st->strategy == STRATEGY_ADAPTIVE)
 		adaptive(st);
 	if (st->bench == true)
 		print_bench(st, disorder);

@@ -41,6 +41,7 @@ void	complex_bin_lsd_radix(t_state *const st)
 	unsigned int	index;
 	unsigned int	temp_size;
 
+	st->cmplx = COMPLEXITY_N_LOG_N;
 	curr_bit = 0;
 	while (curr_bit != sizeof(int) * 8 && is_sorted(&st->stack_a) == false)
 	{

@@ -68,6 +68,7 @@ void	medium_algo_bucket(t_state *const st)
 {
 	t_bucket	bucket;
 
+	st->cmplx = COMPLEXITY_N_SQRT_N;
 	if (!st->stack_a.first || !st->stack_a.first->next)
 		return ;
 	init_bucket(&bucket, &st->stack_a);

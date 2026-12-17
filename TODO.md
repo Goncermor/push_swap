@@ -8,6 +8,10 @@ Tasks:
 5. bench mode not output moves
 
 
+Detected errors:
+./push_swap --simple 3 -9 "   2   1 " - program freezes (only happens in simple)
+
+
 ----------------------------------danger----------------------
 size reference:
 20 numbers:

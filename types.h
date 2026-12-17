@@ -64,29 +64,29 @@ typedef enum e_complexity
 /// stacks strategies and complexities.
 typedef struct s_state
 {
-	t_stack				stack_a;
-	t_stack				stack_b;
-	bool				bench;
-	t_strategy			strat;
-	t_complexity		cmplx;
-	unsigned long		sa;
-	unsigned long		sb;
-	unsigned long		ss;
-	unsigned long		pa;
-	unsigned long		pb;
-	unsigned long		ra;
-	unsigned long		rb;
-	unsigned long		rr;
-	unsigned long		rra;
-	unsigned long		rrb;
-	unsigned long		rrr;
+	t_stack			stack_a;
+	t_stack			stack_b;
+	bool			bench;
+	t_strategy		strategy;
+	t_complexity	cmplx;
+	unsigned long	sa;
+	unsigned long	sb;
+	unsigned long	ss;
+	unsigned long	pa;
+	unsigned long	pb;
+	unsigned long	ra;
+	unsigned long	rb;
+	unsigned long	rr;
+	unsigned long	rra;
+	unsigned long	rrb;
+	unsigned long	rrr;
 }	t_state;
 
-typedef struct s_flag_strat_pair
+typedef struct s_flag_strategy_pair
 {
 	char		*flag;
-	t_strategy	strat;
-}	t_flag_strat_pair;
+	t_strategy	strategy;
+}	t_flag_strategy_pair;
 
 typedef struct s_bucket
 {

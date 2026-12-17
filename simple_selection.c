@@ -69,6 +69,7 @@ static void	sort_three(t_state *const st)
 
 void	simple_selection_sort(t_state *const st)
 {
+	st->cmplx = COMPLEXITY_N_SQUARED;
 	if (!st->stack_a.first)
 		return ;
 	while (st->stack_a.size > 3)
