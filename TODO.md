@@ -2,9 +2,7 @@ Warning!!! - Remove this file before flight
 
 Tasks:
 
-1. Check work distribution.
 3. flag repetition somehow started working.
-4. Function documentation, so we dont get lost in eval
 5. bench mode not output moves
 
 
