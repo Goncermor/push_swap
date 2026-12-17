@@ -37,15 +37,20 @@ Algorithms implemented for each of the time complexities.
 <!-- LaTeX Equations -->
 ### $O(n^2)$
 
-- Selection Sort -
+ Selection Sort
+* the choice of selection sort is to be able to adapt to the smaller set of numbers better. and the operation complexity within the framework of 11 operations in this project is less than, for example, insertion, which requires more fragmented rotation and two-direction push.
+
+* to sort the small set better, a small set of 3 numbers with 12 permutations are considered outside of the main architecture of selection sort.
 
 ### $O(n\sqrt{n})$
 
-- Bucket Sort -
+Bucket Sort 
+
+*bucket sort is able to devide numbers into different sets for sorting, increasing the efficiency by ranging pre-groups similar values together, minimizing the distance between elements when pushing them back in sorted order to Stack A.
 
 ### $O(n\log{n})$
 
-- Binary LSD Radix - Chosen because of it's
+Binary LSD Radix - Chosen because of it's performing on the binary, which allows the larger batch of numbers being able to handled more efficently. Plus, radix also avoids rotation moves compared to the other algorithm.
 
 # Instructions
 
@@ -140,9 +145,6 @@ based on the several tests being run through the modes, here is the comparison.
 
 35 can be roughly drawn as the breaking point optimizing medium sort;
 90 can be roughly drawn as the breaking point optimizing complex sort;
-
-
-# task assignment within the group members
 
 
 # Resources
