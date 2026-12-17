@@ -6,7 +6,7 @@
 /*   By: halin <halin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 21:43:23 by halin             #+#    #+#             */
-/*   Updated: 2026/12/16 20:18:38 by halin            ###   ########.fr       */
+/*   Updated: 2026/12/17 19:35:17 by halin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,28 +42,28 @@ t_node	*max_min(const t_stack *const a, int max_or_min)
 
 static void	sort_three(t_state *const st)
 {
-	t_node	*x;
-	t_node	*y;
-	t_node	*z;
+	int	x;
+	int	y;
+	int	z;
 
-	x = st->stack_a.first;
-	y = st->stack_a.first->next;
-	z = st->stack_a.first->next->next;
-	while (x->num > y->num || y->num > z->num)
+	x = st->stack_a.first->num;
+	y = st->stack_a.first->next->num;
+	z = st->stack_a.first->next->next->num;
+	if (x < y && y > z && x < z)
 	{
-		if (x->num > y->num
-			&& z != max_min(&st->stack_a, 1)
-			&& x != max_min(&st->stack_a, 1))
-			sa(st);
-		else if (z == max_min(&st->stack_a, 0))
-			rra(st);
-		else if (x == max_min(&st->stack_a, 1))
-			ra(st);
-		else if (y->num > z->num)
-			sa(st);
-		x = st->stack_a.first;
-		y = st->stack_a.first->next;
-		z = st->stack_a.first->next->next;
+		sa(st);
+		ra(st);
+	}
+	else if (x < y && y > z)
+		rra(st);
+	else if (x > y && x < z && y < z)
+		sa(st);
+	else if (x > y && y < z)
+		ra(st);
+	else if (x > y && y > z && x > z)
+	{
+		ra(st);
+		sa(st);
 	}
 }
 
