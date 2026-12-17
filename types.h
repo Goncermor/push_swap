@@ -44,19 +44,20 @@ typedef struct s_stack
 /// @brief Enum of Available strategies.
 typedef enum e_strategy
 {
-	STRAT_NONE = 0,
-	STRAT_SIMPLE = 1,
-	STRAT_MEDIUM = 2,
-	STRAT_COMPLEX = 3,
-	STRAT_ADAPTIVE = 4,
+	STRATEGY_NONE = 0,
+	STRATEGY_SIMPLE = 1,
+	STRATEGY_MEDIUM = 2,
+	STRATEGY_COMPLEX = 3,
+	STRATEGY_ADAPTIVE = 4,
 }	t_strategy;
 
 /// @brief Enum of Available time complexities
 typedef enum e_complexity
 {
-	CMPLX_N_SQUARED = 0,
-	CMPLX_N_SQRT_N = 1,
-	CMPLX_N_LOG_N = 2
+	COMPLEXITY_NONE = 0,
+	COMPLEXITY_N_SQUARED = 1,
+	COMPLEXITY_N_SQRT_N = 2,
+	COMPLEXITY_N_LOG_N = 3
 }	t_complexity;
 
 /// @brief Struct that keeps the whole status of the program such as analitics
