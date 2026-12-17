@@ -9,18 +9,18 @@ OBJECT = $(SOURCE:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJECT)
-	ar rcs $(NAME) $(OBJECT)
+	@ar rcs $(NAME) $(OBJECT)
 
 $(OBJECT): ft_printf.h
 
 %.o: %.c
 	$(CC) -c $< -o $@
 
-clean: 
-	rm -f $(OBJECT)
+clean:
+	@rm -v -f $(OBJECT)
 
 fclean: clean
-	rm -f $(NAME)
+	@rm -v -f $(NAME)
 
 re: fclean all
 

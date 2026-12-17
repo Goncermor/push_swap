@@ -2,7 +2,7 @@ NAME = push_swap
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -I. -Ilibft -Ift_printf
-RM = rm -f
+RM = rm -v -f
 MAKE = make
 SRCS = main.c flags.c values.c stack.c \
 	   push.c swap.c rotate.c rotate_reverse.c \
@@ -30,27 +30,27 @@ $(NAME): $(OBJS) $(LIBS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 norm: $(SRCS)
-	norminette
+	@norminette
 
 leaks: $(NAME)
-	$(VALGRIND) $(VG_FLAGS) ./${NAME} --simple $(NUMBERS)
-	$(VALGRIND) $(VG_FLAGS) ./${NAME} --medium $(NUMBERS)
-	$(VALGRIND) $(VG_FLAGS) ./${NAME} --complex $(NUMBERS)
+	@$(VALGRIND) $(VG_FLAGS) ./${NAME} --simple $(NUMBERS)
+	@$(VALGRIND) $(VG_FLAGS) ./${NAME} --medium $(NUMBERS)
+	@$(VALGRIND) $(VG_FLAGS) ./${NAME} --complex $(NUMBERS)
 
 $(LIBFT):
-	$(MAKE) -C libft/ all
+	@$(MAKE) -C libft/ all
 $(PRINTF):
-	$(MAKE) -C ft_printf/ all
+	@$(MAKE) -C ft_printf/ all
 
 clean:
-	${RM} *.o
-	$(MAKE) -C libft/ clean
-	$(MAKE) -C ft_printf/ clean
+	@${RM} *.o
+	@$(MAKE) -C libft/ clean
+	@$(MAKE) -C ft_printf/ clean
 
 fclean: clean
-	${RM} ${NAME}
-	$(MAKE) -C libft/ fclean
-	$(MAKE) -C ft_printf/ fclean
+	@${RM} ${NAME}
+	@$(MAKE) -C libft/ fclean
+	@$(MAKE) -C ft_printf/ fclean
 
 re: fclean all
 
@@ -59,4 +59,4 @@ test: norm leaks
 	./$(NAME) --medium $(NUMBERS) | ./$(CHECKER) $(NUMBERS)
 	./$(NAME) --complex $(NUMBERS) | ./$(CHECKER) $(NUMBERS)
 
-.PHONY: all norm clean fclean re
+.PHONY: all norm leaks clean fclean re test
