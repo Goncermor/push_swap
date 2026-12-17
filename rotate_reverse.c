@@ -37,7 +37,7 @@ void	rra(t_state *const st)
 	rotate_reverse(&st->stack_a);
 	if (st->bench == true)
 		st->rra++;
-	ft_putstr_fd("rra\n", 1);
+	ft_putstr_fd("rra\n", STDOUT);
 }
 
 void	rrb(t_state *const st)
@@ -45,7 +45,7 @@ void	rrb(t_state *const st)
 	rotate_reverse(&st->stack_b);
 	if (st->bench == true)
 		st->rrb++;
-	ft_putstr_fd("rrb\n", 1);
+	ft_putstr_fd("rrb\n", STDOUT);
 }
 
 void	rrr(t_state *const st)
@@ -54,5 +54,5 @@ void	rrr(t_state *const st)
 	rotate_reverse(&st->stack_b);
 	if (st->bench == true)
 		st->rrr++;
-	ft_putstr_fd("rrr\n", 1);
+	ft_putstr_fd("rrr\n", STDOUT);
 }

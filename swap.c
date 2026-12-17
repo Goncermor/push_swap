@@ -32,7 +32,7 @@ void	sa(t_state *const st)
 	swap(&st->stack_a);
 	if (st->bench == true)
 		st->sa++;
-	ft_putstr_fd("sa\n", 1);
+	ft_putstr_fd("sa\n", STDOUT);
 }
 
 void	sb(t_state *const st)
@@ -40,7 +40,7 @@ void	sb(t_state *const st)
 	swap(&st->stack_b);
 	if (st->bench == true)
 		st->sb++;
-	ft_putstr_fd("sb\n", 1);
+	ft_putstr_fd("sb\n", STDOUT);
 }
 
 void	ss(t_state *const st)
@@ -49,5 +49,5 @@ void	ss(t_state *const st)
 	swap(&st->stack_b);
 	if (st->bench == true)
 		st->ss++;
-	ft_putstr_fd("ss\n", 1);
+	ft_putstr_fd("ss\n", STDOUT);
 }

@@ -39,7 +39,7 @@ void	pa(t_state *const st)
 	push(&st->stack_b, &st->stack_a);
 	if (st->bench == true)
 		st->pa++;
-	ft_putstr_fd("pa\n", 1);
+	ft_putstr_fd("pa\n", STDOUT);
 }
 
 void	pb(t_state *const st)
@@ -47,5 +47,5 @@ void	pb(t_state *const st)
 	push(&st->stack_a, &st->stack_b);
 	if (st->bench == true)
 		st->pb++;
-	ft_putstr_fd("pb\n", 1);
+	ft_putstr_fd("pb\n", STDOUT);
 }

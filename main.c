@@ -16,23 +16,6 @@
 #include "libft/libft.h"
 #include "ft_printf/ft_printf.h"
 
-/*
-static void	print_stack(const t_stack *const stack)
-{
-	t_node			*current;
-	unsigned int	index;
-
-	index = 0;
-	current = stack->first;
-	while (current != NULL)
-	{
-		ft_printf(1, "Node %d: %d\n", index, current->num);
-		current = current->next;
-		index++;
-	}
-}
-*/
-
 static unsigned long	total_ops(const t_state *const st)
 {
 	return (st->pa + st->pb
@@ -86,12 +69,12 @@ int	main(int argc, char *argv[])
 	t_state	st;
 
 	if (argc < 2)
-		return (0);
+		return (EXIT_SUCCESS);
 	st = (t_state){0};
 	if (process_flags(argc, argv, &st) == false
 		|| process_values(argc, argv, &st) == false)
 	{
-		ft_putstr_fd("Error", STDERR);
+		ft_putstr_fd("Error\n", STDERR);
 		return (EXIT_FAILURE);
 	}
 	push_swap(&st);

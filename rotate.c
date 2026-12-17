@@ -37,7 +37,7 @@ void	ra(t_state *const st)
 	rotate(&st->stack_a);
 	if (st->bench == true)
 		st->ra++;
-	ft_putstr_fd("ra\n", 1);
+	ft_putstr_fd("ra\n", STDOUT);
 }
 
 void	rb(t_state *const st)
@@ -45,7 +45,7 @@ void	rb(t_state *const st)
 	rotate(&st->stack_b);
 	if (st->bench == true)
 		st->rb++;
-	ft_putstr_fd("rb\n", 1);
+	ft_putstr_fd("rb\n", STDOUT);
 }
 
 void	rr(t_state *const st)
@@ -54,5 +54,5 @@ void	rr(t_state *const st)
 	rotate(&st->stack_b);
 	if (st->bench == true)
 		st->rr++;
-	ft_putstr_fd("rr\n", 1);
+	ft_putstr_fd("rr\n", STDOUT);
 }

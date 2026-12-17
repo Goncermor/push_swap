@@ -15,20 +15,7 @@
 
 # include "types.h"
 
-/// @brief
-/// @param argc
-/// @param argv
-/// @param stack_a
-/// @param mode
-/// @return
 bool	process_flags(int argc, char *argv[], t_state *const st);
-
-/// @brief
-/// @param argc
-/// @param argv
-/// @param stack_a
-/// @param mode
-/// @return
 bool	process_values(int argc, char *argv[], t_state *const st);
 
 #endif
