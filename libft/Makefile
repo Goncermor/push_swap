@@ -2,7 +2,7 @@ NAME=libft.a
 
 CC = cc
 AR = ar
-RM = rm -f
+RM = rm -v -f
 
 CFLAGS = -Wall -Wextra -Werror
 ARFLAGS = rvs
@@ -22,10 +22,10 @@ ${NAME}: ${OBJECTS}
 all: $(NAME)
 
 clean:
-	${RM} ${SOURCES:.c=.o}
+	@${RM} ${SOURCES:.c=.o}
 
 fclean: clean
-	${RM} ${NAME}
+	@${RM} ${NAME}
 
 re: fclean all
 
