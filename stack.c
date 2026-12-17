@@ -13,7 +13,7 @@
 #include "stack.h"
 #include <stdlib.h>
 
-bool	append_node(int num, t_stack *stack)
+bool	append_node(int num, t_stack *const stack)
 {
 	t_node	*node;
 
@@ -40,21 +40,22 @@ bool	append_node(int num, t_stack *stack)
 	return (true);
 }
 
-void	stack_free(t_stack *stack)
+void	stack_free(t_stack *const stack)
 {
 	t_node	*node;
 
-	if (stack == NULL)
-		return ;
 	while (stack->first != NULL)
 	{
 		node = stack->first;
 		stack->first = stack->first->next;
 		free(node);
 	}
+	stack->first = NULL;
+	stack->last = NULL;
+	stack->size = 0;
 }
 
-bool	contains(t_stack *stack, int num)
+bool	contains(const t_stack *const stack, int num)
 {
 	t_node	*node;
 
@@ -68,19 +69,4 @@ bool	contains(t_stack *stack, int num)
 		node = node->next;
 	}
 	return (false);
-}
-
-t_node	*get_index(unsigned int index, t_stack *stack)
-{
-	t_node	*node;
-
-	node = stack->first;
-	while (node->next != NULL)
-	{
-		if (index == 0)
-			return (node);
-		node = node->next;
-		index--;
-	}
-	return (NULL);
 }

@@ -13,17 +13,14 @@
 #include "stack.h"
 #include "sort.h"
 #include <stdbool.h>
+#include <stddef.h>
 
 static unsigned int	sorting_key(int num)
 {
 	return (((unsigned int)num) ^ 0x80000000u);
 }
 
-//s 0100 1000
-//  1000 0000
-//s 1100 1000
-
-static bool	is_sorted(t_stack *stack_a)
+static bool	is_sorted(const t_stack *const stack_a)
 {
 	t_node	*current;
 
@@ -38,28 +35,27 @@ static bool	is_sorted(t_stack *stack_a)
 }
 
 // WARN: Not checking if stack_a or stack_b are null or empty
-void	complex_bin_lsd_radix(t_stack *stack_a, t_stack *stack_b, bool bench,
-	t_bench_count	*bench_count)
+void	complex_bin_lsd_radix(t_state *const st)
 {
 	unsigned char	curr_bit;
 	unsigned int	index;
 	unsigned int	temp_size;
 
 	curr_bit = 0;
-	while (curr_bit != sizeof(int) * 8 && is_sorted(stack_a) == false)
+	while (curr_bit != sizeof(int) * 8 && is_sorted(&st->stack_a) == false)
 	{
 		index = 0;
-		temp_size = stack_a->size;
+		temp_size = st->stack_a.size;
 		while (index != temp_size)
 		{
-			if (((sorting_key(stack_a->first->num) >> curr_bit) & 1) == 1)
-				ra(stack_a, bench, bench_count);
+			if (((sorting_key(st->stack_a.first->num) >> curr_bit) & 1) == 1)
+				ra(st);
 			else
-				pb(stack_a, stack_b, bench, bench_count);
+				pb(st);
 			index++;
 		}
-		while (stack_b->size != 0)
-			pa(stack_b, stack_a, bench, bench_count);
+		while (st->stack_b.size != 0)
+			pa(st);
 		curr_bit++;
 	}
 }

@@ -7,7 +7,7 @@ MAKE = make
 SRCS = main.c flags.c values.c stack.c \
 	   push.c swap.c rotate.c rotate_reverse.c \
 	   simple_selection.c medium_bucket.c \
-	   complex_bin_lsd_radix.c disorder.c
+	   complex_bin_lsd_radix.c disorder.c adaptive.c
 OBJS = $(SRCS:.c=.o)
 LIBFT = libft/libft.a
 PRINTF = ft_printf/libftprintf.a
@@ -21,6 +21,7 @@ VALGRIND = valgrind
 VG_FLAGS = --leak-check=full --show-leak-kinds=all --error-exitcode=1
 
 all: $(NAME) test
+	@printf "\e[1;92mCompilation, norm compliance, and minimum functionality tests succeeded.\e[0m\n"
 
 $(NAME): $(OBJS) $(LIBS)
 	${CC} ${CFLAGS} ${OBJS} ${LIBS} -o ${NAME}
@@ -29,7 +30,7 @@ $(NAME): $(OBJS) $(LIBS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 norm: $(SRCS)
-	#norminette
+	norminette
 
 leaks: $(NAME)
 	$(VALGRIND) $(VG_FLAGS) ./${NAME} --simple $(NUMBERS)

@@ -13,28 +13,12 @@
 #ifndef SORT_H
 # define SORT_H
 
-# include "stack.h"
+# include "types.h"
 
-t_node	*max_min(t_stack *a, int max_or_min);
-
-void	simple_selection_sort(t_stack *stack_a, t_stack *stack_b, bool bench,
-			t_bench_count *bench_count);
-
-typedef struct s_bucket
-{
-	int	remaining;
-	int	sorted;
-	int	to_scan;
-	int	bucket_start;
-	int	bucket_end;
-	int	distance;
-}		t_bucket;
-
-void	medium_algo_bucket(t_stack *a, t_stack *b, bool bench,
-			t_bench_count *bench_count);
-void	complex_bin_lsd_radix(t_stack *stack_a, t_stack *stack_b, bool bench,
-			t_bench_count *bench_count);
-void	adaptive(t_stack *s_a, t_stack *s_b, t_bench_count *bench_count,
-			bool bench);
+t_node	*max_min(const t_stack *a, int max_or_min);
+void	simple_selection_sort(t_state *const st);
+void	medium_algo_bucket(t_state *const st);
+void	complex_bin_lsd_radix(t_state *const st);
+void	adaptive(t_state *const st);
 
 #endif

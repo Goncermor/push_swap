@@ -15,12 +15,12 @@
 #include "stack.h"
 #include "args.h"
 
-static bool	process_flag(char *arg, t_mode *mode)
+static bool	process_flag(char *arg, t_state *const st)
 {
 	unsigned int			index;
-	const t_flag_mode_pair	flag_keypair[5] = {
-	{"--simple", MODE_SIMPLE}, {"--medium", MODE_MEDIUM},
-	{"--complex", MODE_COMPLEX}, {"--adaptive", MODE_ADAPTIVE}, {NULL, 0}
+	const t_flag_strat_pair	flag_keypair[5] = {
+	{"--simple", STRAT_SIMPLE}, {"--medium", STRAT_MEDIUM},
+	{"--complex", STRAT_COMPLEX}, {"--adaptive", STRAT_ADAPTIVE}, {NULL, 0}
 	};
 
 	index = 0;
@@ -28,7 +28,7 @@ static bool	process_flag(char *arg, t_mode *mode)
 	{
 		if (ft_strcmp(arg, flag_keypair[index].flag) == 0)
 		{
-			*mode = flag_keypair[index].mode;
+			st->strat = flag_keypair[index].strat;
 			return (true);
 		}
 		index++;
@@ -36,7 +36,7 @@ static bool	process_flag(char *arg, t_mode *mode)
 	return (false);
 }
 
-bool	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
+bool	process_flags(int argc, char *argv[], t_state *const st)
 {
 	int	index;
 
@@ -46,14 +46,14 @@ bool	process_flags(int argc, char *argv[], t_mode *mode, bool *bench)
 		if (ft_isstrnumber(argv[index]) == true
 			|| ft_strchcount(argv[index], ' ') > 0)
 		{
-			if (*mode == MODE_NONE)
-				*mode = MODE_ADAPTIVE;
+			if (st->strat == STRAT_NONE)
+				st->strat = STRAT_ADAPTIVE;
 			return (true);
 		}
-		if (ft_strcmp(argv[index], "--bench") == 0 && *bench == false)
-			*bench = true;
-		else if (*mode == MODE_NONE)
-			if (process_flag(argv[index], mode) == false)
+		if (ft_strcmp(argv[index], "--bench") == 0 && st->bench == false)
+			st->bench = true;
+		else if (st->strat == STRAT_NONE)
+			if (process_flag(argv[index], st) == false)
 				return (false);
 		index++;
 	}

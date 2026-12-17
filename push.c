@@ -13,7 +13,7 @@
 #include "stack.h"
 #include "libft/libft.h"
 
-static void	push(t_stack *stack_src, t_stack *stack_dst)
+static void	push(t_stack *const stack_src, t_stack *const stack_dst)
 {
 	t_node	*node;
 
@@ -34,44 +34,18 @@ static void	push(t_stack *stack_src, t_stack *stack_dst)
 	stack_dst->size++;
 }
 
-void	pa(t_stack *stack_b, t_stack *stack_a, bool bench,
-	t_bench_count *bench_count)
+void	pa(t_state *const st)
 {
-	push(stack_b, stack_a);
-	if (bench == true)
-	{
-		bench_count->pa++;
-		bench_count->total_ops++;
-	}
+	push(&st->stack_b, &st->stack_a);
+	if (st->bench == true)
+		st->pa++;
 	ft_putstr_fd("pa\n", 1);
 }
 
-void	pb(t_stack *stack_a, t_stack *stack_b, bool bench,
-	t_bench_count *bench_count)
+void	pb(t_state *const st)
 {
-	push(stack_a, stack_b);
-	if (bench == true)
-	{
-		bench_count->pb++;
-		bench_count->total_ops++;
-	}
+	push(&st->stack_a, &st->stack_b);
+	if (st->bench == true)
+		st->pb++;
 	ft_putstr_fd("pb\n", 1);
 }
-
-/* int main(int argc, char **argv)
-{
-	t_stack *a;
-	t_stack *b;
-
-	a = malloc(sizeof(t_stack));
-	b = malloc(sizeof(t_stack));
-
-	a = initiate_stack(argv, argc, 1);
-	pb(a, b);
-	while (a->first)
-	{
-		printf("%d\n", a->first->num);
-		a->first = a->first->next;
-	}
-	printf("%d", b->first->num);
-} */
