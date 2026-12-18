@@ -24,6 +24,7 @@ static unsigned long	total_ops(const t_state *const st)
 		+ st->rra + st->rrb + st->rrr);
 }
 
+// prints the strategy in <Strategy> / <Time complexity format>
 static void	print_strategy(t_strategy strategy, t_complexity complexity)
 {
 	if (strategy == STRATEGY_SIMPLE)
@@ -58,6 +59,7 @@ static void	print_bench(const t_state *const st, float disorder)
 		st->rra, st->rrb, st->rrr);
 }
 
+// Chooses the appropirate function based on the strategy.
 static void	push_swap(t_state *const st)
 {
 	float			disorder;
@@ -78,7 +80,6 @@ static void	push_swap(t_state *const st)
 }
 
 // Where it all starts ¯\_(ツ)_/¯
-
 int	main(int argc, char *argv[])
 {
 	t_state	st;

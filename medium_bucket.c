@@ -14,6 +14,7 @@
 #include "sort.h"
 #include "stack.h"
 
+// Sets the distance between the first and last nodes of the bucket.
 static void	count_distance(t_bucket *const bucket, const t_stack *const a)
 {
 	unsigned long	groups;
@@ -28,6 +29,7 @@ static void	count_distance(t_bucket *const bucket, const t_stack *const a)
 	bucket->distance = (max_node->num - min_node->num) / groups;
 }
 
+// Initilize bucket with the first bucked .
 static void	init_bucket(t_bucket *const bucket, const t_stack *const a)
 {
 	ft_bzero(bucket, sizeof(t_bucket));
@@ -38,6 +40,7 @@ static void	init_bucket(t_bucket *const bucket, const t_stack *const a)
 	bucket->to_scan = a->size;
 }
 
+// push everything back
 static void	push_b_to_a(t_state *const st)
 {
 	while (st->stack_b.size > 0)
@@ -49,6 +52,7 @@ static void	push_b_to_a(t_state *const st)
 	}
 }
 
+// Rotate a till the first node of last sorted bucket appears
 static void	restoring_a_sequence(t_bucket *const bucket, t_state *const st)
 {
 	bucket->remaining -= bucket->sorted;
@@ -64,6 +68,7 @@ static void	restoring_a_sequence(t_bucket *const bucket, t_state *const st)
 	bucket->to_scan = bucket->remaining;
 }
 
+// Sorts by dividing into buckets and sorting them individually.
 void	medium_algo_bucket(t_state *const st)
 {
 	t_bucket	bucket;

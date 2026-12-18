@@ -15,11 +15,13 @@
 #include <stdbool.h>
 #include <stddef.h>
 
+// "Maps" num from int to uint.
 static unsigned int	sorting_key(int num)
 {
 	return (((unsigned int)num) ^ 0x80000000u);
 }
 
+// Function that checks if stack_a is sorted.
 static bool	is_sorted(const t_stack *const stack_a)
 {
 	t_node	*current;
@@ -34,7 +36,7 @@ static bool	is_sorted(const t_stack *const stack_a)
 	return (true);
 }
 
-// WARN: Not checking if stack_a or stack_b are null or empty
+// Sorts bit by bit instead of compaing numbers
 void	complex_bin_lsd_radix(t_state *const st)
 {
 	unsigned char	curr_bit;

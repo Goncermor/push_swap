@@ -15,6 +15,7 @@
 #include "stack.h"
 #include "args.h"
 
+// Searches for *arg in flag_keypair to determiine the associated strategy.
 static bool	process_flag(char *arg, t_state *const st)
 {
 	unsigned int				index;
@@ -38,6 +39,8 @@ static bool	process_flag(char *arg, t_state *const st)
 	return (false);
 }
 
+/* Checks if its a argument andif it is checks on the strategy flags and
+comares with the benchmark flag. */
 bool	process_flags(int argc, char *argv[], t_state *const st)
 {
 	int	index;
