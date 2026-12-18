@@ -36,7 +36,7 @@ static bool	process_str(char *str, t_stack *const stack_a)
 	char			**split;
 
 	split_index = 0;
-	split = ft_split_space(str);
+	split = ft_split(str, ' ');
 	if (split == NULL)
 		return (false);
 	while (split[split_index] != NULL)
@@ -65,7 +65,7 @@ bool	process_values(int argc, char *argv[], t_stack *const stack_a)
 			if (process_val(argv[index], stack_a) == false)
 				return (false);
 		}
-		else if (ft_strspacecount(argv[index]) > 0)
+		else if (ft_strchcount(argv[index], ' ') > 0)
 		{
 			if (process_str(argv[index], stack_a) == false)
 				return (false);
