@@ -35,5 +35,6 @@ void			ft_bzero(void *s, size_t n);
 char			**ft_split(char const *s, char c);
 unsigned int	ft_strchcount(char *str, char c);
 void			ft_free_split(char **str_arr);
+int				ft_strncmp(const char *s1, const char *s2, size_t n);
 
 #endif

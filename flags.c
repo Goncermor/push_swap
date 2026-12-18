@@ -27,7 +27,8 @@ static bool	process_flag(char *arg, t_state *const st)
 	index = 0;
 	while (flag_keypair[index].flag != NULL)
 	{
-		if (ft_strcmp(arg, flag_keypair[index].flag) == 0)
+		if (ft_strncmp(arg, flag_keypair[index].flag,
+				ft_strlen(flag_keypair[index].flag)) == 0)
 		{
 			st->strategy = flag_keypair[index].strategy;
 			return (true);
@@ -44,18 +45,16 @@ bool	process_flags(int argc, char *argv[], t_state *const st)
 	index = 1;
 	while (index != argc)
 	{
-		if (ft_isstrnumber(argv[index]) == true
-			|| ft_strchcount(argv[index], ' ') > 0)
+		if (ft_strncmp(argv[index], "--", 2) == 0)
 		{
-			if (st->strategy == STRATEGY_NONE)
-				st->strategy = STRATEGY_ADAPTIVE;
-			return (true);
+			if (ft_strncmp(argv[index], "--bench", 7) == 0)
+				st->bench = true;
+			else if (process_flag(argv[index], st) == false)
+				return (false);
 		}
-		if (ft_strcmp(argv[index], "--bench") == 0 && st->bench == false)
-			st->bench = true;
-		else if (process_flag(argv[index], st) == false)
-			return (false);
 		index++;
 	}
+	if (st->strategy == STRATEGY_NONE)
+		st->strategy = STRATEGY_ADAPTIVE;
 	return (true);
 }

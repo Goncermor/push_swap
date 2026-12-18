@@ -14,7 +14,6 @@ PRINTF = ft_printf/libftprintf.a
 LIBS = $(LIBFT) $(PRINTF)
 
 CHECKER = checker_linux
-NUMBERS = 3 "2 1"
 
 # Valgrind Config
 VALGRIND = valgrind
@@ -33,9 +32,9 @@ norm: $(SRCS)
 	@norminette
 
 leaks: $(NAME)
-	@$(VALGRIND) $(VG_FLAGS) ./${NAME} --simple $(NUMBERS)
-	@$(VALGRIND) $(VG_FLAGS) ./${NAME} --medium $(NUMBERS)
-	@$(VALGRIND) $(VG_FLAGS) ./${NAME} --complex $(NUMBERS)
+	@$(VALGRIND) $(VG_FLAGS) ./${NAME} --simple 3 2 1
+	@$(VALGRIND) $(VG_FLAGS) ./${NAME} --medium 3 2 1
+	@$(VALGRIND) $(VG_FLAGS) ./${NAME} --complex 3 2 1
 
 $(LIBFT):
 	@$(MAKE) -C libft/ all

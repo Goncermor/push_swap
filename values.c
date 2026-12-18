@@ -41,12 +41,16 @@ static bool	process_str(char *str, t_stack *const stack_a)
 		return (false);
 	while (split[split_index] != NULL)
 	{
-		if (split[split_index][0] != ' ' &&
-				process_val(split[split_index], stack_a) == false)
+		if (ft_isstrnumber(split[split_index]) == true)
 		{
-			ft_free_split(split);
-			return (false);
+			if (process_val(split[split_index], stack_a) == false)
+			{
+				ft_free_split(split);
+				return (false);
+			}
 		}
+		else
+			return (false);
 		split_index++;
 	}
 	ft_free_split(split);
@@ -70,6 +74,8 @@ bool	process_values(int argc, char *argv[], t_stack *const stack_a)
 			if (process_str(argv[index], stack_a) == false)
 				return (false);
 		}
+		else if (ft_strncmp(argv[index], "--", 2) != 0)
+			return (false);
 		index++;
 	}
 	return (true);
