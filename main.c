@@ -63,6 +63,8 @@ static void	push_swap(t_state *const st)
 	float			disorder;
 
 	disorder = get_disorder(&st->stack_a);
+	if (disorder == 0)
+		return ;
 	if (st->strategy == STRATEGY_SIMPLE)
 		simple_selection_sort(st);
 	else if (st->strategy == STRATEGY_MEDIUM)
