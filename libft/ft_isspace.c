@@ -1,29 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   ft_strchcount.c                                   :+:      :+:    :+:    */
+/*   ft_isspace.c                                      :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/14 11:37:56 by gcerto-m         #+#    #+#              */
-/*   Updated: 2026/12/14 11:37:56 by gcerto-m        ###   ########.fr        */
+/*   Created: 2026/11/03 12:05:22 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/18 15:11:08 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stddef.h>
+#include <stdbool.h>
 
-unsigned int	ft_strchcount(char *str, char c)
+bool	ft_isspace(char c)
 {
-	unsigned int	count;
-
-	if (str == NULL)
-		return (0);
-	count = 0;
-	while (*str != '\0')
-	{
-		if (*str == c)
-			count++;
-		str++;
-	}
-	return (count);
+	return (c == ' ' || c == '\f' || c == '\n'
+		|| c == '\r' || c == '\t' || c == '\v');
 }

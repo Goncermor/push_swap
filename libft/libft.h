@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   libft.h                                           :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*   By: gcerto-m <gcerto-m@student.42porto.com>   #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/03 12:18:18 by username         #+#    #+#              */
-/*   Updated: 2026/12/04 11:04:42 by username        ###   ########.fr        */
+/*   Created: 2026/11/03 12:18:18 by gcerto-m         #+#    #+#              */
+/*   Updated: 2026/12/18 15:11:45 by gcerto-m        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@
 //}	t_list;
 
 bool			ft_isdigit(char c);
+bool			ft_isspace(char c);
 bool			ft_isstrnumber(char *str);
 size_t			ft_strlen(const char *s);
 int				ft_strcmp(const char *s1, const char *s2);
@@ -33,7 +34,10 @@ void			ft_putstr_fd(char *s, int fd);
 void			ft_putendl_fd(char *s, int fd);
 void			ft_bzero(void *s, size_t n);
 char			**ft_split(char const *s, char c);
-unsigned int	ft_strchcount(char *str, char c);
+char			**ft_split_space(char const *s);
+unsigned int	ft_strspacecount(char *str);
 void			ft_free_split(char **str_arr);
+void			*ft_calloc(size_t nmemb, size_t size);
+size_t			ft_strlcpy(char *dst, const char *src, size_t size);
 
 #endif

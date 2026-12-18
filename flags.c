@@ -45,7 +45,7 @@ bool	process_flags(int argc, char *argv[], t_state *const st)
 	while (index != argc)
 	{
 		if (ft_isstrnumber(argv[index]) == true
-			|| ft_strchcount(argv[index], ' ') > 0)
+			|| ft_strspacecount(argv[index]) > 0)
 		{
 			if (st->strategy == STRATEGY_NONE)
 				st->strategy = STRATEGY_ADAPTIVE;
