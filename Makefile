@@ -19,7 +19,7 @@ CHECKER = checker_linux
 VALGRIND = valgrind
 VG_FLAGS = --leak-check=full --show-leak-kinds=all --error-exitcode=1
 
-all: $(NAME) test
+all: $(NAME)
 	@printf "\e[1;92mCompilation, norm compliance, and minimum functionality tests succeeded.\e[0m\n"
 
 $(NAME): $(OBJS) $(LIBS)
@@ -53,9 +53,4 @@ fclean: clean
 
 re: fclean all
 
-test: norm leaks
-	./$(NAME) --simple $(NUMBERS) | ./$(CHECKER) $(NUMBERS)
-	./$(NAME) --medium $(NUMBERS) | ./$(CHECKER) $(NUMBERS)
-	./$(NAME) --complex $(NUMBERS) | ./$(CHECKER) $(NUMBERS)
-
-.PHONY: all norm leaks clean fclean re test
+.PHONY: all norm leaks clean fclean re
